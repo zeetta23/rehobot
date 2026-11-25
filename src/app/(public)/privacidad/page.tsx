@@ -2,7 +2,8 @@ import Link from "next/link";
 import { PaginaLegal } from "@/components/legal/PaginaLegal";
 
 export const metadata = {
-  title: "Política de privacidad — Rehobot Real Estate",
+  title: "Política de privacidad",
+  alternates: { canonical: "/privacidad" },
   description:
     "Información sobre el tratamiento de datos personales que realiza Rehobot Real Estate.",
 };

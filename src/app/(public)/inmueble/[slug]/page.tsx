@@ -12,6 +12,7 @@ import { CalculadoraHipoteca } from "@/components/public/CalculadoraHipoteca";
 import { CompartirInmueble } from "@/components/public/CompartirInmueble";
 import { GaleriaInmueble } from "@/components/public/GaleriaInmueble";
 import type { CalificacionEnergetica } from "@/lib/types";
+import { provinciaDe } from "@/lib/seo/corredor";
 
 export const revalidate = 60;
 
@@ -59,7 +60,7 @@ export async function generateMetadata({
   ].filter(Boolean);
   const fallbackDescripcion =
     `${partesDescripcion.join(" · ")} · ${formatPrecio(inmueble.precio)}. ` +
-    `Encuentra esta vivienda en Rehobot Real Estate, tu inmobiliaria en Madrid y el Corredor del Henares.`;
+    `Encuentra esta vivienda en Rehobot Real Estate, inmobiliaria del Corredor del Henares.`;
   const description =
     descripcionCorta(inmueble.descripcion) || descripcionCorta(fallbackDescripcion);
 
@@ -175,7 +176,7 @@ export default async function FichaInmueblePage({
     address: {
       "@type": "PostalAddress",
       addressLocality: inmueble.municipio || undefined,
-      addressRegion: "Madrid",
+      addressRegion: provinciaDe(inmueble.municipio),
       addressCountry: "ES",
     },
     geo:

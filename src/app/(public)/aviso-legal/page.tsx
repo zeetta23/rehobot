@@ -2,7 +2,8 @@ import Link from "next/link";
 import { PaginaLegal } from "@/components/legal/PaginaLegal";
 
 export const metadata = {
-  title: "Aviso legal — Rehobot Real Estate",
+  title: "Aviso legal",
+  alternates: { canonical: "/aviso-legal" },
   description: "Información legal del sitio web de Rehobot Real Estate.",
 };
 

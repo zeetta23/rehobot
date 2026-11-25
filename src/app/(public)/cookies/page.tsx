@@ -2,7 +2,8 @@ import Link from "next/link";
 import { PaginaLegal } from "@/components/legal/PaginaLegal";
 
 export const metadata = {
-  title: "Política de cookies — Rehobot Real Estate",
+  title: "Política de cookies",
+  alternates: { canonical: "/cookies" },
   description: "Información sobre el uso de cookies en el sitio web de Rehobot Real Estate.",
 };
 

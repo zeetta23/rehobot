@@ -4,16 +4,6 @@ import { listarInmueblesPublicos } from "@/lib/firestore/inmuebles";
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://rehobot-rose.vercel.app";
 
-const MUNICIPIOS_SLUG = [
-  "alcala-de-henares",
-  "torrejon-de-ardoz",
-  "coslada",
-  "san-fernando-de-henares",
-  "mejorada-del-campo",
-  "velilla-de-san-antonio",
-  "loeches",
-];
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const ahora = new Date();
 
@@ -74,20 +64,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Páginas de zonas (las rutas /zonas/[municipio] están planificadas;
-  // si aún no existen, Google las verá como 404 → mejor las quitamos
-  // hasta que estén implementadas)
-  const paginasZonas: MetadataRoute.Sitemap = [];
-  // Cuando las creemos, descomentar este bloque:
-  // const paginasZonas: MetadataRoute.Sitemap = MUNICIPIOS_SLUG.map((slug) => ({
-  //   url: `${APP_URL}/zonas/${slug}`,
-  //   lastModified: ahora,
-  //   changeFrequency: "weekly" as const,
-  //   priority: 0.7,
-  // }));
-  // Referenciamos la variable para que TS no se queje
-  void MUNICIPIOS_SLUG;
-
   // Inmuebles activos
   let paginasInmuebles: MetadataRoute.Sitemap = [];
   try {
@@ -104,5 +80,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Si Firestore no responde, devolvemos solo páginas fijas.
   }
 
-  return [...paginasFijas, ...paginasZonas, ...paginasInmuebles];
+  return [...paginasFijas, ...paginasInmuebles];
 }

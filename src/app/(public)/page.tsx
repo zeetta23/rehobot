@@ -5,10 +5,16 @@ import {
   listarInmueblesPublicos,
   formatPrecio,
 } from "@/lib/firestore/inmuebles";
+import type { Metadata } from "next";
 import { obtenerZonas } from "@/lib/firestore/zonas";
+import { zonasPublicas } from "@/lib/seo/corredor";
 import { MapaInmuebles } from "@/components/maps/MapaInmuebles";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const TIPOS = [
   { label: "Pisos", href: "/inmuebles?tipo=piso", count: "—" },
@@ -27,10 +33,12 @@ function slugifyZona(zona: string) {
 
 export default async function HomePage() {
   // Trae destacados; si no hay aún, cae a los 3 más recientes publicados.
-  const [todosPublicos, ZONAS] = await Promise.all([
+  const [todosPublicos, zonasConfiguradas] = await Promise.all([
     listarInmueblesPublicos(),
     obtenerZonas(),
   ]);
+  // En la web pública solo ofrecemos las zonas del Corredor del Henares.
+  const ZONAS = zonasPublicas(zonasConfiguradas);
   let destacados = await listarDestacados(3);
   if (destacados.length === 0) {
     destacados = todosPublicos.slice(0, 3);
@@ -45,21 +53,39 @@ export default async function HomePage() {
       <section className="relative bg-navy text-white">
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:pt-28">
           <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
-            Tu inmobiliaria de confianza
+            Inmobiliaria en el Corredor del Henares
           </p>
           <h1 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-            Encuentra tu próximo hogar en{" "}
-            <span className="text-gold">Rehobot</span>
+            Vende tu piso en el{" "}
+            <span className="text-gold">Corredor del Henares</span>
           </h1>
           <p className="mt-6 max-w-xl font-body text-base text-white/70 sm:text-lg">
-            Compra, venta y asesoramiento personalizado. Más de 15 años
-            acompañando a familias en Madrid y el Corredor del Henares.
+            Alcalá de Henares, Torrejón de Ardoz, Coslada, San Fernando y
+            alrededores. Te ayudamos a vender al precio correcto, con trato
+            directo y sin sorpresas.
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/vender"
+              className="inline-flex rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-navy transition-colors hover:bg-gold-light"
+            >
+              Quiero vender mi piso
+            </Link>
+            <Link
+              href="/inmuebles"
+              className="inline-flex rounded-full border border-white/25 px-6 py-3 font-body text-sm font-medium text-white transition-colors hover:border-white"
+            >
+              Ver pisos en venta
+            </Link>
+          </div>
 
           {/* BUSCADOR */}
+          <p className="mt-12 font-body text-xs uppercase tracking-[0.3em] text-white/50 sm:mt-14">
+            ¿Buscas casa?
+          </p>
           <form
             action="/inmuebles"
-            className="mt-8 grid max-w-4xl grid-cols-1 gap-3 rounded-2xl bg-white p-4 shadow-2xl sm:mt-10 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-3 grid max-w-4xl grid-cols-1 gap-3 rounded-2xl bg-white p-4 shadow-2xl sm:grid-cols-2 lg:grid-cols-4"
           >
             <label className="flex flex-col">
               <span className="font-body text-[10px] uppercase tracking-widest text-gray-text">
@@ -116,14 +142,15 @@ export default async function HomePage() {
       {/* STATS */}
       <section className="border-y border-black/5 bg-cream">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-6 py-12 sm:grid-cols-4">
+          {/* Sin cifras hasta tener datos reales y verificables del dueño. */}
           {[
-            { num: "15+", label: "Años de experiencia" },
-            { num: "500+", label: "Inmuebles vendidos" },
-            { num: "4,9", label: "Valoración Google" },
-            { num: "7", label: "Municipios cubiertos" },
+            { num: "Corredor del Henares", label: "Nuestra zona de trabajo" },
+            { num: "Trato directo", label: "Un único interlocutor" },
+            { num: "Sin sorpresas", label: "Honorarios claros desde el inicio" },
+            { num: "Valoración gratis", label: "Sin compromiso" },
           ].map((s) => (
-            <div key={s.label} className="text-center">
-              <p className="font-display text-4xl font-semibold text-navy">
+            <div key={s.label} className="px-2 text-center">
+              <p className="font-display text-xl font-semibold text-navy sm:text-2xl">
                 {s.num}
               </p>
               <p className="mt-2 font-body text-xs uppercase tracking-widest text-gray-text">
@@ -264,8 +291,8 @@ export default async function HomePage() {
             </h2>
             <p className="mt-6 font-body text-base text-white/70">
               Tasamos tu vivienda <strong>gratis</strong> y sin compromiso.
-              Conocemos el mercado de Madrid y el Corredor del Henares como
-              nadie y te ayudamos a vender al mejor precio en el menor tiempo
+              Trabajamos el Corredor del Henares a diario y te ayudamos a
+              fijar un precio realista para vender en el menor tiempo
               posible.
             </p>
             <Link
@@ -278,7 +305,7 @@ export default async function HomePage() {
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
               "Valoración gratuita y sin compromiso",
-              "Profesionales con +15 años en la zona",
+              "Especialistas en el Corredor del Henares",
               "Marketing fotográfico profesional",
               "Asesoramiento legal y fiscal",
             ].map((item) => (

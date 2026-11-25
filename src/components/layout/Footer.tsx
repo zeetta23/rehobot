@@ -14,10 +14,10 @@ const COLUMNAS = {
     { href: "/inmuebles?operacion=alquiler", label: "Alquileres" },
   ],
   Zonas: [
-    { href: "/inmuebles?zona=Madrid+Centro", label: "Madrid Centro" },
-    { href: "/inmuebles?zona=Madrid+Norte", label: "Madrid Norte" },
     { href: "/inmuebles?zona=Alcal%C3%A1+de+Henares", label: "Alcalá de Henares" },
     { href: "/inmuebles?zona=Torrej%C3%B3n+de+Ardoz", label: "Torrejón de Ardoz" },
+    { href: "/inmuebles?zona=Coslada", label: "Coslada" },
+    { href: "/inmuebles?zona=San+Fernando+de+Henares", label: "San Fernando de Henares" },
   ],
   Empresa: [
     { href: "/nosotros", label: "Quiénes somos" },
@@ -76,8 +76,8 @@ export async function Footer() {
               />
             </Link>
             <p className="mt-6 max-w-xs font-body text-sm leading-relaxed text-white/70">
-              Tu inmobiliaria en Madrid y el Corredor del Henares. Compra,
-              venta y asesoramiento personalizado.
+              Tu inmobiliaria en el Corredor del Henares. Te ayudamos a
+              vender tu piso con trato directo y sin sorpresas.
             </p>
             <p className="mt-4 font-body text-sm text-white/70">
               {empresa.telefono && (

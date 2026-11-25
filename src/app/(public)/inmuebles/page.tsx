@@ -8,16 +8,35 @@ import {
 } from "@/lib/firestore/inmuebles";
 import type { Operacion, TipoInmueble } from "@/lib/types";
 import { obtenerZonas } from "@/lib/firestore/zonas";
+import { zonasPublicas } from "@/lib/seo/corredor";
 import { OrdenarSelect } from "@/components/public/OrdenarSelect";
 import { VistaToggle } from "@/components/public/VistaToggle";
 import { MapaInmuebles } from "@/components/maps/MapaInmuebles";
 
-export const metadata: Metadata = {
-  title: "Inmuebles en venta y alquiler en Madrid",
+const METADATA_BASE: Metadata = {
+  title: "Pisos y casas en venta en el Corredor del Henares",
   description:
-    "Catálogo completo de pisos, chalets, locales y garajes en Madrid y el Corredor del Henares. Filtra por precio, habitaciones y zona para encontrar tu próximo hogar.",
+    "Pisos, chalets y locales en venta en Alcalá de Henares, Torrejón de Ardoz, Coslada y el resto del Corredor del Henares. Filtra por precio, habitaciones y zona.",
   alternates: { canonical: "/inmuebles" },
 };
+
+/**
+ * Las URLs con filtros (?zona=, ?tipo=, ?orden=…) no se indexan: con una
+ * cartera pequeña generan listados casi vacíos o duplicados. Google sigue
+ * los enlaces (follow) y la canonical apunta siempre a /inmuebles.
+ */
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParamsShape>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const tieneFiltros = Object.values(sp).some(
+    (v) => v !== undefined && v !== "",
+  );
+  if (!tieneFiltros) return METADATA_BASE;
+  return { ...METADATA_BASE, robots: { index: false, follow: true } };
+}
 
 export const revalidate = 60;
 
@@ -83,10 +102,15 @@ export default async function InmueblesPage({
     filtros.orden = sp.orden as FiltrosPublicos["orden"];
   }
 
-  const [inmuebles, zonas] = await Promise.all([
+  const [inmuebles, zonasConfiguradas] = await Promise.all([
     listarInmueblesPublicos(filtros),
     obtenerZonas(),
   ]);
+  // Solo zonas del Corredor en el desplegable. Si llega un enlace antiguo con
+  // otra zona (?zona=Madrid+Retiro), la mantenemos para que el filtro activo
+  // se vea seleccionado.
+  const zonas = zonasPublicas(zonasConfiguradas);
+  if (sp.zona && !zonas.includes(sp.zona)) zonas.push(sp.zona);
   const vista: "grid" | "mapa" = sp.vista === "mapa" ? "mapa" : "grid";
   const inmueblesConCoords = inmuebles.filter(
     (i) => i.coordenadas.lat !== 0 && i.coordenadas.lng !== 0,

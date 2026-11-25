@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { ValoracionForm } from "@/components/forms/ValoracionForm";
 
 export const metadata: Metadata = {
-  title: "Vende tu casa con Rehobot — Valoración gratuita",
+  title: "Vender tu piso en el Corredor del Henares · Valoración gratis",
   description:
-    "Tasación gratuita y sin compromiso de tu vivienda en Madrid y el Corredor del Henares. +15 años de experiencia, reportaje fotográfico profesional y honorarios solo al vender.",
+    "Valoración gratuita y sin compromiso de tu vivienda en Alcalá de Henares, Torrejón de Ardoz, Coslada y el resto del Corredor del Henares. Reportaje fotográfico profesional y honorarios solo al vender.",
   alternates: { canonical: "/vender" },
 };
 
 const HERO_BULLETS = [
   "Valoración gratis y sin compromiso",
-  "Más de 15 años de experiencia en la zona",
+  "Especialistas en el Corredor del Henares",
   "Honorarios solo al vender",
 ];
 
@@ -39,7 +39,7 @@ const PASOS = [
 
 const BENEFICIOS = [
   "Valoración gratis y sin compromiso",
-  "Más de 15 años de experiencia en la zona",
+  "Especialistas en el Corredor del Henares",
   "Reportaje fotográfico profesional",
   "Tour virtual 360° del inmueble",
   "Difusión en portales y redes sociales",
