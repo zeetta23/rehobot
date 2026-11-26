@@ -118,6 +118,10 @@ export default function PrivacidadPage() {
           datos y autenticación. Datos alojados en regiones de la UE.
         </li>
         <li>
+          <strong>Google Ireland Ltd. (Google Analytics):</strong> estadísticas
+          de uso de la web, solo si aceptas las cookies analíticas.
+        </li>
+        <li>
           <strong>Vercel Inc.:</strong> alojamiento web (con datacenters en la
           UE).
         </li>

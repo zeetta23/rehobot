@@ -12,7 +12,8 @@ export interface CookieConsent {
 }
 
 const STORAGE_KEY = "rehobot-cookie-consent";
-const CONSENT_VERSION = 1;
+// v2: se añade Google Analytics → se vuelve a preguntar.
+const CONSENT_VERSION = 2;
 // Evento custom para que otros tabs/componentes reaccionen al cambio.
 const CHANGE_EVENT = "rehobot-cookie-consent-changed";
 

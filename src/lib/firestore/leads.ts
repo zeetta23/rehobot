@@ -1,3 +1,4 @@
+import { eventoGA } from "@/lib/analytics/ga";
 import {
   collection,
   doc,
@@ -111,6 +112,8 @@ export async function crearLead(input: NuevoLeadInput): Promise<string> {
   }
 
   const ref = await addDoc(collection(db, COL), base);
+  // Conversión en Analytics (solo si hay consentimiento; nunca desde /admin)
+  eventoGA("generate_lead", { tipo_lead: input.tipo, pagina: window.location.pathname });
 
   const debeNotificar = input.notificarEmail !== false;
   if (debeNotificar && typeof window !== "undefined") {

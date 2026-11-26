@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function CookiesPage() {
   return (
-    <PaginaLegal titulo="Política de cookies" actualizada="20 de mayo de 2026">
+    <PaginaLegal titulo="Política de cookies" actualizada="26 de noviembre de 2026">
       <h2>1. ¿Qué son las cookies?</h2>
       <p>
         Las cookies son pequeños archivos de texto que los sitios web instalan
@@ -55,6 +55,19 @@ export default function CookiesPage() {
           base de datos (Firestore) la ruta visitada, la fecha y el
           referente. Estos datos se utilizan exclusivamente para estadísticas
           agregadas.
+        </li>
+        <li>
+          <strong>Google Analytics 4 (`_ga`, `_ga_352KTXYLSN`):</strong>{" "}
+          cookies de Google Ireland Ltd. que distinguen visitantes y sesiones
+          para medir qué páginas se visitan, de dónde llegan las visitas y
+          cuántas personas nos llaman, escriben por WhatsApp o envían un
+          formulario. Caducidad: hasta 2 años. Google puede tratar estos datos
+          fuera del Espacio Económico Europeo con las garantías del Marco de
+          Privacidad de Datos UE-EE. UU. Más información en la{" "}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            política de privacidad de Google
+          </a>
+          .
         </li>
       </ul>
 
