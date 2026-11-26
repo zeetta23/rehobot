@@ -53,6 +53,8 @@ export interface NuevoLeadValoracionInput extends BaseLeadInput {
   tipoInmuebleVender: string | null;
   municipio: string | null;
   metrosVender: number | null;
+  /** Rango orientativo que vio el propietario en el valorador. */
+  estimacion?: EstimacionLead | null;
 }
 
 export interface NuevoLeadContactoInput extends BaseLeadInput {
@@ -91,6 +93,7 @@ export async function crearLead(input: NuevoLeadInput): Promise<string> {
     direccionInmueble: null as string | null,
     tipoInmuebleVender: null as string | null,
     metrosVender: null as number | null,
+    estimacion: null as EstimacionLead | null,
     municipio: null as string | null,
     agenteAsignado: null as string | null,
   };
@@ -104,6 +107,7 @@ export async function crearLead(input: NuevoLeadInput): Promise<string> {
     base.tipoInmuebleVender = input.tipoInmuebleVender;
     base.municipio = input.municipio;
     base.metrosVender = input.metrosVender;
+    base.estimacion = input.estimacion ?? null;
   }
 
   const ref = await addDoc(collection(db, COL), base);
@@ -183,8 +187,16 @@ export async function listarLeads(filtros?: {
     .sort((a, b) => b.fechaCreacionMs - a.fechaCreacionMs);
 }
 
+export interface EstimacionLead {
+  min: number;
+  max: number;
+  m2Referencia: number;
+  fuente: string;
+}
+
 export interface LeadDetalle extends LeadListadoItem {
   mensaje: string | null;
+  estimacion: EstimacionLead | null;
   inmuebleRef: string | null;
   tipoInmuebleVender: string | null;
   municipio: string | null;
@@ -218,6 +230,7 @@ export async function obtenerLeadPorId(
     tipoInmuebleVender: data.tipoInmuebleVender ?? null,
     municipio: data.municipio ?? null,
     metrosVender: data.metrosVender ?? null,
+    estimacion: data.estimacion ?? null,
     agenteAsignado: data.agenteAsignado ?? null,
     notas: (data.notas ?? []) as NotaLead[],
     origen: {

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listarInmueblesPublicos } from "@/lib/firestore/inmuebles";
 import { municipiosPublicados } from "@/lib/seo/municipios";
+import { guiasPublicadas } from "@/lib/seo/guias";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://rehobot-rose.vercel.app";
@@ -26,6 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: ahora,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${APP_URL}/calculadoras/gastos-venta-vivienda`,
+      lastModified: ahora,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${APP_URL}/calculadoras/plusvalia-municipal`,
@@ -81,6 +88,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
+  // Guías por situación (solo las publicadas) y su índice
+  const guias = guiasPublicadas();
+  const paginasGuias: MetadataRoute.Sitemap =
+    guias.length === 0
+      ? []
+      : [
+          { url: `${APP_URL}/guias`, lastModified: ahora, changeFrequency: "monthly" as const, priority: 0.7 },
+          ...guias.map((g) => ({
+            url: `${APP_URL}/guias/${g.slug}`,
+            lastModified: new Date(g.revisado),
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
+          })),
+        ];
+
   // Inmuebles activos
   let paginasInmuebles: MetadataRoute.Sitemap = [];
   try {
@@ -97,5 +119,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Si Firestore no responde, devolvemos solo páginas fijas.
   }
 
-  return [...paginasFijas, ...paginasMunicipios, ...paginasInmuebles];
+  return [...paginasFijas, ...paginasMunicipios, ...paginasGuias, ...paginasInmuebles];
 }

@@ -5,6 +5,7 @@ import {
   urlRedSocial,
   type RedesSociales,
 } from "@/lib/firestore/configuracion";
+import { guiasVisibles } from "@/lib/seo/guias";
 
 const COLUMNAS = {
   Inmuebles: [
@@ -49,6 +50,13 @@ const RED_LABELS: { key: keyof RedesSociales; label: string }[] = [
 
 export async function Footer() {
   const config = await obtenerConfiguracion();
+  // Las guías solo se enlazan cuando hay alguna visible (publicada en producción).
+  const columnas = {
+    ...COLUMNAS,
+    Empresa: guiasVisibles().length > 0
+      ? [...COLUMNAS.Empresa.slice(0, 2), { href: "/guias", label: "Guías para vender" }, ...COLUMNAS.Empresa.slice(2)]
+      : COLUMNAS.Empresa,
+  };
   const { empresa, redesSociales } = config;
 
   const redes = RED_LABELS.map(({ key, label }) => ({
@@ -119,7 +127,7 @@ export async function Footer() {
             )}
           </div>
 
-          {Object.entries(COLUMNAS).map(([titulo, items]) => (
+          {Object.entries(columnas).map(([titulo, items]) => (
             <div key={titulo}>
               <h3 className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-gold">
                 {titulo}

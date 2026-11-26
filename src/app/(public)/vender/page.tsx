@@ -7,6 +7,7 @@ import {
   slugMunicipio,
 } from "@/lib/seo/corredor";
 import { obtenerMunicipio } from "@/lib/seo/municipios";
+import { guiasVisibles } from "@/lib/seo/guias";
 import {
   MIVAU_FUENTE,
   MIVAU_PERIODO,
@@ -230,6 +231,7 @@ export default function VenderPage() {
     return { zona: z.zona, provincia: z.provincia, municipios };
   }).filter((z) => z.municipios.length > 0);
   const totalMunicipios = MUNICIPIOS_CORREDOR_SEO.length;
+  const guias = guiasVisibles();
 
   const faqLd = {
     "@context": "https://schema.org",
@@ -567,6 +569,12 @@ export default function VenderPage() {
         <h2 className="mt-3 font-display text-3xl font-semibold text-navy sm:text-4xl">
           Qué gastos tiene vender un piso
         </h2>
+        <Link
+          href="/calculadoras/gastos-venta-vivienda"
+          className="mt-5 inline-flex rounded-full bg-navy px-5 py-2.5 font-body text-sm font-medium text-white transition-colors hover:bg-navy-medium"
+        >
+          Calcula cuánto te queda limpio →
+        </Link>
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {GASTOS.map((g) => (
             <div key={g.titulo} className="rounded-2xl border border-black/5 p-6">
@@ -588,6 +596,29 @@ export default function VenderPage() {
           ))}
         </div>
       </section>
+
+      {/* GUÍAS */}
+      {guias.length > 0 && (
+        <section className="w-full mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+          <Kicker>Según tu situación</Kicker>
+          <h2 className="mt-3 font-display text-3xl font-semibold text-navy sm:text-4xl">
+            Guías para vender
+          </h2>
+          <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {guias.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  href={`/guias/${g.slug}`}
+                  className="flex h-full items-center justify-between gap-3 rounded-xl border border-black/5 bg-white px-5 py-4 font-body text-sm font-medium text-navy transition-colors hover:border-gold hover:text-gold"
+                >
+                  {g.titulo}
+                  <span aria-hidden="true" className="text-gold">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* FAQ */}
       <section className="bg-cream">

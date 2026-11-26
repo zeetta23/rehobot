@@ -12,7 +12,8 @@ import { CalculadoraHipoteca } from "@/components/public/CalculadoraHipoteca";
 import { CompartirInmueble } from "@/components/public/CompartirInmueble";
 import { GaleriaInmueble } from "@/components/public/GaleriaInmueble";
 import type { CalificacionEnergetica } from "@/lib/types";
-import { provinciaDe } from "@/lib/seo/corredor";
+import { provinciaDe, slugMunicipio } from "@/lib/seo/corredor";
+import { obtenerMunicipio } from "@/lib/seo/municipios";
 
 export const revalidate = 60;
 
@@ -540,6 +541,33 @@ export default async function FichaInmueblePage({
               </div>
             </section>
           )}
+
+          {/* Captación: propietarios que visitan fichas de su zona */}
+          {(() => {
+            const slugZona = inmueble.municipio ? slugMunicipio(inmueble.municipio) : "";
+            const paginaZona = slugZona ? obtenerMunicipio(slugZona) : undefined;
+            const href = paginaZona ? `/vender-piso/${paginaZona.slug}` : "/vender";
+            const donde = paginaZona ? ` en ${paginaZona.nombre}` : "";
+            return (
+              <section className="mt-12 flex flex-col gap-5 rounded-2xl bg-navy p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                <div>
+                  <p className="font-display text-xl font-semibold">
+                    ¿Tienes una vivienda parecida{donde}?
+                  </p>
+                  <p className="mt-2 max-w-md font-body text-sm leading-relaxed text-white/70">
+                    Te decimos cuánto vale de verdad y cómo venderla, con
+                    precios reales de tu zona. Sin compromiso.
+                  </p>
+                </div>
+                <Link
+                  href={href}
+                  className="inline-flex shrink-0 justify-center rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-navy transition-colors hover:bg-gold-light"
+                >
+                  Quiero vender la mía
+                </Link>
+              </section>
+            );
+          })()}
         </div>
 
         {/* FORMULARIO CONTACTO */}

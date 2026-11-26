@@ -385,6 +385,20 @@ export default function FichaLeadPage({
                     </dt>
                     <dd className="mt-1">{lead.metrosVender ?? "—"}</dd>
                   </div>
+                  {lead.estimacion && (
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs uppercase tracking-widest text-gray-text">
+                        Rango orientativo que vio en la web
+                      </dt>
+                      <dd className="mt-1">
+                        {lead.estimacion.min.toLocaleString("es-ES")} € –{" "}
+                        {lead.estimacion.max.toLocaleString("es-ES")} €{" "}
+                        <span className="text-xs text-gray-text">
+                          ({lead.estimacion.m2Referencia.toLocaleString("es-ES")} €/m², {lead.estimacion.fuente})
+                        </span>
+                      </dd>
+                    </div>
+                  )}
                 </>
               )}
             </dl>

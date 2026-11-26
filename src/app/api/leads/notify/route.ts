@@ -38,6 +38,7 @@ interface LeadDoc {
   tipoInmuebleVender?: string | null;
   municipio?: string | null;
   metrosVender?: number | null;
+  estimacion?: { min: number; max: number; m2Referencia: number; fuente: string } | null;
   origen?: {
     pagina?: string | null;
     fuente?: string | null;
@@ -122,6 +123,12 @@ export async function POST(request: Request) {
       );
     }
 
+    if (lead.estimacion) {
+      const f = (n: number) => n.toLocaleString("es-ES");
+      datosExtra.push(
+        `<li><strong>Rango que vio en la web:</strong> ${escapeHtml(`${f(lead.estimacion.min)} € – ${f(lead.estimacion.max)} € (${f(lead.estimacion.m2Referencia)} €/m², ${lead.estimacion.fuente})`)}</li>`,
+      );
+    }
     if (lead.origen?.fuente || lead.origen?.entrada) {
       const partes = [
         lead.origen.fuente,
