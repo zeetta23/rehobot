@@ -27,7 +27,7 @@ export const pozueloDelRey: MunicipioSEO = {
   publicado: false,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender casa en Pozuelo del Rey: plusvalía y precio | Rehobot",
+  seoTitulo: "Vender casa en Pozuelo del Rey (Madrid) | Rehobot",
   seoDescripcion:
     "Cómo vender tu casa en Pozuelo del Rey: plusvalía municipal de solo el 18 %, bonificación en herencias sin permanencia y cómo fijar un precio realista.",
 

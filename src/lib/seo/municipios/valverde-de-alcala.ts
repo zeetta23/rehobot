@@ -25,7 +25,7 @@ export const valverdeDeAlcala: MunicipioSEO = {
   publicado: false,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender casa en Valverde de Alcalá | Rehobot",
+  seoTitulo: "Vender casa en Valverde de Alcalá (Madrid) | Rehobot",
   seoDescripcion:
     "Cómo vender tu casa en Valverde de Alcalá: plusvalía municipal al 20 % con reducción del valor del suelo y cómo fijar un precio realista en un pueblo pequeño.",
 

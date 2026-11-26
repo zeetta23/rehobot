@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listarInmueblesPublicos } from "@/lib/firestore/inmuebles";
 import { municipiosPublicados } from "@/lib/seo/municipios";
+import { municipiosPublicadosConPlusvalia } from "@/lib/plusvalia/paginas";
 import { guiasPublicadas } from "@/lib/seo/guias";
 
 const APP_URL =
@@ -88,6 +89,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
+  // Plusvalía por municipio (se publican junto con su página de vender)
+  const paginasPlusvalia: MetadataRoute.Sitemap = municipiosPublicadosConPlusvalia().map((m) => ({
+    url: `${APP_URL}/calculadoras/plusvalia-municipal/${m.slug}`,
+    lastModified: new Date(m.revisado),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   // Guías por situación (solo las publicadas) y su índice
   const guias = guiasPublicadas();
   const paginasGuias: MetadataRoute.Sitemap =
@@ -119,5 +128,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Si Firestore no responde, devolvemos solo páginas fijas.
   }
 
-  return [...paginasFijas, ...paginasMunicipios, ...paginasGuias, ...paginasInmuebles];
+  return [...paginasFijas, ...paginasMunicipios, ...paginasPlusvalia, ...paginasGuias, ...paginasInmuebles];
 }

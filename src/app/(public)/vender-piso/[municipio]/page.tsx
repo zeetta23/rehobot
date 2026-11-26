@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ValoracionForm } from "@/components/forms/ValoracionForm";
 import { obtenerConfiguracion } from "@/lib/firestore/configuracion";
 import { PLUSVALIA_MUNICIPIOS } from "@/lib/plusvalia/municipios";
+import { faqsSinPlusvalia, textoTipo, tienePaginaPlusvalia } from "@/lib/plusvalia/paginas";
 import {
   municipiosVisibles,
   obtenerMunicipio,
@@ -102,6 +103,9 @@ export default async function VenderPisoMunicipioPage({ params }: Props) {
   const { empresa } = await obtenerConfiguracion();
   const telefono = empresa.telefono || "+34 643 08 99 84";
   const whatsapp = (empresa.whatsappPrincipal || telefono).replace(/\D/g, "");
+  const paginaPlusvalia = tienePaginaPlusvalia(m.slug);
+  // Las preguntas de plusvalía/herencias viven en su página propia.
+  const faqs = faqsSinPlusvalia(m);
   const objeto = m.objetoVenta ?? "piso";
   const textoWhatsapp = `Hola, quiero vender mi ${objeto} en ${m.nombre}. ¿Podemos hablar?`;
   const urlPagina = `${APP_URL}/vender-piso/${m.slug}`;
@@ -131,11 +135,11 @@ export default async function VenderPisoMunicipioPage({ params }: Props) {
   };
 
   const faqLd =
-    m.faqs.length > 0
+    faqs.length > 0
       ? {
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: m.faqs.map((f) => ({
+          mainEntity: faqs.map((f) => ({
             "@type": "Question",
             name: f.pregunta,
             acceptedAnswer: { "@type": "Answer", text: f.respuesta },
@@ -372,8 +376,36 @@ export default async function VenderPisoMunicipioPage({ params }: Props) {
         </section>
       )}
 
-      {/* PLUSVALÍA */}
-      {m.plusvalia && (
+      {/* PLUSVALÍA: resumen + enlace a su página propia */}
+      {m.plusvalia && paginaPlusvalia && (
+        <section className="w-full mx-auto max-w-7xl px-4 py-12 sm:px-6">
+          <div className="flex flex-col gap-6 rounded-2xl border border-black/5 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="flex items-center gap-6">
+              <p className="shrink-0 font-display text-4xl font-semibold text-gold">
+                {textoTipo(m.slug).split(" según")[0]}
+              </p>
+              <div>
+                <h2 className="font-display text-xl font-semibold text-navy">
+                  Plusvalía municipal en {m.nombre}
+                </h2>
+                <p className="mt-1 font-body text-sm text-gray-text">
+                  Tipo del ayuntamiento{textoTipo(m.slug).includes("según") ? ", según los años que hayas tenido la vivienda" : ""}.
+                  {" "}Coeficientes, herencias, plazos y calculadora en su página.
+                </p>
+              </div>
+            </div>
+            <Link
+              href={`/calculadoras/plusvalia-municipal/${m.slug}`}
+              className="inline-flex shrink-0 justify-center rounded-full bg-navy px-6 py-3 font-body text-sm font-medium text-white transition-colors hover:bg-navy-medium"
+            >
+              Calcular mi plusvalía →
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* PLUSVALÍA completa (solo si no tiene página propia) */}
+      {m.plusvalia && !paginaPlusvalia && (
         <section className="w-full mx-auto max-w-7xl px-4 py-16 sm:px-6">
           <Kicker>Impuestos</Kicker>
           <h2 className="mt-3 font-display text-3xl font-semibold text-navy sm:text-4xl">
@@ -470,14 +502,14 @@ export default async function VenderPisoMunicipioPage({ params }: Props) {
       </section>
 
       {/* FAQ */}
-      {m.faqs.length > 0 && (
+      {faqs.length > 0 && (
         <section className="w-full mx-auto max-w-3xl px-4 py-16 sm:px-6">
           <Kicker>Preguntas frecuentes</Kicker>
           <h2 className="mt-3 font-display text-3xl font-semibold text-navy">
             Vender en {m.nombre}: dudas habituales
           </h2>
           <div className="mt-8 divide-y divide-black/5 border-y border-black/5">
-            {m.faqs.map((f) => (
+            {faqs.map((f) => (
               <details key={f.pregunta} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-body text-base font-medium text-navy">
                   {f.pregunta}

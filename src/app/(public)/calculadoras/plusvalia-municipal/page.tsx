@@ -5,6 +5,7 @@ import {
   type OpcionMunicipio,
 } from "@/components/calculadoras/CalculadoraPlusvalia";
 import { PLUSVALIA_MUNICIPIOS } from "@/lib/plusvalia/municipios";
+import { municipiosConPlusvalia } from "@/lib/plusvalia/paginas";
 import { ZONAS_TRABAJO, slugMunicipio } from "@/lib/seo/corredor";
 import { obtenerMunicipio } from "@/lib/seo/municipios";
 
@@ -52,6 +53,9 @@ type Props = { searchParams: Promise<{ municipio?: string }> };
 
 export default async function CalculadoraPlusvaliaPage({ searchParams }: Props) {
   const { municipio } = await searchParams;
+  const paginas = municipiosConPlusvalia()
+    .map((m) => ({ slug: m.slug, nombre: m.nombre }))
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 
   const municipios: OpcionMunicipio[] = ZONAS_TRABAJO.flatMap((z) =>
     z.municipios
@@ -121,6 +125,27 @@ export default async function CalculadoraPlusvaliaPage({ searchParams }: Props) 
           </p>
         </div>
       </section>
+
+      {paginas.length > 0 && (
+        <section className="w-full mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+          <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">Por municipio</p>
+          <h2 className="mt-3 font-display text-3xl font-semibold text-navy">
+            Plusvalía municipal en tu ayuntamiento
+          </h2>
+          <ul className="mt-6 gap-x-6 sm:columns-2 lg:columns-4">
+            {paginas.map((p) => (
+              <li key={p.slug} className="break-inside-avoid">
+                <Link
+                  href={`/calculadoras/plusvalia-municipal/${p.slug}`}
+                  className="-mx-2 block rounded-lg px-2 py-1.5 font-body text-sm text-navy hover:bg-cream hover:text-gold"
+                >
+                  Plusvalía en {p.nombre}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="w-full mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
