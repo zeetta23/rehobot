@@ -1,0 +1,94 @@
+import type { MunicipioSEO } from "./tipos";
+import { poblacionINE } from "./comun";
+
+const ORDENANZA = "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/06/27/BOCM-20220627-102.PDF";
+
+/**
+ * Fuentes verificadas el 2026-11-26:
+ * - Sin estadística MIVAU: no se publica precio.
+ * - Plusvalía: Ordenanza (BOCM 27-06-2022): tipo 26 %; tabla propia (valores
+ *   RDL 26/2021) que baja al máximo legal si es menor (art. 11.4);
+ *   bonificación 70 % herencias a familia directa sin condiciones (art. 13);
+ *   declaración y liquidación, 30 días / 6 meses (art. 16).
+ * - Población INE 1-1-2025: 1.008.
+ * - Contexto (web municipal y CRTM): 20 km de Alcalá, 30 de Guadalajara, 50
+ *   de Madrid, 900 m; buses 271 y 272 a Alcalá; iglesia con ábside románico;
+ *   CRA Amigos de la Paz, casa de niños, consultorio.
+ */
+export const pezuelaDeLasTorres: MunicipioSEO = {
+  slug: "pezuela-de-las-torres",
+  nombre: "Pezuela de las Torres",
+  provincia: "Madrid",
+  objetoVenta: "casa",
+  publicado: false,
+  revisado: "2026-11-26",
+
+  seoTitulo: "Vender casa en Pezuela de las Torres | Rehobot",
+  seoDescripcion:
+    "Cómo vender tu casa en Pezuela de las Torres: plusvalía municipal al 26 %, bonificación del 70 % en herencias sin condiciones y cómo fijar un precio realista.",
+
+  respuestaDirecta:
+    "Pezuela de las Torres es un pueblo de unos 1.000 habitantes a 20 km de Alcalá de Henares, en el límite con Guadalajara. Con tan pocas ventas al año no hay estadística oficial de precios, así que el valor de tu casa se fija con ventas comparables reales. La plusvalía municipal tiene un tipo del 26 % y en herencias a familia directa se bonifica un 70 % sin más condiciones.",
+
+  poblacion: poblacionINE(1008, "Madrid"),
+
+  contexto: [
+    {
+      titulo: "Entre Alcalá y Guadalajara",
+      texto:
+        "Según el ayuntamiento, Pezuela está a 20 km de Alcalá, 30 de Guadalajara y 50 de Madrid, a 900 metros de altitud. Las líneas de autobús 271 y 272 la unen con Alcalá de Henares.",
+    },
+    {
+      titulo: "Patrimonio singular",
+      texto:
+        "Su iglesia de la Asunción conserva un ábside románico, uno de los pocos vestigios de este estilo en la Comunidad de Madrid, y una galería de 1536.",
+    },
+    {
+      titulo: "Servicios básicos",
+      texto:
+        "Tiene colegio rural agrupado, casa de niños y consultorio médico.",
+    },
+  ],
+
+  compradores: [
+    "Familias que buscan casa de pueblo con espacio a buen precio, a 20 minutos de Alcalá.",
+    "Compradores con coche que valoran la tranquilidad y el entorno.",
+  ],
+
+  consejos: [
+    "Con muy pocas ventas al año, apoya el precio en ventas reales de Pezuela y pueblos parecidos.",
+    "Ten a mano planos, licencias y cualquier ampliación legalizada.",
+    "Explica en el anuncio los minutos en coche a Alcalá y a la A-2.",
+  ],
+
+  plusvalia: {
+    tipoGravamen: {
+      valor: 26,
+      periodo: "vigente desde junio de 2022",
+      fuente: "Ayuntamiento de Pezuela de las Torres (BOCM)",
+      url: ORDENANZA,
+    },
+    coeficientes:
+      "El ayuntamiento tiene su propia tabla de coeficientes para el método objetivo y, si el máximo legal es más bajo, aplica directamente el máximo legal. Se presenta declaración en los 30 días hábiles siguientes a la venta y el ayuntamiento emite la liquidación.",
+    bonificacionHerencias:
+      "En herencias a hijos, cónyuge o padres hay una bonificación del 70 % de la cuota, sin exigir que sea la vivienda habitual ni mantenerla: solo hay que aportar la documentación. El plazo es de seis meses, ampliable a un año.",
+    ordenanzaUrl: ORDENANZA,
+  },
+
+  faqs: [
+    {
+      pregunta: "¿Cuánto es la plusvalía municipal en Pezuela de las Torres?",
+      respuesta:
+        "El tipo de gravamen es del 26 %, con la tabla de coeficientes del ayuntamiento. Si vendes con pérdidas, no se paga.",
+    },
+    {
+      pregunta: "¿Hay bonificación de la plusvalía en herencias en Pezuela?",
+      respuesta:
+        "Sí, del 70 % para hijos, cónyuge y padres, sin condiciones de vivienda habitual ni de permanencia, así que puedes vender la casa heredada sin perderla.",
+    },
+  ],
+
+  vecinos: ["corpa", "santorcaz", "nuevo-baztan", "pioz"],
+
+  pendiente: ["Revisar con Anderson"],
+};

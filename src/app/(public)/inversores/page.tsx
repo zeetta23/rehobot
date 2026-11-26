@@ -250,7 +250,7 @@ export default function InversoresPage() {
       </section>
 
       {/* SERVICIOS */}
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:py-24">
+      <section className="w-full mx-auto max-w-7xl px-6 py-20 sm:py-24">
         <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
           Servicios especializados
         </p>
@@ -315,7 +315,7 @@ export default function InversoresPage() {
       </section>
 
       {/* TESTIMONIOS */}
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:py-24">
+      <section className="w-full mx-auto max-w-7xl px-6 py-20 sm:py-24">
         <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
           Testimonios
         </p>

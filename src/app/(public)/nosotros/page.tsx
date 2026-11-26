@@ -106,7 +106,7 @@ export default function NosotrosPage() {
       </section>
 
       {/* EQUIPO */}
-      <section className="mx-auto max-w-7xl px-6 py-24">
+      <section className="w-full mx-auto max-w-7xl px-6 py-24">
         <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
           Quién va a atenderte
         </p>

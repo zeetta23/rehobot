@@ -162,7 +162,7 @@ export default async function HomePage() {
       </section>
 
       {/* EXPLORAR POR TIPO */}
-      <section className="mx-auto max-w-7xl px-6 py-24">
+      <section className="w-full mx-auto max-w-7xl px-6 py-24">
         <div className="flex items-end justify-between">
           <div>
             <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">

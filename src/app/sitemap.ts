@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { listarInmueblesPublicos } from "@/lib/firestore/inmuebles";
+import { municipiosPublicados } from "@/lib/seo/municipios";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://rehobot-rose.vercel.app";
@@ -25,6 +26,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: ahora,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${APP_URL}/calculadoras/plusvalia-municipal`,
+      lastModified: ahora,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${APP_URL}/inversores`,
@@ -64,6 +71,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  // Páginas "Vender piso en [municipio]" (solo las publicadas)
+  const paginasMunicipios: MetadataRoute.Sitemap = municipiosPublicados().map(
+    (m) => ({
+      url: `${APP_URL}/vender-piso/${m.slug}`,
+      lastModified: new Date(m.revisado),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    }),
+  );
+
   // Inmuebles activos
   let paginasInmuebles: MetadataRoute.Sitemap = [];
   try {
@@ -80,5 +97,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Si Firestore no responde, devolvemos solo páginas fijas.
   }
 
-  return [...paginasFijas, ...paginasInmuebles];
+  return [...paginasFijas, ...paginasMunicipios, ...paginasInmuebles];
 }

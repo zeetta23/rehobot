@@ -30,8 +30,16 @@ const INICIAL: FormState = {
   aceptaPrivacidad: false,
 };
 
-export function ValoracionForm() {
-  const [form, setForm] = useState<FormState>(INICIAL);
+interface ValoracionFormProps {
+  /** Rellena el municipio (p. ej. en /vender-piso/coslada). Se puede cambiar. */
+  municipioInicial?: string;
+}
+
+export function ValoracionForm({ municipioInicial }: ValoracionFormProps = {}) {
+  const [form, setForm] = useState<FormState>({
+    ...INICIAL,
+    municipio: municipioInicial ?? "",
+  });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
@@ -63,7 +71,7 @@ export function ValoracionForm() {
         origen: obtenerOrigenDelBrowser("/vender"),
       });
       setOk(true);
-      setForm(INICIAL);
+      setForm({ ...INICIAL, municipio: municipioInicial ?? "" });
     } catch (err) {
       if (err instanceof FirebaseError) {
         setError(`No se pudo enviar el formulario (${err.code}).`);

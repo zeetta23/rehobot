@@ -38,6 +38,11 @@ interface LeadDoc {
   tipoInmuebleVender?: string | null;
   municipio?: string | null;
   metrosVender?: number | null;
+  origen?: {
+    pagina?: string | null;
+    fuente?: string | null;
+    entrada?: string | null;
+  } | null;
 }
 
 export async function POST(request: Request) {
@@ -114,6 +119,16 @@ export async function POST(request: Request) {
     if (lead.metrosVender) {
       datosExtra.push(
         `<li><strong>m²:</strong> ${escapeHtml(lead.metrosVender)}</li>`,
+      );
+    }
+
+    if (lead.origen?.fuente || lead.origen?.entrada) {
+      const partes = [
+        lead.origen.fuente,
+        lead.origen.entrada ? `entró por ${lead.origen.entrada}` : null,
+      ].filter(Boolean);
+      datosExtra.push(
+        `<li><strong>Origen:</strong> ${escapeHtml(partes.join(" · "))}</li>`,
       );
     }
 

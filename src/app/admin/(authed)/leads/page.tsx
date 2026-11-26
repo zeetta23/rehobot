@@ -268,6 +268,9 @@ export default function AdminLeadsPage() {
                   Sobre
                 </th>
                 <th className="px-4 py-3 font-body text-xs font-semibold uppercase tracking-widest text-gray-text">
+                  Origen
+                </th>
+                <th className="px-4 py-3 font-body text-xs font-semibold uppercase tracking-widest text-gray-text">
                   Estado
                 </th>
                 <th className="px-4 py-3 font-body text-xs font-semibold uppercase tracking-widest text-gray-text" />
@@ -294,6 +297,14 @@ export default function AdminLeadsPage() {
                   </td>
                   <td className="px-4 py-3 font-body text-xs text-dark">
                     {l.inmuebleTitulo ?? "—"}
+                  </td>
+                  <td className="px-4 py-3 font-body text-xs text-dark">
+                    <div className="font-medium">{l.fuente ?? "—"}</div>
+                    {l.entrada && (
+                      <div className="max-w-[14rem] truncate text-gray-text" title={l.entrada}>
+                        {l.entrada}
+                      </div>
+                    )}
                   </td>
                   <td className="px-4 py-3">
                     <span

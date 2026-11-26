@@ -547,8 +547,17 @@ export default function FichaLeadPage({
                   </dd>
                 </div>
               )}
+              {lead.origen.entrada &&
+                lead.origen.entrada !== lead.origen.pagina && (
+                  <div>
+                    <dt className="text-gray-text">Entró por</dt>
+                    <dd className="mt-0.5 break-all text-dark">
+                      {lead.origen.entrada}
+                    </dd>
+                  </div>
+                )}
               <div>
-                <dt className="text-gray-text">Página</dt>
+                <dt className="text-gray-text">Envió el formulario en</dt>
                 <dd className="mt-0.5 break-all text-dark">
                   {lead.origen.pagina || "—"}
                 </dd>

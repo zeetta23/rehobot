@@ -147,6 +147,8 @@ export interface OrigenLead {
   referer: string | null;
   userAgent: string | null;
   fuente: string | null;
+  /** Primera página vista en la visita. Opcional: leads antiguos no lo tienen. */
+  entrada?: string | null;
 }
 
 export interface Lead {

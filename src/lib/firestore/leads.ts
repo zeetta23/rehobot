@@ -14,6 +14,7 @@ import {
   type DocumentData,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { leerPrimeraVisita, clasificarFuente } from "@/lib/origen";
 import type { TipoLead, EstadoLead, NotaLead } from "@/lib/types";
 
 const COL = "leads";
@@ -23,6 +24,8 @@ export interface OrigenLeadInput {
   referer: string | null;
   userAgent: string | null;
   fuente: string | null;
+  /** Primera página vista en la visita (p. ej. /vender-piso/coslada). */
+  entrada?: string | null;
 }
 
 interface BaseLeadInput {
@@ -132,6 +135,10 @@ export interface LeadListadoItem {
   estado: EstadoLead;
   inmuebleTitulo: string | null;
   inmuebleId: string | null;
+  /** "Google", "Facebook", "Directo"… null en leads antiguos. */
+  fuente: string | null;
+  /** Primera página vista en la visita. */
+  entrada: string | null;
   fechaCreacionMs: number;
 }
 
@@ -149,6 +156,8 @@ function mapLeadListado(d: {
     estado: data.estado ?? "nuevo",
     inmuebleTitulo: data.inmuebleTitulo ?? null,
     inmuebleId: data.inmuebleId ?? null,
+    fuente: data.origen?.fuente ?? null,
+    entrada: data.origen?.entrada ?? null,
     fechaCreacionMs:
       typeof data.fechaCreacion?.toMillis === "function"
         ? data.fechaCreacion.toMillis()
@@ -187,6 +196,7 @@ export interface LeadDetalle extends LeadListadoItem {
     referer: string | null;
     userAgent: string | null;
     fuente: string | null;
+    entrada: string | null;
   };
   inmuebleId: string | null;
   inmuebleTitulo: string | null;
@@ -215,6 +225,7 @@ export async function obtenerLeadPorId(
       referer: data.origen?.referer ?? null,
       userAgent: data.origen?.userAgent ?? null,
       fuente: data.origen?.fuente ?? null,
+      entrada: data.origen?.entrada ?? null,
     },
     inmuebleId: data.inmuebleId ?? null,
     inmuebleTitulo: data.inmuebleTitulo ?? null,
@@ -383,14 +394,29 @@ export function colorEstadoLead(estado: EstadoLead): string {
   }[estado];
 }
 
-export function obtenerOrigenDelBrowser(pagina: string): OrigenLeadInput {
+/**
+ * Origen del lead desde el navegador.
+ * - `pagina`: ruta real donde se envió el formulario (el parámetro solo se
+ *   usa como respaldo si no hay window).
+ * - `entrada` y `fuente`: primera página de la visita y de dónde venía
+ *   (Google, Facebook, Directo…), ver `@/lib/origen`.
+ */
+export function obtenerOrigenDelBrowser(paginaRespaldo: string): OrigenLeadInput {
   if (typeof window === "undefined") {
-    return { pagina, referer: null, userAgent: null, fuente: null };
+    return {
+      pagina: paginaRespaldo,
+      referer: null,
+      userAgent: null,
+      fuente: null,
+      entrada: null,
+    };
   }
+  const visita = leerPrimeraVisita();
   return {
-    pagina,
-    referer: document.referrer || null,
+    pagina: window.location.pathname || paginaRespaldo,
+    referer: visita?.referer ?? (document.referrer || null),
     userAgent: navigator.userAgent,
-    fuente: null,
+    fuente: clasificarFuente(visita),
+    entrada: visita?.entrada ?? null,
   };
 }
