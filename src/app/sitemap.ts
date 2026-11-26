@@ -89,7 +89,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
-  // Plusvalía por municipio (se publican junto con su página de vender)
+  // Plusvalía por municipio (todas, aunque su página de vender siga en borrador)
   const paginasPlusvalia: MetadataRoute.Sitemap = municipiosPublicadosConPlusvalia().map((m) => ({
     url: `${APP_URL}/calculadoras/plusvalia-municipal/${m.slug}`,
     lastModified: new Date(m.revisado),

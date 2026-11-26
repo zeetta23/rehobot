@@ -13,7 +13,7 @@ export const venderCasaPadresMayores: Guia = {
   seoTitulo: "Vender la casa de padres mayores o la nuda propiedad",
   seoDescripcion:
     "Opciones para vender la casa de padres mayores: venta, nuda propiedad con usufructo vitalicio o donación. IRPF para mayores de 65, valor del usufructo y autorización judicial si hay demencia.",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
   respuestaDirecta:
     "Si tus padres tienen más de 65 años y venden la que es su vivienda habitual, la ganancia no paga IRPF. También pueden vender solo la nuda propiedad y seguir viviendo en la casa de por vida, con la misma exención si la tenían en pleno dominio al menos tres años. Si alguno tiene demencia y no puede firmar, la venta necesita la persona de apoyo que corresponda y, en la mayoría de los casos, autorización judicial.",

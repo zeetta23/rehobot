@@ -20,7 +20,7 @@ export const camarmaDeEsteruelas: MunicipioSEO = {
   slug: "camarma-de-esteruelas",
   nombre: "Camarma de Esteruelas",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso o casa en Camarma de Esteruelas | Rehobot",

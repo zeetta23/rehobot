@@ -24,7 +24,7 @@ export const azuquecaDeHenares: MunicipioSEO = {
   slug: "azuqueca-de-henares",
   nombre: "Azuqueca de Henares",
   provincia: "Guadalajara",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Azuqueca de Henares: precio 2026",

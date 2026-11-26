@@ -20,7 +20,7 @@ export const meco: MunicipioSEO = {
   slug: "meco",
   nombre: "Meco",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Meco: plusvalía y precio | Rehobot",

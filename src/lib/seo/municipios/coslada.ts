@@ -21,7 +21,7 @@ export const coslada: MunicipioSEO = {
   slug: "coslada",
   nombre: "Coslada",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Coslada: precio 2026 y plusvalía | Rehobot",

@@ -14,7 +14,7 @@ export const venderPisoOcupado: Guia = {
   seoTitulo: "Vender un piso ocupado: recuperarlo o venderlo así",
   seoDescripcion:
     "Qué hacer con un piso ocupado: vías legales para recuperarlo (juicio civil rápido, denuncia penal, juicio rápido desde 2025) o venderlo ocupado a un inversor. Lo que cambió en 2025 y 2026.",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
   respuestaDirecta:
     "Tienes dos caminos: recuperar primero la vivienda por la vía judicial y venderla libre, que es como obtendrás el mejor precio, o venderla ocupada a un inversor que asume el problema a cambio de pagar menos. Ninguna ley prohíbe vender un piso ocupado. Para recuperarlo, los particulares tienen un procedimiento civil rápido desde 2018 y, desde abril de 2025, la ocupación de viviendas puede tramitarse por juicio rápido penal.",

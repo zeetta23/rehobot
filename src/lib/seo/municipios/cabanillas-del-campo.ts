@@ -24,7 +24,7 @@ export const cabanillasDelCampo: MunicipioSEO = {
   slug: "cabanillas-del-campo",
   nombre: "Cabanillas del Campo",
   provincia: "Guadalajara",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Cabanillas del Campo | Rehobot",

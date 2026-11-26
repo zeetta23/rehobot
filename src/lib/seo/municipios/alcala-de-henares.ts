@@ -21,7 +21,7 @@ export const alcalaDeHenares: MunicipioSEO = {
   slug: "alcala-de-henares",
   nombre: "Alcalá de Henares",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Alcalá de Henares: precio 2026 | Rehobot",

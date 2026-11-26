@@ -13,7 +13,7 @@ export const venderPisoConInquilino: Guia = {
   seoTitulo: "Vender un piso con inquilino: tanteo, retracto y contrato",
   seoDescripcion:
     "Cómo vender un piso alquilado: el comprador se subroga en el contrato, derecho de tanteo y retracto del inquilino (sin renuncia posible desde octubre de 2026), fianza e IRPF.",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
   respuestaDirecta:
     "Puedes vender un piso con inquilino: el comprador se queda con el contrato de alquiler y debe respetarlo al menos durante los primeros cinco años (siete si el casero era una empresa). Antes de vender tienes que ofrecérselo al inquilino al mismo precio, que tiene 30 días para decidir. Desde el 8 de octubre de 2026 ya no se puede pactar en el contrato que el inquilino renuncie a ese derecho.",

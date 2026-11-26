@@ -12,7 +12,7 @@ export const venderPisoDivorcio: Guia = {
   seoTitulo: "Vender el piso en un divorcio: opciones e impuestos",
   seoDescripcion:
     "Qué hacer con la vivienda en un divorcio: venderla o que uno se la quede (extinción de condominio). IRPF, actos jurídicos documentados, plusvalía municipal e hipoteca.",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
   respuestaDirecta:
     "En un divorcio hay dos salidas para la vivienda: venderla a un tercero y repartir el dinero, o que uno de los dos se la quede pagando su parte al otro. Si uno se la queda, no hay plusvalía municipal y se paga un impuesto de actos jurídicos documentados (0,75 % en Madrid, 1,5 % en Castilla-La Mancha) solo sobre la parte que adquiere. En ambos casos, la hipoteca sigue a nombre de los dos hasta que el banco acepte otra cosa.",

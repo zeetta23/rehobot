@@ -20,7 +20,7 @@ export const losSantosDeLaHumosa: MunicipioSEO = {
   nombre: "Los Santos de la Humosa",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Los Santos de la Humosa | Rehobot",

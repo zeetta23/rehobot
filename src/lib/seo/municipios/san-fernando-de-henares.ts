@@ -19,7 +19,7 @@ export const sanFernandoDeHenares: MunicipioSEO = {
   slug: "san-fernando-de-henares",
   nombre: "San Fernando de Henares",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en San Fernando de Henares: precio 2026",

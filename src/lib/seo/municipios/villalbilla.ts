@@ -22,7 +22,7 @@ export const villalbilla: MunicipioSEO = {
   nombre: "Villalbilla",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Villalbilla: precio y plusvalía | Rehobot",

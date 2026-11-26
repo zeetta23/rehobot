@@ -1,6 +1,6 @@
 import { calcularPlusvalia } from "./calcular";
 import { PLUSVALIA_MUNICIPIOS } from "./municipios";
-import { municipiosVisibles, municipiosPublicados, obtenerMunicipio, type MunicipioSEO } from "@/lib/seo/municipios";
+import { todosLosMunicipios, type MunicipioSEO } from "@/lib/seo/municipios";
 
 /**
  * Páginas /calculadoras/plusvalia-municipal/[municipio].
@@ -16,17 +16,19 @@ function tienePlusvalia(m: MunicipioSEO): boolean {
   return Boolean(m.plusvalia && PLUSVALIA_MUNICIPIOS[m.slug]);
 }
 
+/**
+ * Las páginas de plusvalía se publican todas (fase 1), aunque la página de
+ * vender del municipio siga en borrador: son datos de ordenanza, no texto
+ * genérico, y no compiten con nada.
+ */
 export function municipiosConPlusvalia(): MunicipioSEO[] {
-  return municipiosVisibles().filter(tienePlusvalia);
+  return todosLosMunicipios().filter(tienePlusvalia);
 }
 
-export function municipiosPublicadosConPlusvalia(): MunicipioSEO[] {
-  return municipiosPublicados().filter(tienePlusvalia);
-}
+export const municipiosPublicadosConPlusvalia = municipiosConPlusvalia;
 
 export function obtenerMunicipioPlusvalia(slug: string): MunicipioSEO | undefined {
-  const m = obtenerMunicipio(slug);
-  return m && tienePlusvalia(m) ? m : undefined;
+  return municipiosConPlusvalia().find((m) => m.slug === slug);
 }
 
 export function tienePaginaPlusvalia(slug: string): boolean {

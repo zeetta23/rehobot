@@ -24,7 +24,7 @@ export const daganzo: MunicipioSEO = {
   slug: "daganzo",
   nombre: "Daganzo de Arriba",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso o casa en Daganzo de Arriba | Rehobot",

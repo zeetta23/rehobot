@@ -141,6 +141,11 @@ export function municipiosPublicados(): MunicipioSEO[] {
   return TODOS.filter((m) => m.publicado);
 }
 
+/** Todas las fichas, publicadas o no (p. ej. para las páginas de plusvalía, que van por su cuenta). */
+export function todosLosMunicipios(): MunicipioSEO[] {
+  return TODOS;
+}
+
 export function obtenerMunicipio(slug: string): MunicipioSEO | undefined {
   return municipiosVisibles().find((m) => m.slug === slug);
 }

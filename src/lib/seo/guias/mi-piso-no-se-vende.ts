@@ -11,7 +11,7 @@ export const miPisoNoSeVende: Guia = {
   seoTitulo: "Mi piso no se vende en Idealista: causas y soluciones",
   seoDescripcion:
     "Por qué tu piso no se vende aunque lleve meses anunciado en Idealista o Fotocasa: precio, fotos, anuncio y documentación. Qué revisar y cómo relanzarlo sin malvender.",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
   respuestaDirecta:
     "Si tu piso lleva meses anunciado y no recibe visitas ni ofertas, casi siempre falla una de tres cosas: un precio por encima de lo que el comprador puede financiar, un anuncio que no destaca en la primera semana, o la documentación. Lo que más funciona no es bajar un poco cada mes, sino revisar el precio con ventas reales de tu zona y relanzar el anuncio bien hecho.",

@@ -18,7 +18,7 @@ export const guadalajara: MunicipioSEO = {
   slug: "guadalajara",
   nombre: "Guadalajara",
   provincia: "Guadalajara",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Guadalajara: precio 2026 | Rehobot",

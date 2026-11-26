@@ -24,7 +24,7 @@ export const torrejonDeArdoz: MunicipioSEO = {
   slug: "torrejon-de-ardoz",
   nombre: "Torrejón de Ardoz",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Torrejón de Ardoz: precio 2026 | Rehobot",

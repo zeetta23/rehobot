@@ -16,6 +16,7 @@ import {
   tituloPlusvalia,
 } from "@/lib/plusvalia/paginas";
 import { ZONAS_TRABAJO, slugMunicipio } from "@/lib/seo/corredor";
+import { obtenerMunicipio } from "@/lib/seo/municipios";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://rehobot-rose.vercel.app";
@@ -38,7 +39,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: titulo },
     description: descripcion.slice(0, 160),
     alternates: { canonical: `/calculadoras/plusvalia-municipal/${m.slug}` },
-    robots: m.publicado ? undefined : { index: false, follow: false },
   };
 }
 
@@ -60,12 +60,13 @@ export default async function PlusvaliaMunicipioPage({ params }: Props) {
   const faqs = faqsPlusvalia(m);
   const conPlusvalia = new Set(municipiosConPlusvalia().map((x) => x.slug));
   const vecinos = m.vecinos.filter((s) => conPlusvalia.has(s));
+  const conPaginaVenta = Boolean(obtenerMunicipio(m.slug));
 
   const opciones: OpcionMunicipio[] = ZONAS_TRABAJO.flatMap((z) =>
     z.municipios.map((nombre) => ({ nombre, slug: slugMunicipio(nombre), zona: z.zona })),
   )
     .filter((o) => conPlusvalia.has(o.slug))
-    .map((o) => ({ ...o, conPagina: true }))
+    .map((o) => ({ ...o, conPagina: Boolean(obtenerMunicipio(o.slug)) }))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 
   const respuesta = `En ${m.nombre} la plusvalía municipal tiene un tipo de gravamen del ${textoTipo(m.slug)}. La paga quien vende (o los herederos) y se calcula sobre el valor catastral del suelo y los años que has tenido la vivienda, o sobre la ganancia real si es menor. Si vendes por menos de lo que compraste, no se paga.`;
@@ -196,11 +197,20 @@ export default async function PlusvaliaMunicipioPage({ params }: Props) {
               {p.bonificacionHerencias ??
                 `No hemos podido confirmar en la ordenanza publicada si ${m.nombre} aplica alguna bonificación en herencias. Consúltanos tu caso o pregunta en el ayuntamiento antes de presentar la declaración.`}
             </p>
-            <p className="mt-4 font-body text-sm">
-              <Link href="/guias/vender-piso-heredado" className="font-medium text-navy underline underline-offset-2 hover:text-gold">
-                Guía: vender un piso heredado
-              </Link>
-            </p>
+            <div className="mt-6 rounded-2xl bg-cream p-6 ring-1 ring-gold/30">
+              <p className="font-display text-lg font-semibold text-navy">¿Has heredado una vivienda en {m.nombre}?</p>
+              <p className="mt-2 font-body text-sm leading-relaxed text-dark">
+                Te ayudamos a saber cuánto vale, qué impuestos te tocan y qué hacer si sois varios herederos. Sin compromiso.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link href="/guias/vender-piso-heredado" className="inline-flex rounded-full bg-navy px-5 py-2.5 font-body text-sm font-medium text-white hover:bg-navy-medium">
+                  Guía: vender un piso heredado
+                </Link>
+                <Link href="/vender#valoracion" className="inline-flex rounded-full border border-navy/15 px-5 py-2.5 font-body text-sm font-medium text-navy hover:border-navy">
+                  Valorar la vivienda
+                </Link>
+              </div>
+            </div>
           </section>
 
           {faqs.length > 0 && (
@@ -229,8 +239,8 @@ export default async function PlusvaliaMunicipioPage({ params }: Props) {
           <div className="rounded-2xl bg-navy p-6 text-white">
             <p className="font-display text-lg font-semibold">¿Vas a vender en {m.nombre}?</p>
             <p className="mt-2 font-body text-sm leading-relaxed text-white/70">Mira cuánto vale tu vivienda y cómo venderla al precio correcto.</p>
-            <Link href={`/vender-piso/${m.slug}`} className="mt-5 inline-flex rounded-full bg-gold px-5 py-2.5 font-body text-sm font-medium text-navy hover:bg-gold-light">
-              Vender piso en {m.nombre}
+            <Link href={conPaginaVenta ? `/vender-piso/${m.slug}` : "/vender"} className="mt-5 inline-flex rounded-full bg-gold px-5 py-2.5 font-body text-sm font-medium text-navy hover:bg-gold-light">
+              {conPaginaVenta ? `Vender piso en ${m.nombre}` : "Vender tu vivienda"}
             </Link>
           </div>
           <Link href="/calculadoras/gastos-venta-vivienda" className="block rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md">

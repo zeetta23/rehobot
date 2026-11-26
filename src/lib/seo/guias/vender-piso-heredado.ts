@@ -12,7 +12,7 @@ export const venderPisoHeredado: Guia = {
   seoTitulo: "Vender un piso heredado: pasos e impuestos en 2026",
   seoDescripcion:
     "Cómo vender un piso heredado en Madrid o Guadalajara: aceptar la herencia, Impuesto de Sucesiones, plusvalía municipal, IRPF al vender y qué hacer si un heredero no quiere vender.",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
   respuestaDirecta:
     "Para vender un piso heredado primero hay que aceptar la herencia, pagar el Impuesto de Sucesiones y la plusvalía municipal en seis meses e inscribir el piso a nombre de los herederos. Al venderlo, solo se paga IRPF por la diferencia entre el precio de venta y el valor que se declaró en la herencia. En Madrid y Castilla-La Mancha, hijos, cónyuge y padres tienen bonificaciones muy altas en Sucesiones, pero algunas se pierden si vendes demasiado pronto.",

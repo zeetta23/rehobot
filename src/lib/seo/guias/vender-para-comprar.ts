@@ -11,7 +11,7 @@ export const venderParaComprar: Guia = {
   seoTitulo: "Vender tu casa para comprar otra: reinversión y plazos",
   seoDescripcion:
     "Cómo vender tu vivienda habitual para comprar otra sin pagar IRPF por la ganancia: exención por reinversión, plazo de 2 años, qué pasa con la hipoteca y exención para mayores de 65.",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
   respuestaDirecta:
     "Si vendes tu vivienda habitual y reinviertes lo obtenido en otra vivienda habitual en los dos años anteriores o posteriores a la venta, la ganancia no tributa en el IRPF. Si reinviertes solo una parte, la exención es proporcional. Si tienes más de 65 años, la ganancia por vender tu vivienda habitual está exenta aunque no compres otra.",

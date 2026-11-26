@@ -11,7 +11,7 @@ export const venderConHipoteca: Guia = {
   seoTitulo: "Vender un piso con hipoteca pendiente: pasos y comisiones",
   seoDescripcion:
     "Cómo vender tu piso sin haber terminado de pagar la hipoteca: cancelación en la notaría, comisiones máximas por amortizar, subrogación del comprador y cancelación registral.",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
   respuestaDirecta:
     "Sí, puedes vender tu piso aunque te quede hipoteca. Lo habitual es cancelarla el mismo día de la firma: el banco calcula lo que debes, se le paga en la notaría con parte del precio y el comprador recibe el piso libre de cargas. Dependiendo de tu préstamo, el banco puede cobrarte una comisión por amortizar antes de tiempo, con unos máximos fijados por ley.",
