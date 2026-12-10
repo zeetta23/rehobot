@@ -25,7 +25,7 @@ export const villalbilla: MunicipioSEO = {
   publicado: true,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender casa en Villalbilla: precio y plusvalía | Rehobot",
+  seoTitulo: "Vender casa en Villalbilla: precio, tasación y plusvalía",
   seoDescripcion:
     "Cómo vender tu casa o chalet en Villalbilla y sus núcleos (Los Hueros, Zulema…): plusvalía municipal al 30 %, conexiones con Alcalá y cómo fijar un precio realista.",
 

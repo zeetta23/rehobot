@@ -24,7 +24,7 @@ export const yunqueraDeHenares: MunicipioSEO = {
   slug: "yunquera-de-henares",
   nombre: "Yunquera de Henares",
   provincia: "Guadalajara",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso o casa en Yunquera de Henares | Rehobot",
@@ -48,6 +48,58 @@ export const yunqueraDeHenares: MunicipioSEO = {
         "Está a 14 km de Guadalajara y unos 65 km de Madrid, por la CM-101 o la A-2 / R-2 (salida 54). Tiene estación en la línea de tren convencional Madrid-Barcelona, con trenes diarios hacia Guadalajara, Alcalá y Madrid-Chamartín, aunque no es parada de Cercanías.",
     },
     CONTEXTO_ITP_GUADALAJARA,
+  ],
+
+  /*
+   * Vivienda — fuente verificada el 2026-12-10: Dirección General del Catastro,
+   * estadística «Viviendas unifamiliares y colectivas por año de antigüedad»
+   * (otras estadísticas, año 2019, ámbito municipal, provincia de Guadalajara):
+   * https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx
+   * Porcentajes calculados sobre el total de viviendas del municipio en esa
+   * tabla. Es la última edición publicada con desglose municipal (el Censo
+   * 2021 del INE no estaba accesible el día de la verificación).
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas en el Catastro", valor: "2.109" },
+      { etiqueta: "Unifamiliares (casas y chalets)", valor: "60 %" },
+      { etiqueta: "Construidas desde el año 2000", valor: "57 %" },
+      { etiqueta: "Anteriores a 1980", valor: "28 %" },
+    ],
+    texto:
+      "Yunquera tiene un parque mixto: seis de cada diez viviendas son casas y cuatro son pisos, con mucha obra de 2000 en adelante pero también casi un 30 % anterior a 1980. Para fijar el precio, compara solo con viviendas del mismo tipo y de una época parecida.",
+    fuente: "Dirección General del Catastro",
+    periodo: "2019",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx",
+  },
+
+  /*
+   * Zonas — fuentes verificadas el 2026-12-10:
+   * - Nota de prensa del Ayuntamiento, pleno 25-06-2026 (CEIP Virgen de la Granja;
+   *   Sector 4 entre el entorno del colegio y la calle Quevedo, PAU resuelto para
+   *   buscar nuevo urbanizador): https://www.yunqueradehenares.com/wp-content/uploads/2026/07/Nota-de-Prensa-_PLENO-ORDINARIO-DEL-25-DE-JUNIO-DE-2026.pdf
+   * - Nota de prensa del Ayuntamiento, agosto 2026 (petición a Renfe de pantallas
+   *   acústicas, «viviendas muy próximas a la línea»): https://www.yunqueradehenares.com/wp-content/uploads/2026/08/Nota-de-Prensa-RENFE-peticion-medidas-contra-ruidos.pdf
+   * - BOP Guadalajara 2025 (Sector 1: vivienda unifamiliar aislada o adosada, 2 plantas):
+   *   https://boletin.dguadalajara.es/boletin/pdf/pdf2025_2825.pdf ; bases para nuevo
+   *   agente urbanizador del S-1 (agosto 2026): https://boletin.dguadalajara.es/boletin/pdf/pdf2026_2204.pdf
+   */
+  zonas: [
+    {
+      titulo: "Casco de Yunquera",
+      texto:
+        "Yunquera tiene un único núcleo, donde están todas las viviendas y los servicios, como el colegio Virgen de la Granja. Conviven casas de pueblo, pisos y viviendas más recientes.",
+    },
+    {
+      titulo: "Cerca de la vía del tren",
+      texto:
+        "El pueblo tiene estación en la línea Madrid-Guadalajara-Sigüenza. Hay viviendas muy cerca de la vía, y en 2026 el ayuntamiento pidió a Renfe pantallas contra el ruido de los trenes de viajeros y mercancías.",
+    },
+    {
+      titulo: "Ampliaciones pendientes (Sectores 1 y 4)",
+      texto:
+        "Son dos zonas de crecimiento que llevan años paradas y que el ayuntamiento intenta reactivar en 2026. En el Sector 1 el plan prevé sobre todo casas unifamiliares de dos plantas, aisladas o adosadas. Si salen adelante, habrá más oferta nueva en el pueblo.",
+    },
   ],
 
   compradores: [

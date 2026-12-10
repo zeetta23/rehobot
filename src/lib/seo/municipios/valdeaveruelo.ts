@@ -24,7 +24,7 @@ export const valdeaveruelo: MunicipioSEO = {
   nombre: "Valdeaveruelo",
   provincia: "Guadalajara",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Valdeaveruelo y Sotolargo | Rehobot",
@@ -48,6 +48,46 @@ export const valdeaveruelo: MunicipioSEO = {
         "Está a 14 km de Guadalajara y unos 60 de Madrid, junto a la N-320, con acceso a la N-II y a la R-2. Tiene consultorio médico en el centro sociocultural.",
     },
     CONTEXTO_ITP_GUADALAJARA,
+  ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, recogido en la ficha municipal 2025 del Instituto de
+   * Estadística de Castilla-La Mancha (apartado 4, «Viviendas según uso»):
+   * total 742, principales 454, no principales 288.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "742" },
+      { etiqueta: "Residencia habitual", valor: "61 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "39 %" },
+    ],
+    texto:
+      "Casi cuatro de cada diez viviendas no son residencia habitual, sino segundas residencias o casas vacías. Es un mercado pequeño: compara solo con casas parecidas de tu mismo núcleo.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Junta de Castilla-La Mancha)",
+    periodo: "1 de enero de 2021",
+    url: "https://estadistica.castillalamancha.es/sites/default/files/fichas_municipales/2025/GUADALAJARA/19300.pdf",
+  },
+
+  /**
+   * Zonas — verificado el 2026-12-10: POM de Valdeaveruelo (BOP Guadalajara
+   * 20-10-2004): https://www.valdeaveruelo.com/wp-content/uploads/POM-VALDEAVERUELO.pdf
+   * Modificación Puntual nº 1 del POM (BOP nº 185, 29-09-2025, enlace único
+   * en la N-320): https://boletin.dguadalajara.es/boletin/pdf/pdf2025_2863.pdf
+   * Población por núcleos (INE, nomenclátor 2025, vía citypopulation.de):
+   * Sotolargo 891 de 1.312 hab.
+   */
+  zonas: [
+    {
+      titulo: "Casco de Valdeaveruelo",
+      texto:
+        "El pueblo tradicional, rodeado de pequeñas zonas de chalets aislados, pareados o adosados. Aquí están el ayuntamiento y los servicios del día a día.",
+    },
+    {
+      titulo: "Urbanización Sotolargo",
+      texto:
+        "Chalets en parcela grande dentro de un encinar, a unos 2 km del pueblo y junto a la N-320. Es donde vive la mayoría de los vecinos del municipio.",
+    },
   ],
 
   compradores: [

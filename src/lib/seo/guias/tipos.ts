@@ -19,6 +19,8 @@ export interface SeccionGuia {
   pasos?: boolean;
   /** Recuadro destacado (aviso, consejo). */
   aviso?: string;
+  /** Enlaces internos al final de la sección (calculadoras, otras guías…). */
+  enlaces?: { texto: string; href: string }[];
 }
 
 export interface FuenteGuia {

@@ -22,7 +22,7 @@ export const valverdeDeAlcala: MunicipioSEO = {
   nombre: "Valverde de Alcalá",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Valverde de Alcalá (Madrid) | Rehobot",
@@ -46,6 +46,26 @@ export const valverdeDeAlcala: MunicipioSEO = {
         "Tiene la Finca de los Ángeles, un antiguo convento con almazara, y la iglesia de Santo Tomás Apóstol. Cuenta con colegio rural agrupado y consulta médica municipal tres días por semana.",
     },
   ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, explotación de la Comunidad de Madrid (datos abiertos,
+   * «Viviendas familiares convencionales por tipo de vivienda. Municipios»):
+   * total 294, principales 212, no principales 82. Datos redondeados a
+   * múltiplos de 3 por secreto estadístico.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "294" },
+      { etiqueta: "Residencia habitual", valor: "72 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "28 %" },
+    ],
+    texto:
+      "Siete de cada diez viviendas son residencia habitual. Es un pueblo muy pequeño, con poca oferta, así que cada venta cuenta como referencia de precio.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Comunidad de Madrid)",
+    periodo: "1 de enero de 2021",
+    url: "https://datos.comunidad.madrid/dataset/censo_2021_viviendas_familiares_por_tipo",
+  },
 
   compradores: [
     "Familias que buscan casa con espacio en un entorno rural, a pocos minutos de Alcalá y Villalbilla.",

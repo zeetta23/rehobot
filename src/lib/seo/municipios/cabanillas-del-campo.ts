@@ -27,7 +27,7 @@ export const cabanillasDelCampo: MunicipioSEO = {
   publicado: true,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender piso en Cabanillas del Campo | Rehobot",
+  seoTitulo: "Vender piso en Cabanillas del Campo: precio y tasación",
   seoDescripcion:
     "Cómo vender tu vivienda en Cabanillas del Campo: plusvalía al 30 % con bonificación del 95 % en herencias sin condiciones, conexiones con Guadalajara y cómo fijar el precio.",
 

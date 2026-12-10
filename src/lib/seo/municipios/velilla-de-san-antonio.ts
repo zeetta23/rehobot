@@ -22,7 +22,7 @@ export const velillaDeSanAntonio: MunicipioSEO = {
   slug: "velilla-de-san-antonio",
   nombre: "Velilla de San Antonio",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Velilla de San Antonio | Rehobot",
@@ -49,6 +49,49 @@ export const velillaDeSanAntonio: MunicipioSEO = {
       titulo: "Sin estadística oficial de precios",
       texto:
         "El Ministerio solo publica valores de tasación de municipios de más de 25.000 habitantes. En Velilla el precio hay que apoyarlo en ventas reales del municipio y de Mejorada del Campo.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28167; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "5.390" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "50 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "6 %" },
+    ],
+    texto:
+      "Velilla creció sobre todo en los años 90 y 2000: solo un 6 % de sus inmuebles es anterior a 1980. Casi todo es relativamente reciente, así que lo que diferencia una vivienda de otra es la zona, la planta, el garaje y el estado.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Sectores: Nomenclátor de la Comunidad de Madrid 2025
+   *   (https://gestiona3.madrid.org/iestadis/fijas/estructu/general/territorio/descarga/nomenme25.pdf).
+   * - Sector XXIII «Velilla Urbanizaciones»: Ayuntamiento (ayto-velilla.es,
+   *   9-12-2020 «pasarela que une estas urbanizaciones con el núcleo» y
+   *   4-8-2023 zona forestal); estatutos Junta de Compensación BOCM 22-09-2012.
+   */
+  zonas: [
+    {
+      titulo: "Casco antiguo",
+      texto:
+        "El centro del pueblo, con el Ayuntamiento y los servicios principales. Aquí está la vivienda más antigua de Velilla.",
+    },
+    {
+      titulo: "Velilla Urbanizaciones (Sector XXIII)",
+      texto:
+        "Zona residencial más reciente, unida al núcleo del pueblo por una pasarela peatonal. El Ayuntamiento ha ido completando parques y una zona forestal.",
     },
   ],
 

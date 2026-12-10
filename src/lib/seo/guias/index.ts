@@ -7,6 +7,14 @@ import { venderPisoConInquilino } from "./vender-piso-con-inquilino";
 import { venderPisoDivorcio } from "./vender-piso-divorcio";
 import { venderPisoHeredado } from "./vender-piso-heredado";
 import { venderPisoOcupado } from "./vender-piso-ocupado";
+import { exencionReinversionViviendaHabitual } from "./exencion-reinversion-vivienda-habitual";
+import { impuestosVenderPisoIrpf } from "./impuestos-vender-piso-irpf";
+import { valorReferenciaCatastro } from "./valor-referencia-catastro";
+import { documentosParaVenderUnPiso } from "./documentos-para-vender-un-piso";
+import { venderPisoProindivisoHerederos } from "./vender-piso-proindiviso-herederos";
+import { venderViviendaProteccionOficialMadrid } from "./vender-vivienda-proteccion-oficial-madrid";
+import { venderViviendaProteccionOficialCastillaLaMancha } from "./vender-vivienda-proteccion-oficial-castilla-la-mancha";
+import { cuantoTardaEnVenderseUnPiso } from "./cuanto-tarda-en-venderse-un-piso";
 
 export type { Guia } from "./tipos";
 
@@ -20,6 +28,14 @@ const TODAS: Guia[] = [
   venderParaComprar,
   miPisoNoSeVende,
   venderCasaPadresMayores,
+  exencionReinversionViviendaHabitual,
+  impuestosVenderPisoIrpf,
+  valorReferenciaCatastro,
+  documentosParaVenderUnPiso,
+  venderPisoProindivisoHerederos,
+  venderViviendaProteccionOficialMadrid,
+  venderViviendaProteccionOficialCastillaLaMancha,
+  cuantoTardaEnVenderseUnPiso,
 ];
 
 /** En `npm run dev` se ven los borradores; en producción, solo las publicadas. */

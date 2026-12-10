@@ -18,7 +18,7 @@ export const cobena: MunicipioSEO = {
   slug: "cobena",
   nombre: "Cobeña",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso o casa en Cobeña: plusvalía y precio | Rehobot",
@@ -45,6 +45,51 @@ export const cobena: MunicipioSEO = {
       titulo: "Servicios del pueblo",
       texto:
         "Tiene colegio público (Villa de Cobeña) y consultorio médico, que depende del centro de salud de Algete.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28041; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "2.791" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "59 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "6 %" },
+    ],
+    texto:
+      "Cobeña es un municipio de vivienda reciente: casi seis de cada diez inmuebles son de 2000 en adelante y solo un 6 % es anterior a 1980. El comprador suele comparar entre promociones parecidas, así que conviene destacar lo que hace distinta la tuya.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Modificación Puntual NNSS UE-4/12, Ayuntamiento de Cobeña (mayo 2026):
+   *   el casco tradicional «apenas ha modificado sus edificaciones y tipologías
+   *   en los últimos veinte años, puesto que el crecimiento del municipio se ha
+   *   producido en los sectores urbanizables exteriores»; tipología unifamiliar
+   *   al oeste, en el SAU-4 (comunidad.madrid/transparencia/sites/default/files/
+   *   regulation/documents/m_puntual_mayo_2026.pdf).
+   * - Sectores SAU 4 y SAU 7: Nomenclátor de la Comunidad de Madrid 2025 (https://gestiona3.madrid.org/iestadis/fijas/estructu/general/territorio/descarga/nomenme25.pdf).
+   */
+  zonas: [
+    {
+      titulo: "Casco tradicional",
+      texto:
+        "El centro de siempre, compacto y fácil de recorrer a pie. Según el Ayuntamiento, apenas ha cambiado en los últimos veinte años, porque el pueblo ha crecido hacia fuera.",
+    },
+    {
+      titulo: "Sectores nuevos (SAU)",
+      texto:
+        "Los desarrollos de las últimas décadas alrededor del casco, como los sectores SAU-4 y SAU-7, con mucha vivienda unifamiliar. Aquí está la mayor parte de la vivienda construida desde el año 2000.",
     },
   ],
 

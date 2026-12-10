@@ -17,7 +17,7 @@ export const anchuelo: MunicipioSEO = {
   nombre: "Anchuelo",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Anchuelo: cómo fijar el precio | Rehobot",
@@ -39,6 +39,55 @@ export const anchuelo: MunicipioSEO = {
       titulo: "Pueblo con colegio y escuela infantil",
       texto:
         "Tiene colegio (CRA Amigos de la Paz) y casa de niños para los más pequeños, y conserva la iglesia de Santa María Magdalena, del siglo XVI.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28012; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "633" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "56 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "24 %" },
+    ],
+    texto:
+      "Con algo más de 600 inmuebles residenciales, Anchuelo es un mercado muy pequeño. Conviven el casco antiguo (uno de cada cuatro inmuebles es anterior a 1980) con vivienda construida desde el año 2000 al norte del pueblo.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Plan General de Anchuelo, Avance, Memoria de Información (abril 2019),
+   *   áreas homogéneas AH-1 Casco Antiguo, AH-2 Ensanche, AH-3 Residencial
+   *   Unifamiliar (s. XXI, al norte de la M-213) y AH-4 Residencial
+   *   Multifamiliar (la única del municipio)
+   *   (comunidad.madrid/transparencia/sites/default/files/regulation/documents/
+   *   bi-01_memoria_informativa.pdf).
+   */
+  zonas: [
+    {
+      titulo: "Casco antiguo",
+      texto:
+        "El núcleo medieval, con calles estrechas alrededor de la iglesia de Santa María Magdalena. Predominan las casas tradicionales de dos plantas pegadas a la calle, muchas sin garaje.",
+    },
+    {
+      titulo: "Ensanche sur",
+      texto:
+        "El crecimiento alrededor del casco hacia el sur, con parcelas más grandes y casas aisladas, y calles todavía irregulares.",
+    },
+    {
+      titulo: "Zona norte",
+      texto:
+        "Barrio construido en este siglo al norte de la M-213, con calles anchas y trazado regular. Es sobre todo de chalets, y aquí está el único conjunto de pisos del pueblo.",
     },
   ],
 

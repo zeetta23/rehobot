@@ -23,7 +23,7 @@ export const quer: MunicipioSEO = {
   nombre: "Quer",
   provincia: "Guadalajara",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Quer (Guadalajara) | Rehobot",
@@ -48,6 +48,29 @@ export const quer: MunicipioSEO = {
     },
     CONTEXTO_ITP_GUADALAJARA,
   ],
+
+  /*
+   * Vivienda — fuente verificada el 2026-12-10: Dirección General del Catastro,
+   * estadística «Viviendas unifamiliares y colectivas por año de antigüedad»
+   * (otras estadísticas, año 2019, ámbito municipal, provincia de Guadalajara):
+   * https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx
+   * Porcentajes calculados sobre el total de viviendas del municipio en esa
+   * tabla. Es la última edición publicada con desglose municipal (el Censo
+   * 2021 del INE no estaba accesible el día de la verificación).
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas en el Catastro", valor: "351" },
+      { etiqueta: "Unifamiliares (casas y chalets)", valor: "99 %" },
+      { etiqueta: "Construidas desde el año 2000", valor: "83 %" },
+      { etiqueta: "Anteriores a 1980", valor: "14 %" },
+    ],
+    texto:
+      "Casi todo el parque son casas unifamiliares recientes: más de ocho de cada diez son de 2000 en adelante. Con tan pocas viviendas hay pocas ventas, así que conviene comparar también con casas parecidas de los pueblos de al lado.",
+    fuente: "Dirección General del Catastro",
+    periodo: "2019",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx",
+  },
 
   compradores: [
     "Familias que buscan casa con espacio y entorno natural, cerca de Alovera y Azuqueca.",

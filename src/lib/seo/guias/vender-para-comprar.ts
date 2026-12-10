@@ -78,6 +78,6 @@ export const venderParaComprar: Guia = {
     { nombre: "Real Decreto-ley 29/2026 (cambio en vivienda habitual de mayores)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-20823" },
     { nombre: "Agencia Tributaria: Manual práctico de Renta 2025", url: "https://sede.agenciatributaria.gob.es/static_files/Sede/Biblioteca/Manual/Practicos/IRPF/IRPF-2025/ManualRenta2025Parte1_es_es.pdf" },
   ],
-  relacionadas: ["vender-piso-con-hipoteca", "vender-casa-padres-mayores", "vender-piso-heredado"],
+  relacionadas: ["exencion-reinversion-vivienda-habitual", "impuestos-vender-piso-irpf", "vender-piso-con-hipoteca", "vender-casa-padres-mayores"],
   enlazarCalculadora: true,
 };

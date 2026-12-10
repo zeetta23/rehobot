@@ -14,10 +14,19 @@ export const venderCasaPadresMayores: Guia = {
   seoDescripcion:
     "Opciones para vender la casa de padres mayores: venta, nuda propiedad con usufructo vitalicio o donación. IRPF para mayores de 65, valor del usufructo y autorización judicial si hay demencia.",
   publicado: true,
-  revisado: "2026-11-26",
+  revisado: "2026-12-10",
   respuestaDirecta:
     "Si tus padres tienen más de 65 años y venden la que es su vivienda habitual, la ganancia no paga IRPF. También pueden vender solo la nuda propiedad y seguir viviendo en la casa de por vida, con la misma exención si la tenían en pleno dominio al menos tres años. Si alguno tiene demencia y no puede firmar, la venta necesita la persona de apoyo que corresponda y, en la mayoría de los casos, autorización judicial.",
   secciones: [
+    {
+      titulo: "¿Puede vender su casa una persona de 80 años o más?",
+      parrafos: [
+        "Sí. La edad no limita la capacidad para vender: una persona de 80, 85 o 90 años que entiende lo que firma puede vender su casa como cualquier otra. En la firma, el notario comprueba que comprende la operación y que la decisión es suya.",
+        "Solo hace falta algo más si la persona necesita apoyo para decidir (por ejemplo, por deterioro cognitivo): entonces entran en juego las medidas de apoyo y, a menudo, la autorización judicial que explicamos más abajo.",
+      ],
+      aviso:
+        "Consejo: si vais a vender, conviene que tu padre o tu madre vaya a la notaría acompañado y con tiempo, y que lo haya hablado antes con la familia. Evita dudas y problemas después.",
+    },
     {
       titulo: "Las tres opciones",
       lista: [
@@ -61,6 +70,11 @@ export const venderCasaPadresMayores: Guia = {
     },
   ],
   faqs: [
+    {
+      pregunta: "¿Una persona mayor de 80 años puede vender su casa?",
+      respuesta:
+        "Sí. La edad por sí sola no impide vender. Basta con que entienda lo que firma; el notario lo comprueba en la firma. Si necesita apoyo para decidir, hay que seguir el procedimiento de las medidas de apoyo.",
+    },
     {
       pregunta: "¿Mis padres pagan IRPF si venden su casa con más de 65 años?",
       respuesta:

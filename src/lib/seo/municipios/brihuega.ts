@@ -28,7 +28,7 @@ export const brihuega: MunicipioSEO = {
   nombre: "Brihuega",
   provincia: "Guadalajara",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Brihuega: plusvalía e impuestos | Rehobot",
@@ -55,6 +55,58 @@ export const brihuega: MunicipioSEO = {
       titulo: "Pueblo con servicios",
       texto:
         "Tiene centro de salud, colegio público con comedor y transporte, e instituto. Está a unos 90 km de Madrid, con acceso por la A-2 (salida 73) y autobús a Guadalajara.",
+    },
+  ],
+
+  /*
+   * Vivienda — fuente verificada el 2026-12-10: Dirección General del Catastro,
+   * estadística «Viviendas unifamiliares y colectivas por año de antigüedad»
+   * (otras estadísticas, año 2019, ámbito municipal, provincia de Guadalajara):
+   * https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx
+   * Porcentajes calculados sobre el total de viviendas del municipio en esa
+   * tabla. Es la última edición publicada con desglose municipal (el Censo
+   * 2021 del INE no estaba accesible el día de la verificación).
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas en el Catastro", valor: "3.254" },
+      { etiqueta: "Unifamiliares (casas y chalets)", valor: "70 %" },
+      { etiqueta: "Construidas desde el año 2000", valor: "15 %" },
+      { etiqueta: "Anteriores a 1980", valor: "62 %" },
+    ],
+    texto:
+      "Es un parque antiguo: más de seis de cada diez viviendas son anteriores a 1980 y solo el 15 % se construyó desde el año 2000. En casas antiguas, el estado, las reformas hechas y sus licencias pesan mucho en el precio.",
+    fuente: "Dirección General del Catastro",
+    periodo: "2019",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx",
+  },
+
+  /*
+   * Zonas — fuentes verificadas el 2026-12-10:
+   * - BOP Guadalajara 26-12-2025, ordenanza de tráfico (casco histórico con calles
+   *   estrechas y pendientes pronunciadas): https://boletin.dguadalajara.es/boletin/pdf/pdf2025_3990.pdf
+   * - Web municipal: https://brihuega.es/municipio/ ; Romancos (10 km, 151 vecinos en
+   *   padrón): https://brihuega.es/pueblos/romancos/ ; Tomellosa (~15 km, 40 vecinos,
+   *   consultorio, bus): https://brihuega.es/pueblos/tomellosa/ ; Valdesaz:
+   *   https://brihuega.es/pueblos/valdesaz/ ; Villaviciosa de Tajuña:
+   *   https://brihuega.es/pueblos/villaviciosa-de-tajuna/
+   * - Romancos EATIM (Decreto 2/2003 JCCM): https://www.boe.es/boe/dias/2003/02/08/pdfs/A05203-05204.pdf
+   */
+  zonas: [
+    {
+      titulo: "Casco histórico de Brihuega",
+      texto:
+        "Casco amurallado de calles muy estrechas y con mucha pendiente, donde están los servicios del municipio. Muchas casas son antiguas, y el acceso en coche y el aparcamiento son puntos que el comprador mira.",
+    },
+    {
+      titulo: "Romancos",
+      texto:
+        "Pedanía a unos 10 km de Brihuega, con unos 150 vecinos en el padrón. Desde 2003 es entidad local menor, con cierta gestión propia.",
+    },
+    {
+      titulo: "Pedanías pequeñas",
+      texto:
+        "Brihuega tiene quince núcleos. Muchos, como Tomellosa, Valdesaz o Villaviciosa de Tajuña, son pueblos de pocas decenas de vecinos con casas de pueblo y pocos servicios propios, y se venden sobre todo como segunda residencia o casa de campo.",
     },
   ],
 

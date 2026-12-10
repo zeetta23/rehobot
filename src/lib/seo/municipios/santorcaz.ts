@@ -21,7 +21,7 @@ export const santorcaz: MunicipioSEO = {
   nombre: "Santorcaz",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Santorcaz: plusvalía y precio | Rehobot",
@@ -48,6 +48,53 @@ export const santorcaz: MunicipioSEO = {
       titulo: "Servicios básicos",
       texto:
         "Tiene consultorio local y colegio (CRA Amigos de la Paz). Los centros de salud de referencia son los de Torres de la Alameda y Los Hueros.",
+    },
+  ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, explotación de la Comunidad de Madrid (datos abiertos,
+   * «Viviendas familiares convencionales por tipo de vivienda. Municipios»):
+   * total 616, principales 368, no principales 248. Datos redondeados a
+   * múltiplos de 3 por secreto estadístico.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "616" },
+      { etiqueta: "Residencia habitual", valor: "60 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "40 %" },
+    ],
+    texto:
+      "Cuatro de cada diez viviendas no son residencia habitual, sino segundas residencias o casas vacías. Conviene diferenciar bien tu casa por su estado y su buena conexión con Alcalá.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Comunidad de Madrid)",
+    periodo: "1 de enero de 2021",
+    url: "https://datos.comunidad.madrid/dataset/censo_2021_viviendas_familiares_por_tipo",
+  },
+
+  /**
+   * Zonas — verificado el 2026-12-10: Avance del Plan General de Santorcaz
+   * (octubre 2021, SIA 22/198, portal de transparencia de la Comunidad de
+   * Madrid), memoria informativa (págs. 104-108) y memoria de ordenación
+   * (áreas homogéneas 1 y 5, ficha AA-1):
+   * https://www.comunidad.madrid/transparencia/normativa/doc-fas-cons-avance-plan-general-ord-urb-santorcaz-sia-22-198
+   * https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/01_memoria_inform_diagnost.pdf
+   * https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/02_memoria_de_ordenacion_0.pdf
+   */
+  zonas: [
+    {
+      titulo: "Casco antiguo",
+      texto:
+        "Creció alrededor de la muralla y de la iglesia de San Torcuato, en lo alto de un cerro. Son casas tradicionales entre medianeras, a menudo con patio o huerto, y varias están protegidas.",
+    },
+    {
+      titulo: "Urbanización El Comisario",
+      texto:
+        "Zona de chalets en el borde del páramo, junto al camino de Anchuelo. El planeamiento prevé completar sus dotaciones con cargo a los propietarios, algo a tener en cuenta al vender.",
+    },
+    {
+      titulo: "La Alberca y Las Perdices",
+      texto:
+        "Zona de chalets al norte del pueblo, entre la M-219 y la carretera de Guadalajara. Se parceló antes de 1994 y todavía tiene pendiente completar algunas dotaciones.",
     },
   ],
 

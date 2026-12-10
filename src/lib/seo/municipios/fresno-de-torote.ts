@@ -17,7 +17,7 @@ export const fresnoDeTorote: MunicipioSEO = {
   nombre: "Fresno de Torote",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Fresno de Torote y Serracines | Rehobot",
@@ -39,6 +39,55 @@ export const fresnoDeTorote: MunicipioSEO = {
       titulo: "Servicios en Serracines",
       texto:
         "En Serracines están el colegio público, la escuela infantil y el consultorio médico, que depende del centro de salud de Paracuellos.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28057; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "1.192" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "49 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "6 %" },
+    ],
+    texto:
+      "En Fresno de Torote casi la mitad de los inmuebles es de 2000 en adelante y apenas un 6 % es anterior a 1980. Es un mercado pequeño, repartido entre núcleos distintos que el comprador valora por separado.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Entidades Fresno de Torote, Serracines y Jardín de Serracines: Nomenclátor
+   *   de la Comunidad de Madrid 2025 (https://gestiona3.madrid.org/iestadis/fijas/estructu/general/territorio/descarga/nomenme25.pdf).
+   * - Jardín de Serracines: ordenanza de la tasa de agua (BOCM 01-10-2024,
+   *   https://www.bocm.es/boletin/CM_Orden_BOCM/2024/10/01/BOCM-20241001-67.PDF):
+   *   captaciones subterráneas; el Ayuntamiento asume la gestión en 2024 hasta
+   *   la conexión con la red general (Canal de Isabel II).
+   */
+  zonas: [
+    {
+      titulo: "Fresno de Torote",
+      texto:
+        "El pueblo que da nombre al municipio, pequeño y tranquilo, con su casco antiguo.",
+    },
+    {
+      titulo: "Serracines",
+      texto:
+        "Núcleo propio con su casco antiguo y zonas más nuevas. Aquí están el colegio, la escuela infantil y el consultorio del municipio.",
+    },
+    {
+      titulo: "Jardín de Serracines",
+      texto:
+        "Urbanización separada de los dos pueblos. Se abastece de agua de pozos: desde 2024 la gestiona el Ayuntamiento, a la espera de conectarse a la red del Canal de Isabel II. Es algo por lo que el comprador preguntará.",
     },
   ],
 

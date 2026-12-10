@@ -22,7 +22,7 @@ export const nuevoBaztan: MunicipioSEO = {
   nombre: "Nuevo Baztán",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Nuevo Baztán y Eurovillas | Rehobot",
@@ -49,6 +49,57 @@ export const nuevoBaztan: MunicipioSEO = {
       titulo: "Conexiones y servicios",
       texto:
         "La línea 261 va a Madrid (Avenida de América), la 260 a Alcalá y la 321 a Arganda. Hay colegio público (Juan de Goyeneche) y un colegio internacional en Eurovillas. El consultorio es prefabricado y el ayuntamiento reclama un nuevo centro de salud.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28100; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "3.468" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "24 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "25 %" },
+    ],
+    texto:
+      "Al contrario que en otros pueblos de la zona, en Nuevo Baztán solo uno de cada cuatro inmuebles es de 2000 en adelante: la mayor parte se construyó entre los años 70 y 90. Para el comprador, el estado de la casa y las reformas hechas son clave.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Conjunto histórico: comunidad.madrid/en/cultura/patrimonio-cultural/nuevo-baztan
+   *   (Goyeneche, Churriguera, BIC).
+   * - Eurovillas: Plan Especial «Ciudad de las Américas-Eurovillas» aprobado el
+   *   5-6-1968, 3.800 viviendas en 602,69 ha entre Nuevo Baztán y Villar del
+   *   Olmo (Memoria de Información de la 4.ª modificación, junio 2025:
+   *   comunidad.madrid/transparencia/sites/default/files/regulation/documents/
+   *   01_memoria_de_informacion_13.pdf); entidad de conservación (BOCM 23-01-2023).
+   * - Monte Acevedo y El Mirador de Baztán (entidades propias): Nomenclátor CM 2025 (https://gestiona3.madrid.org/iestadis/fijas/estructu/general/territorio/descarga/nomenme25.pdf).
+   */
+  zonas: [
+    {
+      titulo: "Conjunto histórico",
+      texto:
+        "El pueblo que Juan de Goyeneche fundó a principios del siglo XVIII, con el palacio, la iglesia y sus plazas, protegido como Bien de Interés Cultural. Cualquier obra en el conjunto está sujeta a esa protección.",
+    },
+    {
+      titulo: "Eurovillas",
+      texto:
+        "Gran urbanización de chalets planificada en 1968 y repartida entre Nuevo Baztán y Villar del Olmo: unas 3.800 viviendas en más de 600 hectáreas. Tiene entidad de conservación propia y un colegio internacional. El nomenclátor oficial la agrupa con la urbanización Las Villas.",
+    },
+    {
+      titulo: "Monte Acevedo y El Mirador de Baztán",
+      texto:
+        "Otras urbanizaciones separadas del casco y de Eurovillas, cada una con su propio núcleo. Como el tipo de parcela cambia de una a otra, tu casa se compara mejor con ventas de la misma urbanización.",
     },
   ],
 

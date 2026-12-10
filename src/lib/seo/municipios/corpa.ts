@@ -20,7 +20,7 @@ export const corpa: MunicipioSEO = {
   nombre: "Corpa",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Corpa: plusvalía y precio | Rehobot",
@@ -44,6 +44,26 @@ export const corpa: MunicipioSEO = {
         "Conserva el Palacio de los Marqueses de Mondéjar, del siglo XVII. Tiene casita de niños, consultorio médico local y colegio rural agrupado.",
     },
   ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, explotación de la Comunidad de Madrid (datos abiertos,
+   * «Viviendas familiares convencionales por tipo de vivienda. Municipios»):
+   * total 413, principales 287, no principales 126. Datos redondeados a
+   * múltiplos de 3 por secreto estadístico.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "413" },
+      { etiqueta: "Residencia habitual", valor: "69 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "31 %" },
+    ],
+    texto:
+      "Unas siete de cada diez viviendas son residencia habitual. El resto son segundas residencias o casas vacías, algunas de las cuales pueden salir a la venta y competir con la tuya.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Comunidad de Madrid)",
+    periodo: "1 de enero de 2021",
+    url: "https://datos.comunidad.madrid/dataset/censo_2021_viviendas_familiares_por_tipo",
+  },
 
   compradores: [
     "Familias y parejas que buscan casa de pueblo a buen precio cerca de Alcalá.",

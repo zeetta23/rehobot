@@ -20,7 +20,7 @@ export const pezuelaDeLasTorres: MunicipioSEO = {
   nombre: "Pezuela de las Torres",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Pezuela de las Torres | Rehobot",
@@ -47,6 +47,54 @@ export const pezuelaDeLasTorres: MunicipioSEO = {
       titulo: "Servicios básicos",
       texto:
         "Tiene colegio rural agrupado, casa de niños y consultorio médico.",
+    },
+  ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, explotación de la Comunidad de Madrid (datos abiertos,
+   * «Viviendas familiares convencionales por tipo de vivienda. Municipios»):
+   * total 730, principales 372, no principales 358. Datos redondeados a
+   * múltiplos de 3 por secreto estadístico.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "730" },
+      { etiqueta: "Residencia habitual", valor: "51 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "49 %" },
+    ],
+    texto:
+      "Casi la mitad de las viviendas no son residencia habitual: hay muchas segundas residencias y casas vacías. Si vendes, destaca lo que hace tu casa cómoda para vivir todo el año.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Comunidad de Madrid)",
+    periodo: "1 de enero de 2021",
+    url: "https://datos.comunidad.madrid/dataset/censo_2021_viviendas_familiares_por_tipo",
+  },
+
+  /**
+   * Zonas — verificado el 2026-12-10: Avance del Plan General de Pezuela de
+   * las Torres (2025, portal de transparencia de la Comunidad de Madrid):
+   * Documento Inicial Estratégico (págs. 5 y 40) y fichas de ordenación
+   * AH-01 a AH-03:
+   * https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/10_documento_inicial_estrategico_0.pdf
+   * https://www.comunidad.madrid/transparencia/sites/default/files/regulation/documents/05_fichas_de_ordenacion_y_gestion.pdf
+   * Los Caminos: aprobación del núcleo de población, BOE 14-02-1987
+   * https://www.boe.es/boe/dias/1987/02/14/pdfs/A04576-04576.pdf
+   */
+  zonas: [
+    {
+      titulo: "Casco antiguo",
+      texto:
+        "El núcleo tradicional del pueblo, con las casas de toda la vida. En la segunda mitad de los años 70 se amplió hacia el norte.",
+    },
+    {
+      titulo: "Urbanización Los Caminos",
+      texto:
+        "Núcleo de chalets separado del pueblo, al noroeste, con acceso desde la M-234. Se construyó a partir de los años 80 y se une con el casco por el Camino de los Olivares.",
+    },
+    {
+      titulo: "Urbanización Santa Ana",
+      texto:
+        "Urbanización de chalets de los años 80, pegada al casco y con acceso directo desde la M-225. Permite vivir en chalet a un paso del pueblo.",
     },
   ],
 

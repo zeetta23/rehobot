@@ -330,6 +330,52 @@ export default async function VenderPisoMunicipioPage({ params }: Props) {
         </section>
       )}
 
+      {/* VIVIENDA Y ZONAS */}
+      {(m.vivienda || (m.zonas && m.zonas.length > 0)) && (
+        <section className="w-full mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+          {m.vivienda && (
+            <div>
+              <Kicker>Las viviendas de {m.nombre}</Kicker>
+              <h2 className="mt-3 font-display text-3xl font-semibold text-navy sm:text-4xl">
+                Cómo es la vivienda en {m.nombre}
+              </h2>
+              <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {m.vivienda.datos.map((d) => (
+                  <div key={d.etiqueta} className="rounded-2xl bg-cream p-5">
+                    <dd className="font-display text-3xl font-semibold text-navy">{d.valor}</dd>
+                    <dt className="mt-1 font-body text-xs leading-snug text-gray-text">{d.etiqueta}</dt>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-6 max-w-3xl font-body text-base leading-relaxed text-dark">{m.vivienda.texto}</p>
+              <p className="mt-2 font-body text-xs text-gray-text">
+                Fuente:{" "}
+                <a href={m.vivienda.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                  {m.vivienda.fuente}
+                </a>{" "}
+                ({m.vivienda.periodo}).
+              </p>
+            </div>
+          )}
+          {m.zonas && m.zonas.length > 0 && (
+            <div className={m.vivienda ? "mt-16" : ""}>
+              <Kicker>Zonas de {m.nombre}</Kicker>
+              <h2 className="mt-3 font-display text-3xl font-semibold text-navy sm:text-4xl">
+                Barrios y urbanizaciones de {m.nombre}
+              </h2>
+              <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {m.zonas.map((z) => (
+                  <div key={z.titulo} className="rounded-2xl border border-black/5 p-6">
+                    <h3 className="font-display text-lg font-semibold text-navy">{z.titulo}</h3>
+                    <p className="mt-2 font-body text-sm leading-relaxed text-dark">{z.texto}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* COMPRADORES + CONSEJOS */}
       {(m.compradores.length > 0 || m.consejos.length > 0) && (
         <section className="bg-cream">

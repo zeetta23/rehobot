@@ -170,6 +170,17 @@ export default async function GuiaPage({ params }: Props) {
                   {s.aviso}
                 </div>
               )}
+              {s.enlaces && s.enlaces.length > 0 && (
+                <ul className="mt-5 space-y-1.5">
+                  {s.enlaces.map((e) => (
+                    <li key={e.href}>
+                      <Link href={e.href} className="font-body text-sm font-medium text-navy underline underline-offset-2 hover:text-gold">
+                        {e.texto} →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
 

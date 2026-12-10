@@ -73,6 +73,23 @@ export interface MunicipioSEO {
   /** Contexto local que cambia de verdad entre municipios. */
   contexto: ParrafoConTitulo[];
 
+  /**
+   * Cómo es el parque de viviendas (Censo INE / Catastro): cifras con fuente
+   * y una lectura de qué significa para vender. Si no hay dato oficial, se omite.
+   */
+  vivienda?: {
+    /** 2-4 cifras cortas: { etiqueta: "Viviendas en edificios de 3 o más", valor: "78 %" }. */
+    datos: { etiqueta: string; valor: string }[];
+    /** Qué significa para quien vende (1-2 frases). */
+    texto: string;
+    fuente: string;
+    periodo: string;
+    url: string;
+  };
+
+  /** Barrios, zonas y urbanizaciones con nombre propio y qué las distingue. */
+  zonas?: ParrafoConTitulo[];
+
   /** Quién compra aquí y qué valora. */
   compradores: string[];
 

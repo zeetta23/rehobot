@@ -24,7 +24,7 @@ export const alcalaDeHenares: MunicipioSEO = {
   publicado: true,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender piso en Alcalá de Henares: precio 2026 | Rehobot",
+  seoTitulo: "Vender piso en Alcalá de Henares: precio y tasación 2026",
   seoDescripcion:
     "Valor medio del m² en Alcalá de Henares (2.942 €/m², +20,3 % en un año), plusvalía municipal al 24 % y cómo vender tu piso al precio correcto.",
 

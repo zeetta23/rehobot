@@ -21,7 +21,7 @@ export const guadalajara: MunicipioSEO = {
   publicado: true,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender piso en Guadalajara: precio 2026 | Rehobot",
+  seoTitulo: "Vender piso en Guadalajara: precio y tasación 2026",
   seoDescripcion:
     "Valor medio del m² en Guadalajara (2.136 €/m², +14,2 % en un año), plusvalía municipal según años de tenencia e impuestos del comprador en Castilla-La Mancha.",
 

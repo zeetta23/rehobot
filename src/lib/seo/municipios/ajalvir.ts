@@ -21,7 +21,7 @@ export const ajalvir: MunicipioSEO = {
   slug: "ajalvir",
   nombre: "Ajalvir",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso o casa en Ajalvir: plusvalía y precio | Rehobot",
@@ -48,6 +48,54 @@ export const ajalvir: MunicipioSEO = {
       titulo: "Servicios de pueblo",
       texto:
         "Tiene centro de salud y colegio público (CP San Blas). Es un mercado pequeño, con pocas ventas al año, en el que el precio hay que justificarlo bien.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28002; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "2.000" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "49 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "8 %" },
+    ],
+    texto:
+      "En Ajalvir, la mitad de los inmuebles urbanos es de 2000 en adelante y solo un 8 % es anterior a 1980. Estas cifras incluyen también las naves y locales de sus polígonos; las viviendas son unas 2.000.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Plan General de Ajalvir, Memoria (Ayuntamiento, febrero 2023), áreas
+   *   homogéneas AH-01 Casco antiguo, AH-02 Ensanche intensivo, AH-03 Ensanche
+   *   extensivo (unifamiliares adosadas, pareadas o exentas); urbanización La
+   *   Ermita al noreste del casco (comunidad.madrid/transparencia/sites/default/
+   *   files/regulation/documents/bloque_i._memoria.pdf).
+   */
+  zonas: [
+    {
+      titulo: "Casco antiguo",
+      texto:
+        "El núcleo histórico, alrededor de la iglesia de la Purísima Concepción y entre las carreteras M-113 y M-114. Es la parte más antigua del pueblo, con las casas tradicionales.",
+    },
+    {
+      titulo: "Ensanche",
+      texto:
+        "Los crecimientos del siglo XX al oeste de la Avenida de Juan Carlos I, entre el casco y la M-114. Zona ya consolidada y cerca de los servicios.",
+    },
+    {
+      titulo: "Chalets y adosados del borde del casco",
+      texto:
+        "Alrededor del casco hay zonas de vivienda unifamiliar: adosados, pareados y chalets en parcela, como la urbanización La Ermita, al noreste del pueblo.",
     },
   ],
 

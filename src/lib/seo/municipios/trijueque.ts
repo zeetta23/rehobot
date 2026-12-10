@@ -24,7 +24,7 @@ export const trijueque: MunicipioSEO = {
   nombre: "Trijueque",
   provincia: "Guadalajara",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Trijueque (Guadalajara) | Rehobot",
@@ -48,6 +48,59 @@ export const trijueque: MunicipioSEO = {
         "El municipio tiene tres núcleos, entre ellos la urbanización La Beltraneja. Las casas de la urbanización y las del pueblo tienen compradores y precios distintos.",
     },
     CONTEXTO_ITP_GUADALAJARA,
+  ],
+
+  /*
+   * Vivienda — fuente verificada el 2026-12-10: Dirección General del Catastro,
+   * estadística «Viviendas unifamiliares y colectivas por año de antigüedad»
+   * (otras estadísticas, año 2019, ámbito municipal, provincia de Guadalajara):
+   * https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx
+   * Porcentajes calculados sobre el total de viviendas del municipio en esa
+   * tabla. Es la última edición publicada con desglose municipal (el Censo
+   * 2021 del INE no estaba accesible el día de la verificación).
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas en el Catastro", valor: "1.491" },
+      { etiqueta: "Unifamiliares (casas y chalets)", valor: "83 %" },
+      { etiqueta: "Construidas desde el año 2000", valor: "32 %" },
+      { etiqueta: "Anteriores a 1980", valor: "9 %" },
+    ],
+    texto:
+      "Ocho de cada diez viviendas son unifamiliares y, a diferencia de otros pueblos de la zona, la mayoría se construyó en los años 80 y 90. Muchas casas tienen ya 30 o 40 años, así que el estado y las reformas hechas pesan mucho en el precio.",
+    fuente: "Dirección General del Catastro",
+    periodo: "2019",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx",
+  },
+
+  /*
+   * Zonas — fuentes verificadas el 2026-12-10:
+   * - Proyecto educativo del CEIP San Bernabé (JCCM): km 78 de la A-2, 22 km de
+   *   Guadalajara, urbanizaciones La Beltraneja y Mirador del Cid escolarizadas en el
+   *   colegio del pueblo: https://ceip-sanbernabe.centros.castillalamancha.es/sites/ceip-sanbernabe.centros.castillalamancha.es/files/descargas/proyecto_educativo.pdf
+   * - El Decano de Guadalajara, 06-10-2024 (La Beltraneja a más de 4 km y Mirador del
+   *   Cid a unos 2 km del casco; servicios de La Beltraneja; recepción de ambas
+   *   urbanizaciones sin terminar a principios de los 2000; sin depuración desde 2003;
+   *   Sector 9 sin terminar; apoyo de agua en verano; sin transporte urbano):
+   *   https://eldecanodeguadalajara.com/index.php/news/9650/trijueque-y-la-beltraneja-la-historia-de-una-herida-abierta-por-el-ladrillazo-y-la-especulaci%C3%B3n/
+   * - Web municipal (tres núcleos): https://www.trijueque.es
+   */
+  zonas: [
+    {
+      titulo: "Trijueque pueblo",
+      texto:
+        "El casco tradicional, junto al km 78 de la A-2 y a unos 22 km de Guadalajara. Aquí está el colegio público, al que van también los niños de las urbanizaciones.",
+    },
+    {
+      titulo: "Urbanización La Beltraneja",
+      texto:
+        "Es el núcleo con más vecinos, a más de 4 km del pueblo, con casas con jardín de los años 80 y 90. Tiene tiendas, consultorio y farmacia. Si vendes aquí, el comprador suele preguntar por la depuradora y por el Sector 9, que según la prensa local siguen pendientes: conviene tener a mano qué dice el ayuntamiento.",
+    },
+    {
+      titulo: "Urbanización El Mirador del Cid",
+      texto:
+        "Urbanización de finales de los 80 y principios de los 90, a unos 2 km del casco. Como La Beltraneja, el ayuntamiento la recibió sin terminar a principios de los 2000.",
+    },
   ],
 
   compradores: [

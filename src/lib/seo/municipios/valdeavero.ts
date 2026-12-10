@@ -19,7 +19,7 @@ export const valdeavero: MunicipioSEO = {
   nombre: "Valdeavero",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Valdeavero: plusvalía y precio | Rehobot",
@@ -41,6 +41,52 @@ export const valdeavero: MunicipioSEO = {
       titulo: "Servicios de pueblo",
       texto:
         "Tiene colegio público (CEIP Ángel Castro) y consultorio médico, que depende del centro de salud de Meco.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28156; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "953" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "52 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "20 %" },
+    ],
+    texto:
+      "Valdeavero tiene poco más de 950 inmuebles residenciales: el mercado es pequeño y hay pocas ventas comparables. La mitad de los inmuebles es de 2000 en adelante, pero uno de cada cinco es anterior a 1980.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Plan General de Valdeavero, Avance, Resumen ejecutivo (nov. 2020): tres
+   *   enclaves (Casco, Urbanización La Cardosa, Polígono El Frontal); casco con
+   *   «ampliaciones unifamiliares al norte y oeste»; La Cardosa pendiente de
+   *   «solución de planeamiento definitiva», parcela mínima 1.800 m²
+   *   (comunidad.madrid/transparencia/sites/default/files/regulation/documents/
+   *   11_resumen_ejecutivo_0.pdf).
+   * - Agua de pozos y cuotas: Estatutos de la Entidad de Conservación Finca
+   *   «La Cardosa» (BOCM 30-04-2024).
+   */
+  zonas: [
+    {
+      titulo: "Casco",
+      texto:
+        "El pueblo, con el núcleo tradicional y las ampliaciones de viviendas unifamiliares al norte y al oeste. Aquí están el colegio y los servicios.",
+    },
+    {
+      titulo: "La Cardosa",
+      texto:
+        "Urbanización de parcelas grandes junto a la M-119, separada del pueblo. El agua sale de pozos que gestiona su entidad de conservación y su situación urbanística está pendiente del nuevo Plan General: conviene tener la documentación al día antes de vender.",
     },
   ],
 

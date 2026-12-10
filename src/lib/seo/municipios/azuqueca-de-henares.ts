@@ -27,7 +27,7 @@ export const azuquecaDeHenares: MunicipioSEO = {
   publicado: true,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender piso en Azuqueca de Henares: precio 2026",
+  seoTitulo: "Vender piso en Azuqueca de Henares: precio y tasación",
   seoDescripcion:
     "Valor medio del m² en Azuqueca de Henares (2.117 €/m², +17,3 % en un año), plusvalía municipal al 25,9 % y qué tener en cuenta para vender tu piso.",
 

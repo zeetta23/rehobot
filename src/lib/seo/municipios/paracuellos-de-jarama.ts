@@ -21,7 +21,7 @@ export const paracuellosDeJarama: MunicipioSEO = {
   slug: "paracuellos-de-jarama",
   nombre: "Paracuellos de Jarama",
   provincia: "Madrid",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Paracuellos de Jarama | Rehobot",
@@ -48,6 +48,55 @@ export const paracuellosDeJarama: MunicipioSEO = {
       titulo: "Un municipio que sigue creciendo",
       texto:
         "Con casi 28.000 habitantes (INE, 2025), la Comunidad de Madrid anunció en 2024 un nuevo centro de salud y mejoras en el transporte, como la ampliación de la línea 211. Para muchas familias jóvenes es una alternativa a Madrid capital.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28104; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "9.505" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "75 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "7 %" },
+    ],
+    texto:
+      "Tres de cada cuatro inmuebles de Paracuellos se han construido desde el año 2000. Si tu vivienda es de esa época, competirás con mucha oferta parecida; si es más antigua, destaca la ubicación, los metros y las reformas hechas.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Nombres de entidades, núcleos y sectores: Nomenclátor de la Comunidad de
+   *   Madrid 2025 (https://gestiona3.madrid.org/iestadis/fijas/estructu/general/territorio/descarga/nomenme25.pdf).
+   * - Casco: Plaza de la Constitución, 1 (Ayuntamiento; comunidad.madrid/node/4874).
+   * - Altos del Jarama-Miramadrid y Picón de Cura-Los Berrocales: paradas CRTM.
+   * - Miramadrid 2 (~7.200 viviendas, más de la mitad protegidas): anuncio
+   *   municipal recogido por Madrid Secreto (madridsecreto.co).
+   */
+  zonas: [
+    {
+      titulo: "Casco antiguo",
+      texto:
+        "El núcleo original del pueblo, en torno a la Plaza de la Constitución, donde está el Ayuntamiento. Aquí se concentra la vivienda más antigua y el comercio de siempre.",
+    },
+    {
+      titulo: "Altos del Jarama y Miramadrid",
+      texto:
+        "Las grandes zonas residenciales que han hecho crecer Paracuellos en las últimas décadas, con pisos en residenciales y chalets. El Ayuntamiento ha anunciado nuevos desarrollos, así que habrá más obra nueva compitiendo con la vivienda usada.",
+    },
+    {
+      titulo: "Los Berrocales del Jarama",
+      texto:
+        "Urbanización de chalets separada del casco, que figura como núcleo de población propio. Quien compra aquí busca parcela y tranquilidad más que tener el centro a mano.",
     },
   ],
 

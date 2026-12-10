@@ -24,7 +24,7 @@ export const torrejonDelRey: MunicipioSEO = {
   nombre: "Torrejón del Rey",
   provincia: "Guadalajara",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Torrejón del Rey y Las Castillas | Rehobot",
@@ -48,6 +48,52 @@ export const torrejonDelRey: MunicipioSEO = {
         "Tiene dos colegios públicos (Crecemos Juntos y Las Castillas) y un instituto de secundaria (IESO Alcolea de Torote), algo poco habitual en un municipio de su tamaño.",
     },
     CONTEXTO_ITP_GUADALAJARA,
+  ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, recogido en la ficha municipal 2025 del Instituto de
+   * Estadística de Castilla-La Mancha (apartado 4, «Viviendas según uso»):
+   * total 3.337, principales 2158, no principales 1179.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "3.337" },
+      { etiqueta: "Residencia habitual", valor: "65 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "35 %" },
+    ],
+    texto:
+      "Más de un tercio de las viviendas no son residencia habitual, sino segundas residencias o casas vacías. Conviene comparar tu casa con ventas de tu misma zona y explicar bien por qué sirve para vivir todo el año.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Junta de Castilla-La Mancha)",
+    periodo: "1 de enero de 2021",
+    url: "https://estadistica.castillalamancha.es/sites/default/files/fichas_municipales/2025/GUADALAJARA/19280.pdf",
+  },
+
+  /**
+   * Zonas — verificado el 2026-12-10:
+   * - Parque de las Castillas: eldiario.es (agosto 2024)
+   *   https://www.eldiario.es/castilla-la-mancha/provincias/guadalajara/torrejon-rey-problemas-agua-pueblos-desarrollaron-gracias-grandes-urbanizaciones_1_11582550.html
+   *   y CEIP Las Castillas https://www.ceiplascastillas.com/donde-estamos/
+   * - Señorío de Muriel: BOP Guadalajara nº 136, 20-07-2026 (cesión de parcela
+   *   en el sector «Ampliación del Señorío de Muriel» para centro de salud)
+   *   https://boletin.dguadalajara.es/boletin/pdf/pdf2026_1919.pdf
+   */
+  zonas: [
+    {
+      titulo: "Torrejón pueblo",
+      texto:
+        "El casco tradicional, junto a la N-320, con el ayuntamiento y los servicios municipales.",
+    },
+    {
+      titulo: "Parque de las Castillas",
+      texto:
+        "La gran urbanización de chalets, a ambos lados de la N-320 y a unos 6 km del casco, en el límite con la Comunidad de Madrid. Nació como zona de segunda residencia y hoy tiene colegio público propio.",
+    },
+    {
+      titulo: "Señorío de Muriel",
+      texto:
+        "Urbanización residencial junto a la N-320 que ha crecido con una ampliación. El ayuntamiento ha cedido allí una parcela a la Junta para construir un centro de salud.",
+    },
   ],
 
   compradores: [

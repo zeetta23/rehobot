@@ -23,7 +23,7 @@ export const meco: MunicipioSEO = {
   publicado: true,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender piso en Meco: plusvalía y precio | Rehobot",
+  seoTitulo: "Vender piso en Meco: precio, tasación y plusvalía",
   seoDescripcion:
     "Cómo vender tu piso en Meco: plusvalía municipal con coeficientes propios muy bajos si llevas pocos años, bonificación del 95 % en herencias y cómo fijar el precio.",
 

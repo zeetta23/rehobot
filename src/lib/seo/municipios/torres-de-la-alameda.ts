@@ -21,7 +21,7 @@ export const torresDeLaAlameda: MunicipioSEO = {
   nombre: "Torres de la Alameda",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Torres de la Alameda | Rehobot",
@@ -48,6 +48,50 @@ export const torresDeLaAlameda: MunicipioSEO = {
       titulo: "Sin estadística oficial de precios",
       texto:
         "El Ministerio solo publica valores de tasación de municipios de más de 25.000 habitantes. En Torres el precio hay que apoyarlo en ventas reales del pueblo y de los cercanos como Loeches o Villalbilla.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28154; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "2.930" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "53 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "19 %" },
+    ],
+    texto:
+      "Torres combina un casco tradicional (casi uno de cada cinco inmuebles es anterior a 1980) con una mayoría de viviendas construidas desde el año 2000. El comprador valora de forma muy distinta una casa antigua del casco y una vivienda reciente.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Documento Ambiental Estratégico de la Modificación Puntual de las NNSS
+   *   (sept. 2020): crecimiento del casco en los 80-90 y a principios del
+   *   s. XXI; «la tipología predominante en el municipio, de viviendas
+   *   unifamiliares, permite tener pequeños huertos familiares dentro de las
+   *   parcelas» (comunidad.madrid/transparencia/sites/default/files/regulation/
+   *   documents/21-258_211102e_2_documento_amb_estrategico.pdf).
+   */
+  zonas: [
+    {
+      titulo: "Casco antiguo",
+      texto:
+        "El núcleo tradicional de Torres, con las casas más antiguas y los servicios del pueblo. A su alrededor el pueblo fue creciendo en los años 80 y 90.",
+    },
+    {
+      titulo: "Zonas de vivienda unifamiliar",
+      texto:
+        "La mayoría de las viviendas de Torres son unifamiliares (chalets, pareados y adosados), muchas con jardín o un pequeño huerto en la parcela. Buena parte se construyó a partir de los años 2000 en los bordes del casco.",
     },
   ],
 

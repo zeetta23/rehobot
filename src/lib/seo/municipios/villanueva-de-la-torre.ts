@@ -24,7 +24,7 @@ export const villanuevaDeLaTorre: MunicipioSEO = {
   nombre: "Villanueva de la Torre",
   provincia: "Guadalajara",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Villanueva de la Torre | Rehobot",
@@ -48,6 +48,54 @@ export const villanuevaDeLaTorre: MunicipioSEO = {
         "Las urgencias y los especialistas están en Azuqueca de Henares, a pocos minutos, y el autobús municipal tiene parada en la estación de Renfe. Tiene dos colegios públicos propios, Gloria Fuertes y Paco Rabal.",
     },
     CONTEXTO_ITP_GUADALAJARA,
+  ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, recogido en la ficha municipal 2025 del Instituto de
+   * Estadística de Castilla-La Mancha (apartado 4, «Viviendas según uso»):
+   * total 2.467, principales 2206, no principales 261.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "2.467" },
+      { etiqueta: "Residencia habitual", valor: "89 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "11 %" },
+    ],
+    texto:
+      "Casi nueve de cada diez viviendas son residencia habitual. Es un mercado de primera vivienda: quien compra aquí busca vivir todo el año y se fija en colegios, transporte y servicios.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Junta de Castilla-La Mancha)",
+    periodo: "1 de enero de 2021",
+    url: "https://estadistica.castillalamancha.es/sites/default/files/fichas_municipales/2025/GUADALAJARA/19319.pdf",
+  },
+
+  /**
+   * Zonas — verificado el 2026-12-10:
+   * - Casco: web municipal, historia
+   *   https://www.villanuevadelatorre.com/municipio/historia-municipio/
+   *   y Nueva Alcarria https://nuevaalcarria.com/articulos/descubriendo-villanueva-de-la-torre
+   * - Valgreen: Nueva Alcarria (reforma del parque Valgreen)
+   *   https://nuevaalcarria.com/articulos/villanueva-realizara-una-reforma-integral-en-el-parque-valgreen
+   * - Santa Águeda: web municipal (reforma del parque Santa Águeda)
+   *   https://villanuevadelatorre.com/index.php/generales/item/5454-el-ayuntamiento-de-villanueva-de-la-torre-quiere-reformar-el-parque-santa-agueda-potenciando-su-uso-deportivo-y-de-ocio-saludable
+   * Tipología de Valgreen y Santa Águeda sin fuente oficial: no se afirma.
+   */
+  zonas: [
+    {
+      titulo: "Casco antiguo",
+      texto:
+        "El pueblo original, en el valle del arroyo de las Monjas, con la iglesia parroquial del siglo XVI. Las urbanizaciones se extienden por el llano al sur del casco.",
+    },
+    {
+      titulo: "Valgreen",
+      texto:
+        "Uno de los barrios residenciales que han hecho crecer el municipio, organizado alrededor de un gran parque central con skatepark y del centro social Victoria Kent.",
+    },
+    {
+      titulo: "Santa Águeda",
+      texto:
+        "Barrio residencial junto al arroyo Valdeserrano, con el parque de Santa Águeda, que el ayuntamiento quiere reformar para uso deportivo y de ocio.",
+    },
   ],
 
   compradores: [

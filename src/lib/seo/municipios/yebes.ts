@@ -25,7 +25,7 @@ export const yebes: MunicipioSEO = {
   slug: "yebes",
   nombre: "Yebes",
   provincia: "Guadalajara",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Valdeluz (Yebes): plusvalía y precio",
@@ -54,6 +54,59 @@ export const yebes: MunicipioSEO = {
         "Hay consultorio médico en Yebes y en Valdeluz, escuela infantil, colegio público (Jocelyn Bell) e instituto de secundaria.",
     },
     CONTEXTO_ITP_GUADALAJARA,
+  ],
+
+  /*
+   * Vivienda — fuente verificada el 2026-12-10: Dirección General del Catastro,
+   * estadística «Viviendas unifamiliares y colectivas por año de antigüedad»
+   * (otras estadísticas, año 2019, ámbito municipal, provincia de Guadalajara):
+   * https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx
+   * Porcentajes calculados sobre el total de viviendas del municipio en esa
+   * tabla. Es la última edición publicada con desglose municipal (el Censo
+   * 2021 del INE no estaba accesible el día de la verificación).
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas en el Catastro", valor: "2.549" },
+      { etiqueta: "Unifamiliares (casas y chalets)", valor: "22 %" },
+      { etiqueta: "Construidas desde el año 2000", valor: "96 %" },
+      { etiqueta: "Anteriores a 1980", valor: "3 %" },
+    ],
+    texto:
+      "En Yebes predominan los pisos: casi ocho de cada diez viviendas están en edificios de varias viviendas, y casi todas se construyeron a partir del año 2000. Tu piso compite con muchos otros parecidos y de la misma época, así que el estado, la planta y los extras marcan la diferencia.",
+    fuente: "Dirección General del Catastro",
+    periodo: "2019",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx",
+  },
+
+  /*
+   * Zonas — fuentes verificadas el 2026-12-10:
+   * - Nueva Alcarria 28-09-2026 (Valdeluz junto a la estación AVE Guadalajara-Yebes;
+   *   nueva etapa de desarrollo): https://nuevaalcarria.com/articulos/yebes-presenta-en-impulsa-guadalajara-la-nueva-etapa-de-desarrollo-de-valdeluz-con-una-inversion-prevista-de-825-millones
+   * - Nueva Alcarria 21-10-2026 (Nueva Valdeluz: 3.300 viviendas de Hercesa y Borma,
+   *   de casas de 2 dormitorios a chalés de 5 con parcela de 500 m²):
+   *   https://nuevaalcarria.com/articulos/hercesa-inaugura-su-oficina-de-venta-de-las-mas-de-3-300-viviendas-de-nueva-valdeluz
+   * - JCCM, nota de prensa (colegio e IESO en Valdeluz): https://www.castillalamancha.es/actualidad/notasdeprensa/dos-nuevos-centros-educativos-tres-comedores-mas-y-la-extension-de-la-escuela-de-idiomas-entre-las
+   * - Nueva Alcarria 29-12-2020 (aval incautado para la carretera de 4,6 km entre el
+   *   pueblo y Valdeluz): https://nuevaalcarria.com/articulos/yebes-incautara-el-aval-bancario-de-2-millones-de-euros-para-construir-la-via-que-conectara-el-pueblo-y-valdeluz
+   * - No confirmado: si la urbanización de Valdeluz está recepcionada ni si la carretera ya está hecha.
+   */
+  zonas: [
+    {
+      titulo: "Ciudad Valdeluz",
+      texto:
+        "Barrio moderno junto a la estación de alta velocidad Guadalajara-Yebes, donde vive la mayoría de los vecinos del municipio. Tiene colegio, instituto de ESO y consultorio, y la cercanía a la estación es su gran argumento de venta.",
+    },
+    {
+      titulo: "Nueva Valdeluz",
+      texto:
+        "Es la nueva fase de Valdeluz: Hercesa y Borma prevén unas 3.300 viviendas, desde casas de dos dormitorios hasta chalés de cinco con parcela. Si vendes en Valdeluz, ten en cuenta que vas a competir con mucha obra nueva.",
+    },
+    {
+      titulo: "Yebes pueblo",
+      texto:
+        "El casco original, pequeño y separado de Valdeluz. En 2020 el ayuntamiento ejecutó un aval para construir la carretera de 4,6 km que debe unir los dos núcleos.",
+    },
   ],
 
   compradores: [

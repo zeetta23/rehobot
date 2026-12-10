@@ -24,7 +24,7 @@ export const tortolaDeHenares: MunicipioSEO = {
   nombre: "Tórtola de Henares",
   provincia: "Guadalajara",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Tórtola de Henares | Rehobot",
@@ -49,6 +49,29 @@ export const tortolaDeHenares: MunicipioSEO = {
     },
     CONTEXTO_ITP_GUADALAJARA,
   ],
+
+  /*
+   * Vivienda — fuente verificada el 2026-12-10: Dirección General del Catastro,
+   * estadística «Viviendas unifamiliares y colectivas por año de antigüedad»
+   * (otras estadísticas, año 2019, ámbito municipal, provincia de Guadalajara):
+   * https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx
+   * Porcentajes calculados sobre el total de viviendas del municipio en esa
+   * tabla. Es la última edición publicada con desglose municipal (el Censo
+   * 2021 del INE no estaba accesible el día de la verificación).
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas en el Catastro", valor: "736" },
+      { etiqueta: "Unifamiliares (casas y chalets)", valor: "97 %" },
+      { etiqueta: "Construidas desde el año 2000", valor: "60 %" },
+      { etiqueta: "Anteriores a 1980", valor: "23 %" },
+    ],
+    texto:
+      "Casi todas las viviendas son unifamiliares. Seis de cada diez son de 2000 en adelante y algo más de una de cada cinco es anterior a 1980, así que conviene comparar tu casa con otras de su misma época.",
+    fuente: "Dirección General del Catastro",
+    periodo: "2019",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx",
+  },
 
   compradores: [
     "Familias jóvenes de Guadalajara que buscan casa con más espacio y colegio en el propio pueblo.",

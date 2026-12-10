@@ -23,7 +23,7 @@ export const pozoDeGuadalajara: MunicipioSEO = {
   nombre: "Pozo de Guadalajara",
   provincia: "Guadalajara",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Pozo de Guadalajara | Rehobot",
@@ -48,6 +48,29 @@ export const pozoDeGuadalajara: MunicipioSEO = {
     },
     CONTEXTO_ITP_GUADALAJARA,
   ],
+
+  /*
+   * Vivienda — fuente verificada el 2026-12-10: Dirección General del Catastro,
+   * estadística «Viviendas unifamiliares y colectivas por año de antigüedad»
+   * (otras estadísticas, año 2019, ámbito municipal, provincia de Guadalajara):
+   * https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx
+   * Porcentajes calculados sobre el total de viviendas del municipio en esa
+   * tabla. Es la última edición publicada con desglose municipal (el Censo
+   * 2021 del INE no estaba accesible el día de la verificación).
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas en el Catastro", valor: "818" },
+      { etiqueta: "Unifamiliares (casas y chalets)", valor: "79 %" },
+      { etiqueta: "Construidas desde el año 2000", valor: "79 %" },
+      { etiqueta: "Anteriores a 1980", valor: "11 %" },
+    ],
+    texto:
+      "Ocho de cada diez viviendas son unifamiliares y casi el 80 % se construyó desde el año 2000. Es un parque joven: el comprador espera casas en buen estado, y si la tuya necesita reforma, el precio debe reflejarlo.",
+    fuente: "Dirección General del Catastro",
+    periodo: "2019",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx",
+  },
 
   compradores: [
     "Familias de Alcalá y Guadalajara que buscan casa con espacio y buen transporte público.",

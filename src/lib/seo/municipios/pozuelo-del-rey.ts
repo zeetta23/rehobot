@@ -24,7 +24,7 @@ export const pozueloDelRey: MunicipioSEO = {
   nombre: "Pozuelo del Rey",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Pozuelo del Rey (Madrid) | Rehobot",
@@ -48,6 +48,26 @@ export const pozueloDelRey: MunicipioSEO = {
         "Tiene casa de niños, centro de lectura y consultorio médico los martes y jueves; las urgencias se atienden en Campo Real. Conserva la iglesia de Santo Domingo de Silos y un ayuntamiento de 1669.",
     },
   ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, explotación de la Comunidad de Madrid (datos abiertos,
+   * «Viviendas familiares convencionales por tipo de vivienda. Municipios»):
+   * total 642, principales 468, no principales 174. Datos redondeados a
+   * múltiplos de 3 por secreto estadístico.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "642" },
+      { etiqueta: "Residencia habitual", valor: "73 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "27 %" },
+    ],
+    texto:
+      "Casi tres de cada cuatro viviendas son residencia habitual. Quien compra suele buscar una casa para vivir todo el año, no para el fin de semana.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Comunidad de Madrid)",
+    periodo: "1 de enero de 2021",
+    url: "https://datos.comunidad.madrid/dataset/censo_2021_viviendas_familiares_por_tipo",
+  },
 
   compradores: [
     "Familias de Arganda, Nuevo Baztán o Madrid que buscan casa de pueblo a buen precio.",

@@ -27,7 +27,7 @@ export const torrejonDeArdoz: MunicipioSEO = {
   publicado: true,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender piso en Torrejón de Ardoz: precio 2026 | Rehobot",
+  seoTitulo: "Vender piso en Torrejón de Ardoz: precio y tasación 2026",
   seoDescripcion:
     "Valor medio del m² en Torrejón de Ardoz (3.043 €/m², +16,2 % en un año), plusvalía municipal al 30 % y cómo vender tu piso al precio correcto.",
 

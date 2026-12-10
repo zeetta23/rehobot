@@ -22,7 +22,7 @@ export const sanFernandoDeHenares: MunicipioSEO = {
   publicado: true,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender piso en San Fernando de Henares: precio 2026",
+  seoTitulo: "Vender piso en San Fernando de Henares: precio y tasación",
   seoDescripcion:
     "Valor medio del m² en San Fernando de Henares (2.929 €/m², +16,6 % en un año), plusvalía municipal al 30 % con bonificación en herencias y cómo vender tu piso.",
 

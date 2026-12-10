@@ -89,6 +89,6 @@ export const venderPisoHeredado: Guia = {
     { nombre: "Código Civil (arts. 400, 404, 1005, 1051 y 1062)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1051" },
     { nombre: "Ley Hipotecaria (art. 20)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453#a20" },
   ],
-  relacionadas: ["vender-casa-padres-mayores", "vender-piso-divorcio", "vender-piso-con-hipoteca"],
+  relacionadas: ["vender-piso-proindiviso-herederos", "valor-referencia-catastro", "impuestos-vender-piso-irpf", "vender-casa-padres-mayores"],
   enlazarCalculadora: true,
 };

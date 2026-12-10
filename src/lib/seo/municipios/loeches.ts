@@ -18,7 +18,7 @@ export const loeches: MunicipioSEO = {
   nombre: "Loeches",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Loeches: cómo fijar el precio | Rehobot",
@@ -45,6 +45,49 @@ export const loeches: MunicipioSEO = {
       titulo: "Patrimonio propio",
       texto:
         "El Monasterio de la Inmaculada Concepción, fundado por el Conde-Duque de Olivares, y el panteón de la Casa de Alba dan al casco histórico un carácter propio que valoran muchos compradores.",
+    },
+  ],
+
+  /*
+   * Vivienda — Dirección General del Catastro, estadística trimestral urbana
+   * 3T 2026 (fichero Urbana_T03_2026, municipio INE 28075; metodología en
+   * catastro.hacienda.gob.es/documentos/estadisticas/metodologia_trimestrales.pdf).
+   * Verificado el 2026-12-10. "Uso residencial" = columna RESIDENCIAL. Los % de
+   * antigüedad son sobre todos los inmuebles urbanos con año de construcción
+   * (incluye también garajes, trasteros, locales y naves), sin solares ni
+   * registros sin dato.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Inmuebles de uso residencial", valor: "3.456" },
+      { etiqueta: "Inmuebles urbanos construidos desde 2000", valor: "71 %" },
+      { etiqueta: "Inmuebles urbanos anteriores a 1980", valor: "10 %" },
+    ],
+    texto:
+      "Siete de cada diez inmuebles de Loeches se han construido desde el año 2000. Con tanta vivienda reciente, una casa antigua tiene que destacar lo que la nueva no ofrece, como la cercanía a los servicios del pueblo.",
+    fuente: "Dirección General del Catastro",
+    periodo: "3T 2026",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/trimestralesurbana/Urbana_T03_2026.xls",
+  },
+
+  /*
+   * Zonas — verificado el 2026-12-10:
+   * - Entidades (El Monte, Cantos Azules, La Fontadela, Valdecastellanos…):
+   *   Nomenclátor de la Comunidad de Madrid 2025 (https://gestiona3.madrid.org/iestadis/fijas/estructu/general/territorio/descarga/nomenme25.pdf).
+   * - Casco: Plaza de la Villa, 1 (comunidad.madrid/node/4859); monasterio de
+   *   la Inmaculada Concepción y panteón de la Casa de Alba (Wikipedia,
+   *   contrastado con el contexto ya verificado de este archivo).
+   */
+  zonas: [
+    {
+      titulo: "Casco histórico",
+      texto:
+        "El centro del pueblo, en torno a la Plaza de la Villa, con el monasterio de la Inmaculada Concepción y el panteón de la Casa de Alba. Aquí están las casas tradicionales y los servicios del día a día.",
+    },
+    {
+      titulo: "El Monte, Cantos Azules y La Fontadela",
+      texto:
+        "Zonas fuera del pueblo, con viviendas dispersas, que el nomenclátor oficial recoge como entidades propias. El comprador se fijará en los accesos y en la distancia a colegios, comercio y autobús.",
     },
   ],
 

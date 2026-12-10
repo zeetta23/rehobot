@@ -23,7 +23,7 @@ export const marchamalo: MunicipioSEO = {
   slug: "marchamalo",
   nombre: "Marchamalo",
   provincia: "Guadalajara",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso o casa en Marchamalo | Rehobot",
@@ -52,6 +52,48 @@ export const marchamalo: MunicipioSEO = {
         "Tiene centro de salud (La Campiña), colegios públicos y el IES Alejo Vera, así que no depende de Guadalajara para el día a día.",
     },
     CONTEXTO_ITP_GUADALAJARA,
+  ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, recogido en la ficha municipal 2025 del Instituto de
+   * Estadística de Castilla-La Mancha (apartado 4, «Viviendas según uso»):
+   * total 3.528, principales 2921, no principales 607.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "3.528" },
+      { etiqueta: "Residencia habitual", valor: "83 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "17 %" },
+    ],
+    texto:
+      "Más de ocho de cada diez viviendas son residencia habitual. Es un mercado de primera vivienda: quien compra aquí busca vivir todo el año y se fija en colegios, transporte y servicios.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Junta de Castilla-La Mancha)",
+    periodo: "1 de enero de 2021",
+    url: "https://estadistica.castillalamancha.es/sites/default/files/fichas_municipales/2025/GUADALAJARA/19171.pdf",
+  },
+
+  /**
+   * Zonas — verificado el 2026-12-10:
+   * - Casco y crecimiento: web municipal, «Expansión urbana»
+   *   https://www.marchamalo.com/municipio/sobre-nosotros/expansion-urbana/
+   *   https://www.marchamalo.com/municipio/sobre-nosotros/expansion-urbana/expansion-residencial/
+   * - Ensanche sur: nota municipal sobre vivienda pública y privada
+   *   https://www.marchamalo.com/noticias/marchamalo-da-un-impulso-a-la-construccion-de-vivienda-en-el-municipio-combinando-promociones-publicas-y-privadas/
+   *   y Nueva Alcarria (primera piedra, 16-12-2025)
+   *   https://nuevaalcarria.com/articulos/hercesa-inicia-una-nueva-promocion-de-viviendas-en-marchamalo-el-lugar-en-el-que-nacio-hace-50-anos
+   */
+  zonas: [
+    {
+      titulo: "Casco histórico",
+      texto:
+        "Los barrios de siempre alrededor de la Plaza Mayor, con la iglesia y el ayuntamiento. A mediados del siglo XX el pueblo creció siguiendo la carretera hacia Guadalajara, hasta el Canal del Henares.",
+    },
+    {
+      titulo: "Ensanche sur (Bulevar de Castilla-La Mancha)",
+      texto:
+        "La nueva zona de crecimiento del municipio, con promociones de pisos en bloque en construcción y una parcela municipal para vivienda protegida. Es la obra nueva con la que competirá una vivienda usada.",
+    },
   ],
 
   compradores: [

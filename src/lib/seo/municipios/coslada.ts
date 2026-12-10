@@ -24,7 +24,7 @@ export const coslada: MunicipioSEO = {
   publicado: true,
   revisado: "2026-11-26",
 
-  seoTitulo: "Vender piso en Coslada: precio 2026 y plusvalía | Rehobot",
+  seoTitulo: "Vender piso en Coslada: precio, tasación y plusvalía",
   seoDescripcion:
     "Valor medio del m² en Coslada (3.299 €/m², +16,5 % en un año), plusvalía municipal de solo el 13,35 % y cómo vender tu piso al mejor precio.",
 

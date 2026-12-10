@@ -24,7 +24,7 @@ export const alovera: MunicipioSEO = {
   slug: "alovera",
   nombre: "Alovera",
   provincia: "Guadalajara",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender piso en Alovera: plusvalía y precio | Rehobot",
@@ -53,6 +53,54 @@ export const alovera: MunicipioSEO = {
         "Cuenta con tres colegios públicos (Virgen de la Paz, Parque Vallejo y Campiña Verde) y el IES Carmen Burgos de Seguí, un argumento importante para las familias.",
     },
     CONTEXTO_ITP_GUADALAJARA,
+  ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, recogido en la ficha municipal 2025 del Instituto de
+   * Estadística de Castilla-La Mancha (apartado 4, «Viviendas según uso»):
+   * total 5.211, principales 4464, no principales 747.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "5.211" },
+      { etiqueta: "Residencia habitual", valor: "86 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "14 %" },
+    ],
+    texto:
+      "Casi nueve de cada diez viviendas son residencia habitual. Es un mercado de primera vivienda: quien compra aquí busca vivir todo el año y se fija en colegios, transporte y servicios.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Junta de Castilla-La Mancha)",
+    periodo: "1 de enero de 2021",
+    url: "https://estadistica.castillalamancha.es/sites/default/files/fichas_municipales/2025/GUADALAJARA/19024.pdf",
+  },
+
+  /**
+   * Zonas — verificado el 2026-12-10:
+   * - Casco y modelo de «ciudad jardín»: web municipal
+   *   https://alovera.es/paginas/descripcion-municipio/1040/
+   * - Parque Vallejo: https://alovera.es/paginas/zonas-verdes-y-senderismo/1019/
+   *   y El Heraldo del Henares (carta de la asociación de vecinos, 2025).
+   * - Las Suertes: La Luna del Henares (24-12-2023, puente de acceso)
+   *   https://lalunadelhenares.com/nuevo-puente-y-via-de-acceso-para-entrar-y-salir-de-alovera-a-traves-de-las-suertes/
+   *   y BOP Guadalajara 2023 (PAU sector II-1)
+   *   https://boletin.dguadalajara.es/boletin/pdf/pdf2023_3848.pdf
+   */
+  zonas: [
+    {
+      titulo: "Casco antiguo",
+      texto:
+        "El centro del pueblo. A su alrededor crecieron primero zonas de chalets y después bloques bajos con zonas verdes, el modelo de «ciudad jardín» que describe el ayuntamiento.",
+    },
+    {
+      titulo: "Parque Vallejo",
+      texto:
+        "Urbanización sobre todo de chalets a las afueras del casco, junto al parque del arroyo y con colegio público propio.",
+    },
+    {
+      titulo: "Las Suertes",
+      texto:
+        "El gran ensanche nuevo, con promociones de pisos y de chalets. Desde finales de 2023 tiene un puente propio sobre la vía del tren que lo une con el polígono y la A-2.",
+    },
   ],
 
   compradores: [

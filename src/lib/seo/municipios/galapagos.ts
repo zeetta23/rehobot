@@ -22,7 +22,7 @@ export const galapagos: MunicipioSEO = {
   nombre: "Galápagos",
   provincia: "Guadalajara",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Galápagos y Montelar | Rehobot",
@@ -51,6 +51,59 @@ export const galapagos: MunicipioSEO = {
         "Tiene colegio público (CEIP Clara Sánchez), escuela infantil municipal y biblioteca.",
     },
     CONTEXTO_ITP_GUADALAJARA,
+  ],
+
+  /*
+   * Vivienda — fuente verificada el 2026-12-10: Dirección General del Catastro,
+   * estadística «Viviendas unifamiliares y colectivas por año de antigüedad»
+   * (otras estadísticas, año 2019, ámbito municipal, provincia de Guadalajara):
+   * https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx
+   * Porcentajes calculados sobre el total de viviendas del municipio en esa
+   * tabla. Es la última edición publicada con desglose municipal (el Censo
+   * 2021 del INE no estaba accesible el día de la verificación).
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas en el Catastro", valor: "1.357" },
+      { etiqueta: "Unifamiliares (casas y chalets)", valor: "98 %" },
+      { etiqueta: "Construidas desde el año 2000", valor: "74 %" },
+      { etiqueta: "Anteriores a 1980", valor: "9 %" },
+    ],
+    texto:
+      "Prácticamente todas las viviendas son casas unifamiliares, y tres de cada cuatro se construyeron desde el año 2000. Lo que diferencia una casa de otra es sobre todo la parcela, el estado y la zona en la que está.",
+    fuente: "Dirección General del Catastro",
+    periodo: "2019",
+    url: "https://www.catastro.hacienda.gob.es/documentos/estadisticas/extenionocupacion/2019/aant_m19.xlsx",
+  },
+
+  /*
+   * Zonas — fuentes verificadas el 2026-12-10:
+   * - Plan de emergencias municipal (PLATEMUN, julio 2021): Montelar ~610 parcelas;
+   *   Barrio de Las Merinas, 26 viviendas bajo un talud de la carretera con riesgo de
+   *   acumulación de agua de lluvia; agua de Aguas del Sorbe y depuradora:
+   *   https://www.galapagos.es/assets/files/ok-PLATEMUN-GALAPAGOSJULIO2021.pdf
+   * - BOP Guadalajara nº 67 (10-04-2026), aprobación en pleno del convenio con la EUC
+   *   «Las Nieves de Montelar»: https://boletin.dguadalajara.es/boletin/pdf/pdf2026_957.pdf
+   * - BOP nº 110 (12-06-2026), texto del convenio: el ayuntamiento asume agua y
+   *   alcantarillado de forma provisional hasta la recepción definitiva:
+   *   https://boletin.dguadalajara.es/boletin/pdf/pdf2026_1532.pdf
+   */
+  zonas: [
+    {
+      titulo: "Casco de Galápagos",
+      texto:
+        "Es el núcleo principal: aquí vive la mayoría de los vecinos y están el ayuntamiento, el colegio y los servicios municipales.",
+    },
+    {
+      titulo: "Urbanización Montelar",
+      texto:
+        "Urbanización separada del casco, con unas 610 parcelas. La ha mantenido una entidad de conservación y en 2026 el ayuntamiento firmó un convenio para hacerse cargo del agua y el alcantarillado mientras se completa su recepción definitiva. Si vendes aquí, ten a mano los recibos de la entidad y el estado de ese proceso.",
+    },
+    {
+      titulo: "Barrio de Las Merinas",
+      texto:
+        "Pequeño barrio de unas 26 viviendas, separado del casco y junto a la carretera. Es una zona tranquila y con pocas casas, así que cada venta se valora con muy pocas comparables.",
+    },
   ],
 
   compradores: [

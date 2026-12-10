@@ -20,7 +20,7 @@ export const olmedaDeLasFuentes: MunicipioSEO = {
   nombre: "Olmeda de las Fuentes",
   provincia: "Madrid",
   objetoVenta: "casa",
-  publicado: false,
+  publicado: true,
   revisado: "2026-11-26",
 
   seoTitulo: "Vender casa en Olmeda de las Fuentes | Rehobot",
@@ -44,6 +44,26 @@ export const olmedaDeLasFuentes: MunicipioSEO = {
         "Está a 24 km de Alcalá y unos 50 de Madrid. La línea 261 va a Madrid (Avenida de América), la 321 a Arganda y la 260 a Alcalá solo en días lectivos. El consultorio abre martes y jueves, y las urgencias se atienden en Campo Real.",
     },
   ],
+
+  /**
+   * Vivienda — verificado el 2026-12-10: INE, Censo de Población y
+   * Viviendas 2021, explotación de la Comunidad de Madrid (datos abiertos,
+   * «Viviendas familiares convencionales por tipo de vivienda. Municipios»):
+   * total 297, principales 148, no principales 149. Datos redondeados a
+   * múltiplos de 3 por secreto estadístico.
+   */
+  vivienda: {
+    datos: [
+      { etiqueta: "Viviendas familiares", valor: "297" },
+      { etiqueta: "Residencia habitual", valor: "50 %" },
+      { etiqueta: "Segunda residencia o vacías", valor: "50 %" },
+    ],
+    texto:
+      "La mitad de las viviendas no son residencia habitual: son segundas residencias o casas vacías. Si vendes, destaca lo que hace tu casa cómoda para vivir todo el año.",
+    fuente: "INE, Censo de Población y Viviendas 2021 (Comunidad de Madrid)",
+    periodo: "1 de enero de 2021",
+    url: "https://datos.comunidad.madrid/dataset/censo_2021_viviendas_familiares_por_tipo",
+  },
 
   compradores: [
     "Compradores que buscan una casa de pueblo con encanto y tranquilidad, a menudo como segunda residencia o para teletrabajar.",
