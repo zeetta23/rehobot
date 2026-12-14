@@ -23,6 +23,9 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useAuth } from "@/lib/auth/AuthProvider";
+import { CampoVideo, ERROR_VIDEO } from "@/components/admin/CampoVideo";
+import { SelectorResponsable } from "@/components/admin/SelectorResponsable";
+import { urlVideoInsertable } from "@/lib/video";
 import {
   obtenerInmueblePorId,
   actualizarInmueble,
@@ -196,6 +199,7 @@ export default function EditarInmueblePage({
           emisionesEnergetico: data.emisionesEnergetico,
           descripcion: data.descripcion,
           caracteristicas: data.caracteristicas ?? [],
+          videoUrl: data.videoUrl,
           agente: data.agente || user?.uid || "",
         });
         setFotos(
@@ -313,6 +317,10 @@ export default function EditarInmueblePage({
       setError("Sesión no válida. Vuelve a iniciar sesión.");
       return;
     }
+    if (form.videoUrl && !urlVideoInsertable(form.videoUrl)) {
+      setError(ERROR_VIDEO);
+      return;
+    }
     setError(null);
     setSubmitting(true);
 
@@ -335,7 +343,7 @@ export default function EditarInmueblePage({
       if (err instanceof FirebaseError) {
         setError(
           err.code === "permission-denied"
-            ? "No tienes permisos para editar este inmueble."
+            ? "Solo el responsable del inmueble o un administrador puede editarlo."
             : `Error de Firebase: ${err.code}`,
         );
       } else if (err instanceof Error) {
@@ -591,6 +599,7 @@ export default function EditarInmueblePage({
               Ubicación en el mapa
             </h3>
             <p className="mt-2 font-body text-xs text-gray-text">
+              Marca el punto exacto: en la web solo se verá una zona aproximada.
               Busca la dirección (puedes poner solo calle, barrio o ciudad) o
               haz clic directamente en el mapa para ajustar manualmente.
             </p>
@@ -945,6 +954,11 @@ export default function EditarInmueblePage({
               </DndContext>
             </>
           )}
+
+          <CampoVideo
+            value={form.videoUrl}
+            onChange={(v) => update("videoUrl", v)}
+          />
         </section>
 
         {/* Publicación */}
@@ -970,6 +984,10 @@ export default function EditarInmueblePage({
               ))}
             </select>
           </label>
+          <SelectorResponsable
+            value={form.agente}
+            onChange={(uid) => update("agente", uid)}
+          />
         </section>
 
         {error && (

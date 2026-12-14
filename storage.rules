@@ -7,6 +7,26 @@ service firebase.storage {
       return request.auth != null;
     }
 
+    function usuario() {
+      return firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data;
+    }
+
+    function rutaInmueble(inmuebleId) {
+      return /databases/(default)/documents/inmuebles/$(inmuebleId);
+    }
+
+    // Admin: todas. Agente: las de sus inmuebles. Las fotos se suben antes de
+    // crear el inmueble y se borran después de eliminarlo, así que también
+    // vale que el inmueble no exista.
+    function puedeGestionarFotos(inmuebleId) {
+      return isSignedIn()
+        && usuario().activo == true
+        && (usuario().rol == 'admin'
+            || (usuario().rol == 'agente'
+                && (!firestore.exists(rutaInmueble(inmuebleId))
+                    || firestore.get(rutaInmueble(inmuebleId)).data.agente == request.auth.uid)));
+    }
+
     function isImage() {
       return request.resource.contentType.matches('image/.*');
     }
@@ -18,11 +38,11 @@ service firebase.storage {
 
     // ====== Fotos y multimedia de inmuebles ======
     // Lectura pública (las fotos van en la web sin auth).
-    // Escritura solo para usuarios autenticados, validando tipo y tamaño.
+    // Escritura solo para el equipo, validando tipo y tamaño.
     match /inmuebles/{inmuebleId}/{allPaths=**} {
       allow read: if true;
-      allow write: if isSignedIn() && isImage() && isReasonableSize();
-      allow delete: if isSignedIn();
+      allow create, update: if puedeGestionarFotos(inmuebleId) && isImage() && isReasonableSize();
+      allow delete: if puedeGestionarFotos(inmuebleId);
     }
 
     // ====== Avatares y archivos de usuarios ======

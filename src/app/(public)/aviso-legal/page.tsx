@@ -33,8 +33,8 @@ export default function AvisoLegalPage() {
         </li>
         <li>
           <strong>Email de contacto:</strong>{" "}
-          <a href="mailto:info@rehobotrealestate.es">
-            info@rehobotrealestate.es
+          <a href="mailto:info@rehobot-realestate.com">
+            info@rehobot-realestate.com
           </a>
         </li>
         <li>
@@ -49,7 +49,7 @@ export default function AvisoLegalPage() {
       <h2>2. Objeto y ámbito de aplicación</h2>
       <p>
         El presente aviso legal regula el acceso y uso del sitio web{" "}
-        <a href="/">rehobotrealestate.es</a> (en adelante, &ldquo;el sitio
+        <a href="/">rehobot-realestate.com</a> (en adelante, &ldquo;el sitio
         web&rdquo;), titularidad de [Razón social]. La utilización del sitio web
         implica la aceptación plena y sin reservas de todas las cláusulas del
         presente aviso legal por parte del usuario.

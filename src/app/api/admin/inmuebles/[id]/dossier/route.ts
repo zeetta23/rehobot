@@ -64,6 +64,7 @@ export async function GET(request: Request, { params }: RouteCtx) {
       "en_tramite",
     descripcion: data.descripcion ?? "",
     caracteristicas: (data.caracteristicas ?? []) as string[],
+    videoUrl: data.multimedia?.videoUrl ?? null,
     agente: data.agente ?? "",
     fotos,
   };

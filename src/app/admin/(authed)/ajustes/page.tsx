@@ -170,7 +170,7 @@ export default function AjustesPage() {
                 type="email"
                 value={config.empresa.email}
                 onChange={(e) => updateEmpresa("email", e.target.value)}
-                placeholder="info@rehobotrealestate.es"
+                placeholder="info@rehobot-realestate.com"
                 className="mt-1.5 w-full rounded-lg border border-black/10 px-4 py-2.5 font-body text-sm outline-none focus:border-navy"
               />
               <span className="mt-1 block font-body text-xs text-gray-text">
@@ -188,7 +188,7 @@ export default function AjustesPage() {
                 onChange={(e) =>
                   updateEmpresa("emailLeads", e.target.value)
                 }
-                placeholder="leads@rehobotrealestate.es (opcional)"
+                placeholder="leads@rehobot-realestate.com (opcional)"
                 className="mt-1.5 w-full rounded-lg border border-black/10 px-4 py-2.5 font-body text-sm outline-none focus:border-navy"
               />
               <span className="mt-1 block font-body text-xs text-gray-text">

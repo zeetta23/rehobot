@@ -1,10 +1,8 @@
 import {
   collection,
   doc,
-  setDoc,
   getDoc,
-  updateDoc,
-  deleteDoc,
+  writeBatch,
   getDocs,
   query,
   orderBy,
@@ -19,6 +17,7 @@ import {
   subirFotoInmueble,
   eliminarFotoInmueble,
 } from "@/lib/firestore/fotos";
+import { aproximarCoordenadas, RADIO_PRIVACIDAD_M } from "@/lib/ubicacion";
 import type {
   EstadoInmueble,
   Operacion,
@@ -31,6 +30,13 @@ const ESTADOS_PUBLICOS: EstadoInmueble[] = ["activo", "reservado", "vendido"];
 
 const COL = "inmuebles";
 
+// La dirección y el punto exactos viven aparte, en una subcolección que solo
+// lee el equipo. Firestore no puede ocultar campos sueltos: todo lo que esté
+// en el documento principal de un inmueble publicado es público.
+function docUbicacionPrivada(id: string) {
+  return doc(db, COL, id, "privado", "ubicacion");
+}
+
 export interface InmuebleListadoItem {
   id: string;
   ref: string;
@@ -42,6 +48,8 @@ export interface InmuebleListadoItem {
   precio: number;
   municipio: string;
   zona: string;
+  /** UID del responsable: solo él (o un admin) puede editarlo. */
+  agente?: string;
 }
 
 function mapListadoItem(d: { id: string; data: () => DocumentData }): InmuebleListadoItem {
@@ -57,6 +65,7 @@ function mapListadoItem(d: { id: string; data: () => DocumentData }): InmuebleLi
     precio: data.precio ?? 0,
     municipio: data.ubicacion?.municipio ?? "",
     zona: data.ubicacion?.zona ?? "",
+    agente: data.agente ?? "",
   };
 }
 
@@ -299,15 +308,6 @@ export async function obtenerInmueblePorSlug(
   return null;
 }
 
-// Contador de inmuebles activos para el dashboard (no requiere auth gracias
-// a las reglas Firestore que permiten lectura pública de estado='activo').
-export async function contarInmueblesActivos(): Promise<number> {
-  const snap = await getDocs(
-    query(collection(db, COL), where("estado", "==", "activo")),
-  );
-  return snap.size;
-}
-
 export interface NuevoInmuebleInput {
   titulo: string;
   operacion: Operacion;
@@ -331,6 +331,7 @@ export interface NuevoInmuebleInput {
   emisionesEnergetico: CalificacionEnergetica;
   descripcion: string;
   caracteristicas: string[];
+  videoUrl: string | null;
   agente: string;
 }
 
@@ -364,6 +365,9 @@ export async function crearInmueble(
     onProgreso?.(i + 1, fotos.length);
   }
 
+  const direccion = input.direccion?.trim() ?? "";
+  const coordenadas = input.coordenadas ?? { lat: 0, lng: 0 };
+
   const docData = {
     ref,
     slug,
@@ -377,10 +381,10 @@ export async function crearInmueble(
     ubicacion: {
       municipio: input.municipio,
       zona: input.zona,
-      direccion: input.direccion?.trim() ?? "",
+      direccion: input.mostrarDireccion ? direccion : "",
       mostrarDireccion: Boolean(input.mostrarDireccion),
-      coordenadas: input.coordenadas ?? { lat: 0, lng: 0 },
-      radioPrivacidad: 100,
+      coordenadas: aproximarCoordenadas(coordenadas),
+      radioPrivacidad: RADIO_PRIVACIDAD_M,
     },
     detalles: {
       habitaciones: input.habitaciones,
@@ -405,7 +409,7 @@ export async function crearInmueble(
     caracteristicas: input.caracteristicas ?? [],
     multimedia: {
       fotos: fotosSubidas,
-      videoUrl: null,
+      videoUrl: input.videoUrl?.trim() || null,
       tour360Url: null,
       planoUrl: null,
     },
@@ -415,9 +419,13 @@ export async function crearInmueble(
     fechaCreacion: serverTimestamp(),
     fechaActualizacion: serverTimestamp(),
     fechaPublicacion: input.estado === "activo" ? serverTimestamp() : null,
+    fechaVenta: input.estado === "vendido" ? serverTimestamp() : null,
   };
 
-  await setDoc(docRef, docData);
+  const lote = writeBatch(db);
+  lote.set(docRef, docData);
+  lote.set(docUbicacionPrivada(docRef.id), { direccion, coordenadas });
+  await lote.commit();
   return docRef.id;
 }
 
@@ -451,6 +459,7 @@ export interface InmuebleAdminData {
   emisionesEnergetico: CalificacionEnergetica;
   descripcion: string;
   caracteristicas: string[];
+  videoUrl: string | null;
   agente: string;
   fotos: FotoInmueble[];
 }
@@ -461,6 +470,11 @@ export async function obtenerInmueblePorId(
   const snap = await getDoc(doc(db, COL, id));
   if (!snap.exists()) return null;
   const data = snap.data();
+  // Si falla la lectura privada dejamos que falle todo: seguir con los datos
+  // públicos haría que al guardar se perdiera la ubicación exacta. Que no
+  // exista es otra cosa: es un inmueble anterior a la separación.
+  const privada = await getDoc(docUbicacionPrivada(id));
+  const ubicacion = privada.exists() ? privada.data() : data.ubicacion;
   return {
     id: snap.id,
     ref: data.ref ?? "",
@@ -473,11 +487,11 @@ export async function obtenerInmueblePorId(
     precio: data.precio ?? 0,
     municipio: data.ubicacion?.municipio ?? "",
     zona: data.ubicacion?.zona ?? "",
-    direccion: data.ubicacion?.direccion ?? "",
+    direccion: ubicacion?.direccion ?? "",
     mostrarDireccion: Boolean(data.ubicacion?.mostrarDireccion),
     coordenadas: {
-      lat: data.ubicacion?.coordenadas?.lat ?? 0,
-      lng: data.ubicacion?.coordenadas?.lng ?? 0,
+      lat: ubicacion?.coordenadas?.lat ?? 0,
+      lng: ubicacion?.coordenadas?.lng ?? 0,
     },
     habitaciones: data.detalles?.habitaciones ?? 0,
     banos: data.detalles?.banos ?? 0,
@@ -490,6 +504,7 @@ export async function obtenerInmueblePorId(
     emisionesEnergetico: data.energetico?.emisiones ?? "en_tramite",
     descripcion: data.descripcion ?? "",
     caracteristicas: (data.caracteristicas ?? []) as string[],
+    videoUrl: data.multimedia?.videoUrl ?? null,
     agente: data.agente ?? "",
     fotos: ((data.multimedia?.fotos ?? []) as FotoInmueble[])
       .slice()
@@ -515,6 +530,20 @@ export async function actualizarInmueble(
   const data = snap.data();
   const fotosBd = (data.multimedia?.fotos ?? []) as FotoInmueble[];
 
+  // El punto público solo se recalcula si cambia el exacto. Si se moviera en
+  // cada guardado, promediando varios se podría deducir el real.
+  const privadaRef = docUbicacionPrivada(id);
+  const privada = (await getDoc(privadaRef)).data();
+  const direccion = input.direccion?.trim() ?? "";
+  const coordenadas = input.coordenadas ?? { lat: 0, lng: 0 };
+  const mismoPunto =
+    privada?.coordenadas?.lat === coordenadas.lat &&
+    privada?.coordenadas?.lng === coordenadas.lng;
+  const coordenadasPublicas =
+    mismoPunto && data.ubicacion?.coordenadas
+      ? data.ubicacion.coordenadas
+      : aproximarCoordenadas(coordenadas);
+
   // 2. Subir fotos nuevas a Storage (manteniendo orden).
   const nuevasPorSubir = fotosEditor.filter((f) => f.tipo === "nueva").length;
   let subidas = 0;
@@ -538,9 +567,18 @@ export async function actualizarInmueble(
     .map((f) => f.url)
     .filter((u) => u && !urlsFinales.has(u));
 
-  // 4. updateDoc con todos los campos.
+  // 4. Guardar a la vez la parte pública y la privada.
+  // La fecha de venta se pone al marcar "vendido" y se conserva al archivar;
+  // se borra si el inmueble vuelve al mercado.
+  let fechaVenta = data.fechaVenta ?? null;
+  if (input.estado === "vendido") {
+    if (data.estado !== "vendido") fechaVenta = serverTimestamp();
+  } else if (input.estado !== "archivado") {
+    fechaVenta = null;
+  }
   const slug = data.slug ?? "";
-  await updateDoc(docRef, {
+  const lote = writeBatch(db);
+  lote.update(docRef, {
     titulo: input.titulo,
     operacion: input.operacion,
     tipo: input.tipo,
@@ -549,9 +587,10 @@ export async function actualizarInmueble(
     precio: input.precio,
     "ubicacion.municipio": input.municipio,
     "ubicacion.zona": input.zona,
-    "ubicacion.direccion": input.direccion?.trim() ?? "",
+    "ubicacion.direccion": input.mostrarDireccion ? direccion : "",
     "ubicacion.mostrarDireccion": Boolean(input.mostrarDireccion),
-    "ubicacion.coordenadas": input.coordenadas ?? { lat: 0, lng: 0 },
+    "ubicacion.coordenadas": coordenadasPublicas,
+    "ubicacion.radioPrivacidad": RADIO_PRIVACIDAD_M,
     "detalles.habitaciones": input.habitaciones,
     "detalles.banos": input.banos,
     "detalles.metrosConstruidos": input.metrosConstruidos,
@@ -564,6 +603,9 @@ export async function actualizarInmueble(
     descripcion: input.descripcion,
     caracteristicas: input.caracteristicas ?? [],
     "multimedia.fotos": fotosFinales,
+    "multimedia.videoUrl": input.videoUrl?.trim() || null,
+    agente: input.agente,
+    fechaVenta,
     fechaActualizacion: serverTimestamp(),
     fechaPublicacion:
       input.estado === "activo" && !data.fechaPublicacion
@@ -571,6 +613,8 @@ export async function actualizarInmueble(
         : (data.fechaPublicacion ?? null),
     slug, // intacto
   });
+  lote.set(privadaRef, { direccion, coordenadas });
+  await lote.commit();
 
   // 5. Tras éxito en Firestore, eliminar fotos huérfanas de Storage.
   await Promise.all(urlsAEliminar.map((u) => eliminarFotoInmueble(u)));
@@ -583,7 +627,10 @@ export async function eliminarInmueble(id: string): Promise<void> {
   const data = snap.data();
   const fotos = (data.multimedia?.fotos ?? []) as FotoInmueble[];
 
-  await deleteDoc(docRef);
+  const lote = writeBatch(db);
+  lote.delete(docUbicacionPrivada(id));
+  lote.delete(docRef);
+  await lote.commit();
   await Promise.all(fotos.map((f) => eliminarFotoInmueble(f.url)));
 }
 

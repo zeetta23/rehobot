@@ -10,6 +10,7 @@ import {
   colorEstadoLead,
   type LeadListadoItem,
 } from "@/lib/firestore/leads";
+import { useAuth } from "@/lib/auth/AuthProvider";
 import { aCsv, descargarCsv } from "@/lib/csv";
 import type { EstadoLead, TipoLead } from "@/lib/types";
 
@@ -46,6 +47,8 @@ function formatearFechaISO(ms: number): string {
 }
 
 export default function AdminLeadsPage() {
+  const { user, rol } = useAuth();
+  const uid = user?.uid;
   const [leads, setLeads] = useState<LeadListadoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -60,6 +63,7 @@ export default function AdminLeadsPage() {
     listarLeads({
       estado: filtroEstado || undefined,
       tipo: filtroTipo || undefined,
+      agente: rol === "admin" ? undefined : uid,
     })
       .then(setLeads)
       .catch((err: unknown) => {
@@ -70,7 +74,7 @@ export default function AdminLeadsPage() {
         }
       })
       .finally(() => setLoading(false));
-  }, [filtroEstado, filtroTipo]);
+  }, [filtroEstado, filtroTipo, rol, uid]);
 
   // Filtrado adicional en cliente (rango fechas + búsqueda libre).
   const leadsVisibles = useMemo(() => {

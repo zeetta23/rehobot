@@ -37,8 +37,8 @@ interface BaseLeadInput {
   origen: OrigenLeadInput;
   /** Si se indica, sobrescribe la fecha de creación (alta manual retroactiva). */
   fechaCreacion?: Date | null;
-  /** Solo para alta manual: notifyEmail=false evita disparar la notificación. */
-  notificarEmail?: boolean;
+  /** Solo en el alta manual; el servidor lo ignora en los envíos públicos. */
+  agenteAsignado?: string | null;
 }
 
 export interface NuevoLeadInteresInput extends BaseLeadInput {
@@ -46,7 +46,6 @@ export interface NuevoLeadInteresInput extends BaseLeadInput {
   inmuebleId: string;
   inmuebleRef: string;
   inmuebleTitulo: string;
-  agenteAsignado: string | null;
 }
 
 export interface NuevoLeadValoracionInput extends BaseLeadInput {
@@ -72,7 +71,23 @@ export type NuevoLeadInput =
   | NuevoLeadContactoInput
   | NuevoLeadInversorInput;
 
-export async function crearLead(input: NuevoLeadInput): Promise<string> {
+/** Envío desde los formularios públicos: valida, guarda y avisa el servidor. */
+export async function crearLead(input: NuevoLeadInput): Promise<void> {
+  const res = await fetch("/api/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) throw new Error(`Error ${res.status} al enviar el formulario`);
+  // Conversión en Analytics (solo si hay consentimiento; nunca desde /admin)
+  eventoGA("generate_lead", {
+    tipo_lead: input.tipo,
+    pagina: window.location.pathname,
+  });
+}
+
+/** Alta manual desde el panel. Requiere sesión del equipo y no envía email. */
+export async function crearLeadManual(input: NuevoLeadInput): Promise<string> {
   const fechaCreacion = input.fechaCreacion
     ? Timestamp.fromDate(input.fechaCreacion)
     : serverTimestamp();
@@ -96,14 +111,13 @@ export async function crearLead(input: NuevoLeadInput): Promise<string> {
     metrosVender: null as number | null,
     estimacion: null as EstimacionLead | null,
     municipio: null as string | null,
-    agenteAsignado: null as string | null,
+    agenteAsignado: input.agenteAsignado ?? null,
   };
 
   if (input.tipo === "interes_inmueble") {
     base.inmuebleId = input.inmuebleId;
     base.inmuebleRef = input.inmuebleRef;
     base.inmuebleTitulo = input.inmuebleTitulo;
-    base.agenteAsignado = input.agenteAsignado;
   } else if (input.tipo === "valoracion_casa") {
     base.tipoInmuebleVender = input.tipoInmuebleVender;
     base.municipio = input.municipio;
@@ -112,20 +126,6 @@ export async function crearLead(input: NuevoLeadInput): Promise<string> {
   }
 
   const ref = await addDoc(collection(db, COL), base);
-  // Conversión en Analytics (solo si hay consentimiento; nunca desde /admin)
-  eventoGA("generate_lead", { tipo_lead: input.tipo, pagina: window.location.pathname });
-
-  const debeNotificar = input.notificarEmail !== false;
-  if (debeNotificar && typeof window !== "undefined") {
-    fetch("/api/leads/notify", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ leadId: ref.id }),
-    }).catch(() => {
-      // Silencioso, no bloqueamos el flujo.
-    });
-  }
-
   return ref.id;
 }
 
@@ -175,10 +175,14 @@ function mapLeadListado(d: {
 export async function listarLeads(filtros?: {
   estado?: EstadoLead;
   tipo?: TipoLead;
+  /** Obligatorio para un agente: las reglas solo le dejan leer los suyos. */
+  agente?: string;
 }): Promise<LeadListadoItem[]> {
   const constraints = [];
   if (filtros?.estado) constraints.push(where("estado", "==", filtros.estado));
   if (filtros?.tipo) constraints.push(where("tipo", "==", filtros.tipo));
+  if (filtros?.agente)
+    constraints.push(where("agenteAsignado", "==", filtros.agente));
 
   const q = constraints.length
     ? query(collection(db, COL), ...constraints)
@@ -264,12 +268,13 @@ export async function actualizarEstadoLead(
     estado,
     fechaActualizacion: serverTimestamp(),
   };
-  // Si pasamos de "nuevo" a otro estado, registramos cuándo se contactó por
-  // primera vez para calcular el tiempo de respuesta.
-  if (estado !== "nuevo") {
+  // Solo cuenta el primer contacto: los cambios de estado posteriores no
+  // deben alargar el tiempo de respuesta.
+  const ref = doc(db, COL, id);
+  if (estado !== "nuevo" && !(await getDoc(ref)).data()?.fechaContactado) {
     payload.fechaContactado = serverTimestamp();
   }
-  await updateDoc(doc(db, COL, id), payload);
+  await updateDoc(ref, payload);
 }
 
 export async function asignarAgenteLead(
@@ -284,51 +289,6 @@ export async function asignarAgenteLead(
 
 export async function eliminarLead(id: string): Promise<void> {
   await deleteDoc(doc(db, COL, id));
-}
-
-export interface KpiLeads {
-  totalMes: number;
-  totalNuevos: number;
-  tiempoRespuestaMedioMs: number | null;
-}
-
-export async function obtenerKpisLeads(): Promise<KpiLeads> {
-  const snap = await getDocs(collection(db, COL));
-  const ahora = Date.now();
-  const inicioMes = new Date();
-  inicioMes.setDate(1);
-  inicioMes.setHours(0, 0, 0, 0);
-  const inicioMesMs = inicioMes.getTime();
-
-  let totalMes = 0;
-  let totalNuevos = 0;
-  let sumaResp = 0;
-  let countResp = 0;
-
-  snap.docs.forEach((d) => {
-    const data = d.data();
-    const creacionMs =
-      typeof data.fechaCreacion?.toMillis === "function"
-        ? data.fechaCreacion.toMillis()
-        : 0;
-    const contactoMs =
-      typeof data.fechaContactado?.toMillis === "function"
-        ? data.fechaContactado.toMillis()
-        : 0;
-
-    if (creacionMs >= inicioMesMs && creacionMs <= ahora) totalMes++;
-    if (data.estado === "nuevo") totalNuevos++;
-    if (contactoMs > 0 && creacionMs > 0 && contactoMs > creacionMs) {
-      sumaResp += contactoMs - creacionMs;
-      countResp++;
-    }
-  });
-
-  return {
-    totalMes,
-    totalNuevos,
-    tiempoRespuestaMedioMs: countResp > 0 ? sumaResp / countResp : null,
-  };
 }
 
 export async function buscarDuplicadosPorContacto(

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  crearLead,
+  crearLeadManual,
   type NuevoLeadInput,
   type OrigenLeadInput,
 } from "@/lib/firestore/leads";
@@ -12,6 +12,7 @@ import {
   listarInmuebles,
   type InmuebleListadoItem,
 } from "@/lib/firestore/inmuebles";
+import { useAuth } from "@/lib/auth/AuthProvider";
 import { listarStaff, type UsuarioStaff } from "@/lib/firestore/usuarios";
 import { obtenerZonas } from "@/lib/firestore/zonas";
 import {
@@ -61,6 +62,7 @@ function localDatetimeAhora(): string {
 
 export default function NuevoLeadPage() {
   const router = useRouter();
+  const { user, rol } = useAuth();
 
   const [tipo, setTipo] = useState<TipoLead>("interes_inmueble");
   const [nombre, setNombre] = useState("");
@@ -120,6 +122,9 @@ export default function NuevoLeadPage() {
       fuente: fuenteFinal,
     };
 
+    // Un agente solo puede ver sus leads, así que los que crea son suyos.
+    const agenteAsignado =
+      rol === "admin" ? agenteId || null : (user?.uid ?? null);
     const fechaCreacion = fecha ? new Date(fecha) : null;
     const notaInicial = `Alta manual desde el panel · fuente: ${fuenteFinal}`;
 
@@ -141,9 +146,8 @@ export default function NuevoLeadPage() {
         inmuebleId,
         inmuebleRef,
         inmuebleTitulo,
-        agenteAsignado: agenteId || null,
         fechaCreacion,
-        notificarEmail: false,
+        agenteAsignado,
       };
     } else if (tipo === "valoracion_casa") {
       input = {
@@ -157,7 +161,7 @@ export default function NuevoLeadPage() {
         municipio: municipioVivienda || null,
         metrosVender: metrosVivienda ? Number(metrosVivienda) : null,
         fechaCreacion,
-        notificarEmail: false,
+        agenteAsignado,
       };
     } else {
       input = {
@@ -168,13 +172,13 @@ export default function NuevoLeadPage() {
         mensaje: mensaje.trim() ? `${notaInicial}\n\n${mensaje.trim()}` : notaInicial,
         origen,
         fechaCreacion,
-        notificarEmail: false,
+        agenteAsignado,
       };
     }
 
     setEnviando(true);
     try {
-      const id = await crearLead(input);
+      const id = await crearLeadManual(input);
       router.push(`/admin/leads/${id}`);
     } catch (err) {
       console.error(err);
@@ -449,7 +453,8 @@ export default function NuevoLeadPage() {
           </section>
         )}
 
-        {/* Asignación */}
+        {/* Asignación (un agente siempre se queda los suyos) */}
+        {rol === "admin" && (
         <section className="rounded-2xl border border-black/5 bg-white p-6">
           <h2 className="font-display text-lg font-semibold text-navy">
             Asignación
@@ -472,6 +477,7 @@ export default function NuevoLeadPage() {
             </select>
           </label>
         </section>
+        )}
 
         {error && (
           <p className="rounded-lg bg-red-50 px-4 py-3 font-body text-sm text-red-700">

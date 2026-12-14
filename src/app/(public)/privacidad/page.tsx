@@ -35,8 +35,8 @@ export default function PrivacidadPage() {
         </li>
         <li>
           <strong>Email:</strong>{" "}
-          <a href="mailto:info@rehobotrealestate.es">
-            info@rehobotrealestate.es
+          <a href="mailto:info@rehobot-realestate.com">
+            info@rehobot-realestate.com
           </a>
         </li>
         <li>
@@ -136,8 +136,8 @@ export default function PrivacidadPage() {
         limitar u oponerte a su tratamiento, a la portabilidad de los datos y
         a no ser objeto de decisiones automatizadas. Para ejercer estos
         derechos, escríbenos a{" "}
-        <a href="mailto:info@rehobotrealestate.es">
-          info@rehobotrealestate.es
+        <a href="mailto:info@rehobot-realestate.com">
+          info@rehobot-realestate.com
         </a>{" "}
         adjuntando copia de tu DNI u otro documento que acredite tu identidad.
       </p>

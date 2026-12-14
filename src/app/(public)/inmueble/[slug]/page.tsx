@@ -14,6 +14,8 @@ import { GaleriaInmueble } from "@/components/public/GaleriaInmueble";
 import type { CalificacionEnergetica } from "@/lib/types";
 import { provinciaDe, slugMunicipio } from "@/lib/seo/corredor";
 import { obtenerMunicipio } from "@/lib/seo/municipios";
+import { RADIO_PRIVACIDAD_M } from "@/lib/ubicacion";
+import { urlVideoInsertable } from "@/lib/video";
 
 export const revalidate = 60;
 
@@ -158,6 +160,8 @@ export default async function FichaInmueblePage({
     notFound();
   }
 
+  const videoInsertable = urlVideoInsertable(inmueble.videoUrl);
+
   // JSON-LD para Google (rich snippets)
   const ubicacionStr = [inmueble.municipio, inmueble.zona]
     .filter(Boolean)
@@ -221,7 +225,10 @@ export default async function FichaInmueblePage({
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          // Escapar "<" evita que un texto del panel cierre la etiqueta script
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       {/* Breadcrumb */}
       <nav className="mx-auto max-w-7xl px-4 pt-6 font-body text-xs text-gray-text sm:px-6">
@@ -514,13 +521,34 @@ export default async function FichaInmueblePage({
                 Ubicación aproximada
               </h2>
               <p className="mt-2 font-body text-xs text-gray-text">
-                Mostramos un radio de privacidad. La dirección exacta se
-                facilita en la visita.
+                El inmueble está dentro de la zona marcada, no
+                necesariamente en el centro.
               </p>
               <div className="mt-4 aspect-[16/9] overflow-hidden rounded-2xl">
                 <MapaUbicacion
                   lat={inmueble.coordenadas.lat}
                   lng={inmueble.coordenadas.lng}
+                  radio={RADIO_PRIVACIDAD_M}
+                />
+              </div>
+            </section>
+          )}
+
+          {/* Vídeo */}
+          {videoInsertable && (
+            <section className="mt-10">
+              <h2 className="font-display text-2xl font-semibold text-navy">
+                Vídeo
+              </h2>
+              <div className="mt-4 aspect-video overflow-hidden rounded-2xl">
+                <iframe
+                  src={videoInsertable}
+                  title={`Vídeo de ${inmueble.titulo}`}
+                  className="h-full w-full"
+                  loading="lazy"
+                  allow="fullscreen; picture-in-picture; encrypted-media"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
             </section>
@@ -576,7 +604,6 @@ export default async function FichaInmueblePage({
             inmuebleId={inmueble.id}
             inmuebleRef={inmueble.ref}
             inmuebleTitulo={inmueble.titulo}
-            agenteAsignado={null}
             whatsappUrl={`https://wa.me/34643089984?text=${encodeURIComponent(
               `Hola, me interesa el inmueble ${inmueble.ref} (${inmueble.titulo}).`,
             )}`}

@@ -9,8 +9,10 @@ import {
   colorEstado,
   type InmuebleListadoItem,
 } from "@/lib/firestore/inmuebles";
+import { useAuth } from "@/lib/auth/AuthProvider";
 
 export default function AdminInmueblesPage() {
+  const { user, rol } = useAuth();
   const [inmuebles, setInmuebles] = useState<InmuebleListadoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -154,12 +156,18 @@ export default function AdminInmueblesPage() {
                     </span>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right">
-                    <Link
-                      href={`/admin/inmuebles/${inm.id}/editar`}
-                      className="inline-flex rounded-full border border-navy/15 px-3 py-1.5 font-body text-xs font-medium text-navy hover:bg-navy hover:text-white"
-                    >
-                      Editar
-                    </Link>
+                    {rol === "admin" || inm.agente === user?.uid ? (
+                      <Link
+                        href={`/admin/inmuebles/${inm.id}/editar`}
+                        className="inline-flex rounded-full border border-navy/15 px-3 py-1.5 font-body text-xs font-medium text-navy hover:bg-navy hover:text-white"
+                      >
+                        Editar
+                      </Link>
+                    ) : (
+                      <span className="font-body text-xs text-gray-text">
+                        De otro responsable
+                      </span>
+                    )}
                   </td>
                 </tr>
               ))}

@@ -17,19 +17,11 @@ export const metadata: Metadata = {
 };
 
 const TIPOS = [
-  { label: "Pisos", href: "/inmuebles?tipo=piso", count: "—" },
-  { label: "Chalets", href: "/inmuebles?tipo=chalet", count: "—" },
-  { label: "Locales", href: "/inmuebles?tipo=local", count: "—" },
-  { label: "Garajes", href: "/inmuebles?tipo=garaje", count: "—" },
+  { label: "Pisos", tipo: "piso" },
+  { label: "Chalets", tipo: "chalet" },
+  { label: "Locales", tipo: "local" },
+  { label: "Garajes", tipo: "garaje" },
 ];
-
-function slugifyZona(zona: string) {
-  return zona
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/ /g, "-");
-}
 
 export default async function HomePage() {
   // Trae destacados; si no hay aún, cae a los 3 más recientes publicados.
@@ -180,20 +172,25 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {TIPOS.map((tipo) => (
+          {TIPOS.map(({ label, tipo }) => {
+            const total = todosPublicos.filter((i) => i.tipo === tipo).length;
+            return (
             <Link
-              key={tipo.href}
-              href={tipo.href}
+              key={tipo}
+              href={`/inmuebles?tipo=${tipo}`}
               className="group flex aspect-square flex-col items-start justify-between rounded-2xl border border-black/5 bg-white p-6 transition-shadow hover:shadow-lg"
             >
               <span className="font-body text-xs uppercase tracking-widest text-gray-text">
-                {tipo.count} inmuebles
+                {total === 0
+                  ? "Próximamente"
+                  : `${total} ${total === 1 ? "inmueble" : "inmuebles"}`}
               </span>
               <span className="font-display text-2xl font-semibold text-navy group-hover:text-gold">
-                {tipo.label}
+                {label}
               </span>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </section>
 

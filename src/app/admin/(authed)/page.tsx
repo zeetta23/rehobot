@@ -1,10 +1,13 @@
-import Link from "next/link";
-import { contarInmueblesActivos } from "@/lib/firestore/inmuebles";
-import { obtenerKpisLeads } from "@/lib/firestore/leads";
-import { obtenerUsoFirebase, formatBytes } from "@/lib/admin/uso";
-import { AnalyticsWidget } from "@/components/admin/AnalyticsWidget";
+"use client";
 
-export const revalidate = 30;
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { formatBytes } from "@/lib/admin/formato";
+import type { KpisPanel } from "@/lib/admin/kpis";
+import type { UsoFirebase } from "@/lib/admin/uso";
+import { obtenerResumenPanel } from "@/lib/api/usuarios-client";
+import { useAuth } from "@/lib/auth/AuthProvider";
+import { AnalyticsWidget } from "@/components/admin/AnalyticsWidget";
 
 function formatearDuracion(ms: number): string {
   if (ms <= 0) return "—";
@@ -16,16 +19,26 @@ function formatearDuracion(ms: number): string {
   return `${dias} d`;
 }
 
-export default async function AdminDashboard() {
-  const [activos, kpis, uso] = await Promise.all([
-    contarInmueblesActivos().catch(() => 0),
-    obtenerKpisLeads().catch(() => ({
-      totalMes: 0,
-      totalNuevos: 0,
-      tiempoRespuestaMedioMs: null,
-    })),
-    obtenerUsoFirebase().catch(() => null),
-  ]);
+export default function AdminDashboard() {
+  const { rol } = useAuth();
+  // Los datos se piden con la sesión iniciada: esta página es pública en el
+  // sentido de que cualquiera puede descargar su HTML, así que va vacía.
+  const [kpis, setKpis] = useState<KpisPanel | null>(null);
+  const [uso, setUso] = useState<UsoFirebase | null>(null);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    obtenerResumenPanel()
+      .then((r) => {
+        setKpis(r.kpis);
+        setUso(r.uso);
+      })
+      .catch(() => setError(true))
+      .finally(() => setCargando(false));
+  }, []);
+
+  const valor = (n: number | undefined) => (n === undefined ? "—" : String(n));
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-10">
@@ -40,34 +53,40 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
+      {error && (
+        <p className="mt-8 rounded-lg bg-red-50 px-4 py-3 font-body text-sm text-red-700">
+          No se pudo cargar el resumen. Recarga la página para reintentarlo.
+        </p>
+      )}
+
       {/* KPIs */}
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
           {
             label: "Inmuebles activos",
-            value: String(activos),
+            value: valor(kpis?.activos),
             hint: "Publicados ahora mismo",
           },
           {
             label: "Leads del mes",
-            value: String(kpis.totalMes),
+            value: valor(kpis?.leadsMes),
             hint:
-              kpis.totalNuevos > 0
-                ? `${kpis.totalNuevos} sin contactar`
+              kpis && kpis.leadsNuevos > 0
+                ? `${kpis.leadsNuevos} sin contactar en total`
                 : "Mes en curso",
           },
           {
             label: "Tiempo medio resp.",
             value:
-              kpis.tiempoRespuestaMedioMs !== null
+              kpis && kpis.tiempoRespuestaMedioMs !== null
                 ? formatearDuracion(kpis.tiempoRespuestaMedioMs)
                 : "—",
             hint: "Hasta el primer contacto",
           },
           {
             label: "Ventas del año",
-            value: "0",
-            hint: "Pendiente conectar",
+            value: valor(kpis?.ventasAno),
+            hint: "Inmuebles marcados como vendidos",
           },
         ].map((kpi) => (
           <div
@@ -123,7 +142,8 @@ export default async function AdminDashboard() {
               href="/admin/leads"
               className="rounded-full bg-navy px-5 py-2.5 font-body text-sm font-medium text-white hover:bg-navy-medium"
             >
-              Ver leads {kpis.totalNuevos > 0 && `(${kpis.totalNuevos} nuevos)`}
+              Ver leads{" "}
+              {kpis && kpis.leadsNuevos > 0 && `(${kpis.leadsNuevos} nuevos)`}
             </Link>
           </div>
         </section>
@@ -131,7 +151,8 @@ export default async function AdminDashboard() {
 
       <AnalyticsWidget />
 
-      {/* Uso de Firebase */}
+      {/* Uso de Firebase (solo administradores) */}
+      {rol === "admin" && (
       <section className="mt-10 rounded-2xl border border-black/5 bg-white p-8">
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -152,7 +173,9 @@ export default async function AdminDashboard() {
           </a>
         </div>
 
-        {uso ? (
+        {cargando ? (
+          <p className="mt-6 font-body text-sm text-gray-text">Cargando…</p>
+        ) : uso ? (
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             {/* Cloud Storage */}
             <div>
@@ -242,6 +265,7 @@ export default async function AdminDashboard() {
           </p>
         )}
       </section>
+      )}
     </div>
   );
 }

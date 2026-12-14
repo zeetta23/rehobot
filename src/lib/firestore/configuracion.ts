@@ -35,7 +35,7 @@ export const CONFIG_DEFAULTS: ConfiguracionSitio = {
     cif: "",
     direccion: "Calle Mayor, 00 · 28801 Alcalá de Henares",
     telefono: "+34 643 08 99 84",
-    email: "info@rehobotrealestate.es",
+    email: "info@rehobot-realestate.com",
     emailLeads: "",
     whatsappPrincipal: "+34 643 08 99 84",
     horario:

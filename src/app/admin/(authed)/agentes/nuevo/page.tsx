@@ -245,7 +245,7 @@ export default function NuevoAgentePage() {
                 required
                 value={form.email}
                 onChange={(e) => update("email", e.target.value)}
-                placeholder="agente@rehobotrealestate.es"
+                placeholder="agente@rehobot-realestate.com"
                 className="mt-1.5 w-full rounded-lg border border-black/10 px-4 py-2.5 font-body text-sm outline-none focus:border-navy"
               />
             </label>

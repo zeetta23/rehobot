@@ -72,7 +72,7 @@ export default function FichaLeadPage({
 }) {
   const { id } = use(params);
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, rol } = useAuth();
   const [lead, setLead] = useState<LeadDetalle | null>(null);
   const [duplicados, setDuplicados] = useState<LeadListadoItem[]>([]);
   const [staff, setStaff] = useState<UsuarioStaff[]>([]);
@@ -256,14 +256,16 @@ export default function FichaLeadPage({
           >
             {labelEstadoLead(lead.estado)}
           </span>
-          <button
-            type="button"
-            onClick={handleDelete}
-            disabled={deleting}
-            className="rounded-full border border-red-600 px-4 py-1.5 font-body text-xs font-medium text-red-600 transition-colors hover:bg-red-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {deleting ? "Eliminando…" : "Eliminar lead"}
-          </button>
+          {rol === "admin" && (
+            <button
+              type="button"
+              onClick={handleDelete}
+              disabled={deleting}
+              className="rounded-full border border-red-600 px-4 py-1.5 font-body text-xs font-medium text-red-600 transition-colors hover:bg-red-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {deleting ? "Eliminando…" : "Eliminar lead"}
+            </button>
+          )}
         </div>
       </header>
 
@@ -528,7 +530,7 @@ export default function FichaLeadPage({
             <select
               value={lead.agenteAsignado ?? ""}
               onChange={(e) => cambiarAgente(e.target.value)}
-              disabled={savingAgente}
+              disabled={savingAgente || rol !== "admin"}
               className="mt-3 w-full rounded-lg border border-black/10 bg-white px-3 py-2 font-body text-sm outline-none focus:border-navy disabled:opacity-50"
             >
               <option value="">Sin asignar</option>

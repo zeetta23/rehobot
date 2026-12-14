@@ -24,6 +24,9 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useAuth } from "@/lib/auth/AuthProvider";
+import { CampoVideo, ERROR_VIDEO } from "@/components/admin/CampoVideo";
+import { SelectorResponsable } from "@/components/admin/SelectorResponsable";
+import { urlVideoInsertable } from "@/lib/video";
 import {
   crearInmueble,
   type NuevoInmuebleInput,
@@ -169,6 +172,7 @@ export default function NuevoInmueblePage() {
     emisionesEnergetico: "en_tramite",
     descripcion: "",
     caracteristicas: [],
+    videoUrl: null,
     agente: user?.uid ?? "",
   });
 
@@ -206,7 +210,7 @@ export default function NuevoInmueblePage() {
     // Primero filtramos antes de comprimir para no perder tiempo con
     // archivos inválidos.
     const validas: File[] = [];
-    let cuenta = fotos.length;
+    const cuenta = fotos.length;
     for (const file of files) {
       if (cuenta + validas.length >= MAX_FOTOS) {
         errores.push(`Máximo ${MAX_FOTOS} fotos por inmueble.`);
@@ -269,12 +273,16 @@ export default function NuevoInmueblePage() {
       setError("Sesión no válida. Vuelve a iniciar sesión.");
       return;
     }
+    if (form.videoUrl && !urlVideoInsertable(form.videoUrl)) {
+      setError(ERROR_VIDEO);
+      return;
+    }
     setError(null);
     setSubmitting(true);
     setProgreso(fotos.length > 0 ? { subidas: 0, total: fotos.length } : null);
     try {
       const id = await crearInmueble(
-        { ...form, agente: user.uid },
+        { ...form, agente: form.agente || user.uid },
         fotos.map((f) => f.file),
         (subidas, total) => setProgreso({ subidas, total }),
       );
@@ -285,7 +293,7 @@ export default function NuevoInmueblePage() {
       if (err instanceof FirebaseError) {
         setError(
           err.code === "permission-denied"
-            ? "Tu usuario no tiene permisos para crear inmuebles. ¿Has creado el documento usuarios/{tu UID} con rol admin?"
+            ? "Tu usuario no tiene permisos para crear inmuebles. Pide a un administrador que revise tu cuenta."
             : `Error de Firebase: ${err.code}`,
         );
       } else if (err instanceof DOMException && err.name === "AbortError") {
@@ -485,6 +493,7 @@ export default function NuevoInmueblePage() {
               Ubicación en el mapa
             </h3>
             <p className="mt-2 font-body text-xs text-gray-text">
+              Marca el punto exacto: en la web solo se verá una zona aproximada.
               Busca la dirección (puedes poner solo calle, barrio o ciudad) o
               haz clic directamente en el mapa para ajustar manualmente.
             </p>
@@ -839,6 +848,11 @@ export default function NuevoInmueblePage() {
               </DndContext>
             </>
           )}
+
+          <CampoVideo
+            value={form.videoUrl}
+            onChange={(v) => update("videoUrl", v)}
+          />
         </section>
 
         {/* Publicación */}
@@ -868,6 +882,10 @@ export default function NuevoInmueblePage() {
               <strong>Archivado</strong>: oculto definitivamente.
             </p>
           </label>
+          <SelectorResponsable
+            value={form.agente || user?.uid || ""}
+            onChange={(uid) => update("agente", uid)}
+          />
         </section>
 
         {error && (

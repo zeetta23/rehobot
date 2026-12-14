@@ -1,4 +1,6 @@
 import { auth } from "@/lib/firebase";
+import type { KpisPanel } from "@/lib/admin/kpis";
+import type { UsoFirebase } from "@/lib/admin/uso";
 
 async function getIdToken(): Promise<string> {
   const user = auth.currentUser;
@@ -92,4 +94,11 @@ export async function resetPasswordUsuario(uid: string): Promise<void> {
   await jsonFetch(`/api/admin/usuarios/${uid}/reset-password`, {
     method: "POST",
   });
+}
+
+export async function obtenerResumenPanel(): Promise<{
+  kpis: KpisPanel;
+  uso: UsoFirebase | null;
+}> {
+  return jsonFetch("/api/admin/resumen");
 }

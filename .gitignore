@@ -64,3 +64,6 @@ firestore-debug.log
 ui-debug.log
 *-firebase-adminsdk-*.json
 serviceAccountKey.json
+
+# Copias de seguridad de Firestore (datos privados)
+/copias/

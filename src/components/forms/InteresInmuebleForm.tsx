@@ -12,7 +12,6 @@ interface Props {
   inmuebleId: string;
   inmuebleRef: string;
   inmuebleTitulo: string;
-  agenteAsignado: string | null;
   whatsappUrl?: string | null;
 }
 
@@ -28,7 +27,6 @@ export function InteresInmuebleForm({
   inmuebleId,
   inmuebleRef,
   inmuebleTitulo,
-  agenteAsignado,
   whatsappUrl,
 }: Props) {
   const mensajeInicial = `Hola, estoy interesad@ en el inmueble ${inmuebleRef} (${inmuebleTitulo}). ¿Podríamos concertar una visita?`;
@@ -68,7 +66,6 @@ export function InteresInmuebleForm({
         inmuebleId,
         inmuebleRef,
         inmuebleTitulo,
-        agenteAsignado,
         origen: obtenerOrigenDelBrowser(`/inmueble/${inmuebleId}`),
       });
       setOk(true);

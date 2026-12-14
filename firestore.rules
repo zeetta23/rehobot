@@ -35,17 +35,45 @@ service cloud.firestore {
     match /inmuebles/{inmuebleId} {
       allow read: if resource.data.estado in ['activo', 'reservado', 'vendido']
                   || isStaff();
-      allow create, update, delete: if isStaff();
+      // Un admin gestiona todos. Un agente, solo aquellos de los que es
+      // responsable, y no puede pasárselos a otra persona.
+      allow create: if isAdmin()
+                    || (isStaff() && request.resource.data.agente == request.auth.uid);
+      allow update: if isAdmin()
+                    || (isStaff()
+                        && resource.data.agente == request.auth.uid
+                        && request.resource.data.agente == request.auth.uid);
+      allow delete: if isAdmin()
+                    || (isStaff() && resource.data.agente == request.auth.uid);
+
+      // Dirección y coordenadas exactas: nunca públicas. getAfter() permite
+      // crearlas en la misma operación que el inmueble.
+      match /privado/{docId} {
+        allow read: if isStaff();
+        allow create, update: if isAdmin()
+          || (isStaff()
+              && getAfter(/databases/$(database)/documents/inmuebles/$(inmuebleId)).data.agente == request.auth.uid);
+        allow delete: if isAdmin()
+          || (isStaff()
+              && get(/databases/$(database)/documents/inmuebles/$(inmuebleId)).data.agente == request.auth.uid);
+      }
     }
 
     // ====== Leads ======
-    // Cualquiera puede crear (formularios públicos sin auth).
-    // Solo admin puede leer/editar/borrar todos.
-    // Un agente puede leer/editar leads donde está asignado.
+    // Los formularios públicos NO escriben aquí: pasan por /api/leads, que
+    // valida y limita. Crear desde el cliente es solo el alta manual del panel.
+    // Un agente ve los leads que tiene asignados y solo puede cambiar su
+    // seguimiento, no los datos del cliente ni a quién está asignado.
     match /leads/{leadId} {
-      allow create: if true;
-      allow read, update: if isAdmin()
-                          || (isStaff() && resource.data.agenteAsignado == request.auth.uid);
+      allow create: if isAdmin()
+                    || (isStaff() && request.resource.data.agenteAsignado == request.auth.uid);
+      allow read: if isAdmin()
+                  || (isStaff() && resource.data.agenteAsignado == request.auth.uid);
+      allow update: if isAdmin()
+                    || (isStaff()
+                        && resource.data.agenteAsignado == request.auth.uid
+                        && request.resource.data.diff(resource.data).affectedKeys()
+                             .hasOnly(['estado', 'notas', 'fechaContactado', 'fechaActualizacion']));
       allow delete: if isAdmin();
     }
 
@@ -71,7 +99,18 @@ service cloud.firestore {
     // Cualquier visitante puede crear (necesario para registrar visitas);
     // sólo el staff puede leer y borrar (no exponer datos de visitas).
     match /pageviews/{docId} {
-      allow create: if true;
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['pagina', 'referer', 'sessionId', 'userAgent', 'fecha'])
+                    && request.resource.data.pagina is string
+                    && request.resource.data.pagina.size() < 1000
+                    && request.resource.data.sessionId is string
+                    && request.resource.data.sessionId.size() < 100
+                    && request.resource.data.userAgent is string
+                    && request.resource.data.userAgent.size() <= 200
+                    && (request.resource.data.referer == null
+                        || (request.resource.data.referer is string
+                            && request.resource.data.referer.size() < 2000))
+                    && request.resource.data.fecha == request.time;
       allow read: if isStaff();
       allow update, delete: if isAdmin();
     }
