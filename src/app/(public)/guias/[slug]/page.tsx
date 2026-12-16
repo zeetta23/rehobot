@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guiasVisibles, obtenerGuia } from "@/lib/seo/guias";
+import { ValoracionForm } from "@/components/forms/ValoracionForm";
+import { BloqueConfianza } from "@/components/public/BloqueConfianza";
+import { obtenerConfiguracion } from "@/lib/firestore/configuracion";
+import {
+  municipiosPrincipales,
+  plusvaliasPrincipales,
+  situacionDeGuia,
+} from "@/lib/seo/enlaces";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://rehobot-rose.vercel.app";
@@ -46,6 +54,9 @@ export default async function GuiaPage({ params }: Props) {
   if (!g) notFound();
 
   const url = `${APP_URL}/guias/${g.slug}`;
+  const { empresa } = await obtenerConfiguracion();
+  const whatsapp = (empresa.whatsappPrincipal || empresa.telefono || "+34 643 08 99 84").replace(/\D/g, "");
+  const enlacesMunicipio = g.enlazarCalculadora ? plusvaliasPrincipales() : municipiosPrincipales();
   const relacionadas = g.relacionadas
     .map((s) => obtenerGuia(s))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
@@ -248,7 +259,7 @@ export default async function GuiaPage({ params }: Props) {
               Te explicamos qué te tocaría pagar y cómo vender sin sorpresas. Sin compromiso.
             </p>
             <Link
-              href="/vender#valoracion"
+              href="#valoracion"
               className="mt-5 inline-flex rounded-full bg-gold px-5 py-2.5 font-body text-sm font-medium text-navy hover:bg-gold-light"
             >
               Hablar con nosotros
@@ -265,6 +276,23 @@ export default async function GuiaPage({ params }: Props) {
                 Con el tipo de tu ayuntamiento, en 40 municipios.
               </p>
             </Link>
+          )}
+
+          {enlacesMunicipio.length > 0 && (
+            <div>
+              <p className="font-body text-xs font-semibold uppercase tracking-widest text-navy">
+                En tu municipio
+              </p>
+              <ul className="mt-3 space-y-2">
+                {enlacesMunicipio.map((e) => (
+                  <li key={e.href}>
+                    <Link href={e.href} className="font-body text-sm text-dark hover:text-gold">
+                      {e.texto}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
 
           {relacionadas.length > 0 && (
@@ -285,6 +313,27 @@ export default async function GuiaPage({ params }: Props) {
           )}
         </aside>
       </div>
+
+      {/* VALORACIÓN EN LA MISMA PÁGINA */}
+      <section className="bg-navy text-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_460px] lg:items-center">
+          <div>
+            <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">¿Es tu caso?</p>
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+              Te decimos cuánto vale tu vivienda y cómo venderla en tu situación
+            </h2>
+            <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-white/75">
+              Cuéntanos dónde está y en qué punto estás. Te llamamos, lo vemos contigo
+              y te explicamos qué te tocaría pagar. Sin compromiso.
+            </p>
+          </div>
+          <div id="valoracion" className="scroll-mt-28">
+            <ValoracionForm situacionInicial={situacionDeGuia(g.slug)} whatsapp={whatsapp} />
+          </div>
+        </div>
+      </section>
+
+      <BloqueConfianza fondo="crema" />
     </>
   );
 }

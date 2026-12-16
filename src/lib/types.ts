@@ -166,6 +166,10 @@ export interface Lead {
   direccionInmueble: string | null;
   tipoInmuebleVender: string | null;
   metrosVender: number | null;
+  /** Preguntas del valorador (leads anteriores a dic 2026 no las tienen). */
+  plazoVenta?: string | null;
+  situacionVenta?: string | null;
+  hipotecaCompra?: string | null;
 
   agenteAsignado: string | null;
   estado: EstadoLead;

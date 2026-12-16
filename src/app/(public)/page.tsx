@@ -9,6 +9,10 @@ import type { Metadata } from "next";
 import { obtenerZonas } from "@/lib/firestore/zonas";
 import { zonasPublicas } from "@/lib/seo/corredor";
 import { MapaInmuebles } from "@/components/maps/MapaInmuebles";
+import { ValoracionForm } from "@/components/forms/ValoracionForm";
+import { BloqueConfianza } from "@/components/public/BloqueConfianza";
+import { obtenerConfiguracion } from "@/lib/firestore/configuracion";
+import { guiasParaVender, municipiosPrincipales } from "@/lib/seo/enlaces";
 
 export const revalidate = 60;
 
@@ -25,10 +29,12 @@ const TIPOS = [
 
 export default async function HomePage() {
   // Trae destacados; si no hay aún, cae a los 3 más recientes publicados.
-  const [todosPublicos, zonasConfiguradas] = await Promise.all([
+  const [todosPublicos, zonasConfiguradas, { empresa }] = await Promise.all([
     listarInmueblesPublicos(),
     obtenerZonas(),
+    obtenerConfiguracion(),
   ]);
+  const whatsapp = (empresa.whatsappPrincipal || empresa.telefono || "+34 643 08 99 84").replace(/\D/g, "");
   // En la web pública solo ofrecemos las zonas del Corredor del Henares.
   const ZONAS = zonasPublicas(zonasConfiguradas);
   let destacados = await listarDestacados(3);
@@ -41,43 +47,136 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* HERO */}
+      {/* HERO: el valorador es lo primero que ve un propietario */}
       <section className="relative bg-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:pt-28">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
-            Inmobiliaria en el Corredor del Henares
-          </p>
-          <h1 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-            Vende tu piso en el{" "}
-            <span className="text-gold">Corredor del Henares</span>
-          </h1>
-          <p className="mt-6 max-w-xl font-body text-base text-white/70 sm:text-lg">
-            Alcalá de Henares, Torrejón de Ardoz, Coslada, San Fernando y
-            alrededores. Te ayudamos a vender al precio correcto, con trato
-            directo y sin sorpresas.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/vender"
-              className="inline-flex rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-navy transition-colors hover:bg-gold-light"
-            >
-              Quiero vender mi piso
-            </Link>
-            <Link
-              href="/inmuebles"
-              className="inline-flex rounded-full border border-white/25 px-6 py-3 font-body text-sm font-medium text-white transition-colors hover:border-white"
-            >
-              Ver pisos en venta
-            </Link>
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1fr_460px] lg:items-center lg:gap-12 lg:pt-20">
+          <div>
+            <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
+              Inmobiliaria en el Corredor del Henares
+            </p>
+            <h1 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
+              ¿Cuánto vale tu casa en el{" "}
+              <span className="text-gold">Corredor del Henares</span>?
+            </h1>
+            <p className="mt-6 max-w-xl font-body text-base text-white/70 sm:text-lg">
+              Alcalá de Henares, Torrejón de Ardoz, Coslada, San Fernando y
+              alrededores. Te damos un precio orientativo al momento y, si
+              quieres, una valoración exacta con ventas reales de tu zona. Sin
+              compromiso.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hola, quiero saber cuánto vale mi vivienda.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex rounded-full border border-white/25 px-6 py-3 font-body text-sm font-medium text-white transition-colors hover:border-white"
+              >
+                Escribir por WhatsApp
+              </a>
+              <Link
+                href="/vender"
+                className="inline-flex rounded-full border border-white/25 px-6 py-3 font-body text-sm font-medium text-white transition-colors hover:border-white"
+              >
+                Cómo vendemos tu casa
+              </Link>
+            </div>
           </div>
+          <div id="valoracion" className="scroll-mt-28">
+            <ValoracionForm whatsapp={whatsapp} />
+          </div>
+        </div>
+      </section>
 
+      {/* STATS */}
+      <section className="border-y border-black/5 bg-cream">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-6 py-12 sm:grid-cols-4">
+          {/* Sin cifras hasta tener datos reales y verificables del dueño. */}
+          {[
+            { num: "Corredor del Henares", label: "Nuestra zona de trabajo" },
+            { num: "Trato directo", label: "Un único interlocutor" },
+            { num: "Sin sorpresas", label: "Honorarios claros desde el inicio" },
+            { num: "Valoración gratis", label: "Sin compromiso" },
+          ].map((s) => (
+            <div key={s.label} className="px-2 text-center">
+              <p className="font-display text-xl font-semibold text-navy sm:text-2xl">
+                {s.num}
+              </p>
+              <p className="mt-2 font-body text-xs uppercase tracking-widest text-gray-text">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <BloqueConfianza />
+
+      {/* PARA PROPIETARIOS: enlaces a municipios, guías y calculadoras */}
+      <section className="bg-navy text-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-20 md:grid-cols-3">
+          <div>
+            <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
+              Vender en tu municipio
+            </p>
+            <ul className="mt-5 space-y-2.5">
+              {municipiosPrincipales().map((e) => (
+                <li key={e.href}>
+                  <Link href={e.href} className="font-body text-sm text-white/80 hover:text-gold">
+                    {e.texto}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/vender" className="font-body text-sm font-medium text-gold hover:text-gold-light">
+                  Todos los municipios →
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
+              Guías según tu caso
+            </p>
+            <ul className="mt-5 space-y-2.5">
+              {guiasParaVender().map((e) => (
+                <li key={e.href}>
+                  <Link href={e.href} className="font-body text-sm text-white/80 hover:text-gold">
+                    {e.texto}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
+              Calculadoras
+            </p>
+            <ul className="mt-5 space-y-2.5">
+              <li>
+                <Link href="/calculadoras/plusvalia-municipal" className="font-body text-sm text-white/80 hover:text-gold">
+                  Plusvalía municipal en tu ayuntamiento
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculadoras/gastos-venta-vivienda" className="font-body text-sm text-white/80 hover:text-gold">
+                  Cuánto te queda limpio al vender
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ¿BUSCAS CASA? */}
+      <section className="border-b border-black/5 bg-white">
+        <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
           {/* BUSCADOR */}
-          <p className="mt-12 font-body text-xs uppercase tracking-[0.3em] text-white/50 sm:mt-14">
+          <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
             ¿Buscas casa?
           </p>
           <form
             action="/inmuebles"
-            className="mt-3 grid max-w-4xl grid-cols-1 gap-3 rounded-2xl bg-white p-4 shadow-2xl sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-3 grid max-w-4xl grid-cols-1 gap-3 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-black/5 sm:grid-cols-2 lg:grid-cols-4"
           >
             <label className="flex flex-col">
               <span className="font-body text-[10px] uppercase tracking-widest text-gray-text">
@@ -131,28 +230,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* STATS */}
-      <section className="border-y border-black/5 bg-cream">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-6 py-12 sm:grid-cols-4">
-          {/* Sin cifras hasta tener datos reales y verificables del dueño. */}
-          {[
-            { num: "Corredor del Henares", label: "Nuestra zona de trabajo" },
-            { num: "Trato directo", label: "Un único interlocutor" },
-            { num: "Sin sorpresas", label: "Honorarios claros desde el inicio" },
-            { num: "Valoración gratis", label: "Sin compromiso" },
-          ].map((s) => (
-            <div key={s.label} className="px-2 text-center">
-              <p className="font-display text-xl font-semibold text-navy sm:text-2xl">
-                {s.num}
-              </p>
-              <p className="mt-2 font-body text-xs uppercase tracking-widest text-gray-text">
-                {s.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* EXPLORAR POR TIPO */}
       <section className="w-full mx-auto max-w-7xl px-6 py-24">
         <div className="flex items-end justify-between">
@@ -200,10 +277,10 @@ export default async function HomePage() {
           <div className="flex items-end justify-between">
             <div>
               <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
-                Selección
+                Cartera
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold text-navy sm:text-4xl">
-                Inmuebles destacados
+                Inmuebles en venta
               </h2>
             </div>
             <Link
@@ -273,47 +350,6 @@ export default async function HomePage() {
               ))}
             </div>
           )}
-        </div>
-      </section>
-
-      {/* VENDER CTA */}
-      <section className="bg-navy text-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-24 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
-              Para propietarios
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-              ¿Quieres vender tu casa?
-            </h2>
-            <p className="mt-6 font-body text-base text-white/70">
-              Tasamos tu vivienda <strong>gratis</strong> y sin compromiso.
-              Trabajamos el Corredor del Henares a diario y te ayudamos a
-              fijar un precio realista para vender en el menor tiempo
-              posible.
-            </p>
-            <Link
-              href="/vender"
-              className="mt-8 inline-flex rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-navy transition-colors hover:bg-gold-light"
-            >
-              Solicitar valoración gratis
-            </Link>
-          </div>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {[
-              "Valoración gratuita y sin compromiso",
-              "Especialistas en el Corredor del Henares",
-              "Marketing fotográfico profesional",
-              "Asesoramiento legal y fiscal",
-            ].map((item) => (
-              <li
-                key={item}
-                className="rounded-xl border border-white/10 bg-white/5 p-5 font-body text-sm text-white/80"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

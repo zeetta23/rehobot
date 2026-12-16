@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ValoracionForm } from "@/components/forms/ValoracionForm";
+import { BloqueConfianza } from "@/components/public/BloqueConfianza";
+import { PreciosNotariado } from "@/components/public/PreciosNotariado";
+import { guiasParaVender } from "@/lib/seo/enlaces";
 import { obtenerConfiguracion } from "@/lib/firestore/configuracion";
 import { PLUSVALIA_MUNICIPIOS } from "@/lib/plusvalia/municipios";
 import { faqsSinPlusvalia, textoTipo, tienePaginaPlusvalia } from "@/lib/plusvalia/paginas";
@@ -232,7 +235,7 @@ export default async function VenderPisoMunicipioPage({ params }: Props) {
               </div>
             </div>
             <div id="valoracion">
-              <ValoracionForm municipioInicial={m.nombre} />
+              <ValoracionForm municipioInicial={m.nombre} whatsapp={whatsapp} />
             </div>
           </div>
         </div>
@@ -304,6 +307,10 @@ export default async function VenderPisoMunicipioPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <PreciosNotariado slug={m.slug} nombre={m.nombre} />
+
+      <BloqueConfianza />
 
       {/* CONTEXTO LOCAL */}
       {m.contexto.length > 0 && (
@@ -574,7 +581,7 @@ export default async function VenderPisoMunicipioPage({ params }: Props) {
 
       {/* AUTOR + ENLACES */}
       <section className="border-t border-black/5 bg-cream">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
           <div className="flex items-start gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy font-display text-lg font-semibold text-gold">
               AV
@@ -614,6 +621,20 @@ export default async function VenderPisoMunicipioPage({ params }: Props) {
                     className="inline-flex rounded-full border border-navy/15 bg-white px-4 py-2 font-body text-xs text-navy hover:border-navy"
                   >
                     Vender piso en {v.nombre}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-body text-xs font-semibold uppercase tracking-widest text-navy">
+              Guías según tu caso
+            </p>
+            <ul className="mt-3 space-y-2">
+              {guiasParaVender().map((e) => (
+                <li key={e.href}>
+                  <Link href={e.href} className="font-body text-sm text-dark hover:text-gold">
+                    {e.texto}
                   </Link>
                 </li>
               ))}

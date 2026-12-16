@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ValoracionForm } from "@/components/forms/ValoracionForm";
+import { BloqueConfianza } from "@/components/public/BloqueConfianza";
+import { obtenerConfiguracion } from "@/lib/firestore/configuracion";
 import {
   MUNICIPIOS_CORREDOR_SEO,
   ZONAS_TRABAJO,
@@ -214,7 +216,9 @@ function Kicker({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function VenderPage() {
+export default async function VenderPage() {
+  const { empresa } = await obtenerConfiguracion();
+  const whatsapp = (empresa.whatsappPrincipal || empresa.telefono || "+34 643 08 99 84").replace(/\D/g, "");
   const variaciones = PRECIOS_CORREDOR.map(variacionAnual);
   const minVar = Math.floor(Math.min(...variaciones));
   const maxVar = Math.floor(Math.max(...variaciones));
@@ -305,11 +309,13 @@ export default function VenderPage() {
             </div>
 
             <div id="valoracion" className="scroll-mt-28">
-              <ValoracionForm />
+              <ValoracionForm whatsapp={whatsapp} />
             </div>
           </div>
         </div>
       </section>
+
+      <BloqueConfianza fondo="crema" />
 
       {/* PRECIOS DEL CORREDOR */}
       <section className="w-full mx-auto max-w-7xl px-4 py-20 sm:px-6">

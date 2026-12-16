@@ -55,6 +55,10 @@ export interface NuevoLeadValoracionInput extends BaseLeadInput {
   metrosVender: number | null;
   /** Rango orientativo que vio el propietario en el valorador. */
   estimacion?: EstimacionLead | null;
+  /** Valores de src/lib/leads/preguntas-venta.ts. */
+  plazoVenta?: string | null;
+  situacionVenta?: string | null;
+  hipotecaCompra?: string | null;
 }
 
 export interface NuevoLeadContactoInput extends BaseLeadInput {
@@ -208,6 +212,9 @@ export interface LeadDetalle extends LeadListadoItem {
   tipoInmuebleVender: string | null;
   municipio: string | null;
   metrosVender: number | null;
+  plazoVenta: string | null;
+  situacionVenta: string | null;
+  hipotecaCompra: string | null;
   agenteAsignado: string | null;
   notas: NotaLead[];
   origen: {
@@ -238,6 +245,9 @@ export async function obtenerLeadPorId(
     municipio: data.municipio ?? null,
     metrosVender: data.metrosVender ?? null,
     estimacion: data.estimacion ?? null,
+    plazoVenta: data.plazoVenta ?? null,
+    situacionVenta: data.situacionVenta ?? null,
+    hipotecaCompra: data.hipotecaCompra ?? null,
     agenteAsignado: data.agenteAsignado ?? null,
     notas: (data.notas ?? []) as NotaLead[],
     origen: {

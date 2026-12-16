@@ -12,6 +12,11 @@ import {
   precioReferencia,
   rangoOrientativo,
 } from "@/lib/seo/precio-referencia";
+import {
+  HIPOTECA_COMPRA,
+  PLAZOS_VENTA,
+  SITUACIONES_VENTA,
+} from "@/lib/leads/preguntas-venta";
 
 interface FormState {
   nombre: string;
@@ -22,6 +27,9 @@ interface FormState {
   /** Texto libre cuando el municipio no está en la lista. */
   otroMunicipio: string;
   metrosVender: string;
+  plazoVenta: string;
+  situacionVenta: string;
+  hipotecaCompra: string;
   mensaje: string;
   aceptaPrivacidad: boolean;
 }
@@ -36,6 +44,9 @@ const INICIAL: FormState = {
   municipio: "",
   otroMunicipio: "",
   metrosVender: "",
+  plazoVenta: "",
+  situacionVenta: "",
+  hipotecaCompra: "",
   mensaje: "",
   aceptaPrivacidad: false,
 };
@@ -56,18 +67,29 @@ const campo =
 interface ValoracionFormProps {
   /** Rellena el municipio (p. ej. en /vender-piso/coslada). Se puede cambiar. */
   municipioInicial?: string;
+  /** Rellena la situación (p. ej. "herencia" en la guía de piso heredado). */
+  situacionInicial?: string;
+  /** Número de WhatsApp (solo dígitos) para ofrecerlo como alternativa. */
+  whatsapp?: string;
 }
 
-function estadoInicial(municipioInicial?: string): FormState {
-  if (!municipioInicial) return INICIAL;
+function estadoInicial(municipioInicial?: string, situacionInicial?: string): FormState {
+  const base = { ...INICIAL, situacionVenta: situacionInicial ?? "" };
+  if (!municipioInicial) return base;
   const ref = precioReferencia(municipioInicial);
   return ref
-    ? { ...INICIAL, municipio: ref.nombre }
-    : { ...INICIAL, municipio: OTRO, otroMunicipio: municipioInicial };
+    ? { ...base, municipio: ref.nombre }
+    : { ...base, municipio: OTRO, otroMunicipio: municipioInicial };
 }
 
-export function ValoracionForm({ municipioInicial }: ValoracionFormProps = {}) {
-  const [form, setForm] = useState<FormState>(() => estadoInicial(municipioInicial));
+export function ValoracionForm({
+  municipioInicial,
+  situacionInicial,
+  whatsapp,
+}: ValoracionFormProps = {}) {
+  const [form, setForm] = useState<FormState>(() =>
+    estadoInicial(municipioInicial, situacionInicial),
+  );
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
@@ -117,6 +139,10 @@ export function ValoracionForm({ municipioInicial }: ValoracionFormProps = {}) {
         municipio: municipioFinal || null,
         metrosVender: form.metrosVender ? Number(form.metrosVender) : null,
         mensaje: form.mensaje || null,
+        plazoVenta: form.plazoVenta || null,
+        situacionVenta: form.situacionVenta || null,
+        hipotecaCompra:
+          form.situacionVenta === "comprar-otra" ? form.hipotecaCompra || null : null,
         estimacion:
           rango && ref
             ? { min: rango.min, max: rango.max, m2Referencia: ref.m2, fuente: ref.fuente }
@@ -124,7 +150,7 @@ export function ValoracionForm({ municipioInicial }: ValoracionFormProps = {}) {
         origen: obtenerOrigenDelBrowser("/vender"),
       });
       setOk(true);
-      setForm(estadoInicial(municipioInicial));
+      setForm(estadoInicial(municipioInicial, situacionInicial));
     } catch (err) {
       if (err instanceof FirebaseError) {
         setError(`No se pudo enviar el formulario (${err.code}).`);
@@ -261,6 +287,52 @@ export function ValoracionForm({ municipioInicial }: ValoracionFormProps = {}) {
           </p>
         )}
 
+        {/* PLAZO Y SITUACIÓN: ayudan a preparar la llamada */}
+        <div className="mt-3 grid grid-cols-1 gap-3">
+          <select
+            required
+            value={form.plazoVenta}
+            onChange={(e) => update("plazoVenta", e.target.value)}
+            className={campo}
+            aria-label="Cuándo quieres vender"
+          >
+            <option value="">¿Cuándo quieres vender? *</option>
+            {PLAZOS_VENTA.map((o) => (
+              <option key={o.valor} value={o.valor}>
+                {o.texto}
+              </option>
+            ))}
+          </select>
+          <select
+            value={form.situacionVenta}
+            onChange={(e) => update("situacionVenta", e.target.value)}
+            className={campo}
+            aria-label="Tu situación"
+          >
+            <option value="">Tu situación (opcional)</option>
+            {SITUACIONES_VENTA.map((o) => (
+              <option key={o.valor} value={o.valor}>
+                {o.texto}
+              </option>
+            ))}
+          </select>
+          {form.situacionVenta === "comprar-otra" && (
+            <select
+              value={form.hipotecaCompra}
+              onChange={(e) => update("hipotecaCompra", e.target.value)}
+              className={campo}
+              aria-label="Hipoteca para la siguiente compra"
+            >
+              <option value="">¿Necesitarás hipoteca para comprar? (opcional)</option>
+              {HIPOTECA_COMPRA.map((o) => (
+                <option key={o.valor} value={o.valor}>
+                  {o.texto}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
         {/* PASO 2: contacto */}
         <p className="mt-6 font-body text-xs font-semibold uppercase tracking-widest text-navy">
           2 · Recibe la valoración exacta de un agente
@@ -327,6 +399,18 @@ export function ValoracionForm({ municipioInicial }: ValoracionFormProps = {}) {
           <p className="text-center font-body text-[11px] text-gray-text sm:col-span-2">
             Gratis y sin compromiso. Te contactamos en menos de 24 horas.
           </p>
+          {whatsapp && (
+            <a
+              href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
+                `Hola, quiero saber cuánto vale mi vivienda${municipioFinal ? ` en ${municipioFinal}` : ""}.`,
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-center font-body text-xs font-medium text-navy underline underline-offset-2 hover:text-gold sm:col-span-2"
+            >
+              ¿Prefieres WhatsApp? Escríbenos directamente
+            </a>
+          )}
         </div>
       </form>
     </aside>

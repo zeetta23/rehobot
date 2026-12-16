@@ -17,6 +17,11 @@ import {
 } from "@/lib/plusvalia/paginas";
 import { ZONAS_TRABAJO, slugMunicipio } from "@/lib/seo/corredor";
 import { obtenerMunicipio } from "@/lib/seo/municipios";
+import { ValoracionForm } from "@/components/forms/ValoracionForm";
+import { BloqueConfianza } from "@/components/public/BloqueConfianza";
+import { PreciosNotariado } from "@/components/public/PreciosNotariado";
+import { guiasParaPlusvalia } from "@/lib/seo/enlaces";
+import { obtenerConfiguracion } from "@/lib/firestore/configuracion";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://rehobot-rose.vercel.app";
@@ -61,6 +66,8 @@ export default async function PlusvaliaMunicipioPage({ params }: Props) {
   const conPlusvalia = new Set(municipiosConPlusvalia().map((x) => x.slug));
   const vecinos = m.vecinos.filter((s) => conPlusvalia.has(s));
   const conPaginaVenta = Boolean(obtenerMunicipio(m.slug));
+  const { empresa } = await obtenerConfiguracion();
+  const whatsapp = (empresa.whatsappPrincipal || empresa.telefono || "+34 643 08 99 84").replace(/\D/g, "");
 
   const opciones: OpcionMunicipio[] = ZONAS_TRABAJO.flatMap((z) =>
     z.municipios.map((nombre) => ({ nombre, slug: slugMunicipio(nombre), zona: z.zona })),
@@ -206,7 +213,7 @@ export default async function PlusvaliaMunicipioPage({ params }: Props) {
                 <Link href="/guias/vender-piso-heredado" className="inline-flex rounded-full bg-navy px-5 py-2.5 font-body text-sm font-medium text-white hover:bg-navy-medium">
                   Guía: vender un piso heredado
                 </Link>
-                <Link href="/vender#valoracion" className="inline-flex rounded-full border border-navy/15 px-5 py-2.5 font-body text-sm font-medium text-navy hover:border-navy">
+                <Link href="#valoracion" className="inline-flex rounded-full border border-navy/15 px-5 py-2.5 font-body text-sm font-medium text-navy hover:border-navy">
                   Valorar la vivienda
                 </Link>
               </div>
@@ -247,6 +254,18 @@ export default async function PlusvaliaMunicipioPage({ params }: Props) {
             <p className="font-body text-sm font-medium text-navy">¿Cuánto te queda limpio al vender? →</p>
             <p className="mt-1 font-body text-xs text-gray-text">Plusvalía, IRPF, hipoteca y gastos en un solo cálculo.</p>
           </Link>
+          <div>
+            <p className="font-body text-xs font-semibold uppercase tracking-widest text-navy">Guías relacionadas</p>
+            <ul className="mt-3 space-y-2">
+              {guiasParaPlusvalia().map((e) => (
+                <li key={e.href}>
+                  <Link href={e.href} className="font-body text-sm text-dark hover:text-gold">
+                    {e.texto}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           {vecinos.length > 0 && (
             <div>
               <p className="font-body text-xs font-semibold uppercase tracking-widest text-navy">Plusvalía en municipios cercanos</p>
@@ -263,6 +282,30 @@ export default async function PlusvaliaMunicipioPage({ params }: Props) {
           )}
         </aside>
       </div>
+
+      <PreciosNotariado slug={m.slug} nombre={m.nombre} />
+
+      {/* VALORACIÓN EN LA MISMA PÁGINA */}
+      <section className="bg-navy text-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_460px] lg:items-center">
+          <div>
+            <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">Antes de vender</p>
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+              Calcula la plusvalía con el precio real de tu vivienda en {m.nombre}
+            </h2>
+            <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-white/75">
+              La plusvalía por el método real depende de a cuánto vendas. Te decimos
+              cuánto vale tu vivienda y cuánto te quedará limpio después de impuestos.
+              Sin compromiso.
+            </p>
+          </div>
+          <div id="valoracion" className="scroll-mt-28">
+            <ValoracionForm municipioInicial={m.nombre} whatsapp={whatsapp} />
+          </div>
+        </div>
+      </section>
+
+      <BloqueConfianza fondo="crema" />
     </>
   );
 }

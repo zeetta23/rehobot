@@ -1,5 +1,11 @@
 import { Resend } from "resend";
 import type { Firestore } from "firebase-admin/firestore";
+import {
+  HIPOTECA_COMPRA,
+  PLAZOS_VENTA,
+  SITUACIONES_VENTA,
+  textoOpcion,
+} from "@/lib/leads/preguntas-venta";
 
 const FROM = process.env.EMAIL_FROM || "Rehobot <onboarding@resend.dev>";
 const APP_URL =
@@ -38,6 +44,9 @@ export interface DatosAvisoLead {
   municipio?: string | null;
   metrosVender?: number | null;
   estimacion?: { min: number; max: number; m2Referencia: number; fuente: string } | null;
+  plazoVenta?: string | null;
+  situacionVenta?: string | null;
+  hipotecaCompra?: string | null;
   origen?: {
     pagina?: string | null;
     fuente?: string | null;
@@ -98,6 +107,18 @@ export async function enviarAvisoLead(
     datosExtra.push(
       `<li><strong>Rango que vio en la web:</strong> ${escapeHtml(`${f(lead.estimacion.min)} € – ${f(lead.estimacion.max)} € (${f(lead.estimacion.m2Referencia)} €/m², ${lead.estimacion.fuente})`)}</li>`,
     );
+  }
+  const preguntas: [string, string | null][] = [
+    ["Cuándo quiere vender", textoOpcion(PLAZOS_VENTA, lead.plazoVenta)],
+    ["Situación", textoOpcion(SITUACIONES_VENTA, lead.situacionVenta)],
+    ["Hipoteca para la siguiente compra", textoOpcion(HIPOTECA_COMPRA, lead.hipotecaCompra)],
+  ];
+  for (const [etiqueta, valor] of preguntas) {
+    if (valor) {
+      datosExtra.push(
+        `<li><strong>${etiqueta}:</strong> ${escapeHtml(valor)}</li>`,
+      );
+    }
   }
   if (lead.origen?.fuente || lead.origen?.entrada) {
     const partes = [

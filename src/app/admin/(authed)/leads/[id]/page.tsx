@@ -23,6 +23,12 @@ import {
   type UsuarioStaff,
 } from "@/lib/firestore/usuarios";
 import type { EstadoLead } from "@/lib/types";
+import {
+  HIPOTECA_COMPRA,
+  PLAZOS_VENTA,
+  SITUACIONES_VENTA,
+  textoOpcion,
+} from "@/lib/leads/preguntas-venta";
 
 const ESTADOS: EstadoLead[] = [
   "nuevo",
@@ -387,6 +393,30 @@ export default function FichaLeadPage({
                     </dt>
                     <dd className="mt-1">{lead.metrosVender ?? "—"}</dd>
                   </div>
+                  {lead.plazoVenta && (
+                    <div>
+                      <dt className="text-xs uppercase tracking-widest text-gray-text">
+                        Cuándo quiere vender
+                      </dt>
+                      <dd className="mt-1">{textoOpcion(PLAZOS_VENTA, lead.plazoVenta)}</dd>
+                    </div>
+                  )}
+                  {lead.situacionVenta && (
+                    <div>
+                      <dt className="text-xs uppercase tracking-widest text-gray-text">
+                        Situación
+                      </dt>
+                      <dd className="mt-1">{textoOpcion(SITUACIONES_VENTA, lead.situacionVenta)}</dd>
+                    </div>
+                  )}
+                  {lead.hipotecaCompra && (
+                    <div>
+                      <dt className="text-xs uppercase tracking-widest text-gray-text">
+                        Hipoteca para la siguiente compra
+                      </dt>
+                      <dd className="mt-1">{textoOpcion(HIPOTECA_COMPRA, lead.hipotecaCompra)}</dd>
+                    </div>
+                  )}
                   {lead.estimacion && (
                     <div className="sm:col-span-2">
                       <dt className="text-xs uppercase tracking-widest text-gray-text">

@@ -4,6 +4,12 @@ import { getAdminDb } from "@/lib/firebase-admin";
 import { enviarAvisoLead } from "@/lib/email/aviso-lead";
 import { dentroDelLimite, limpiarLimites } from "@/lib/limite";
 import type { TipoLead } from "@/lib/types";
+import {
+  HIPOTECA_COMPRA,
+  PLAZOS_VENTA,
+  SITUACIONES_VENTA,
+  valorValido,
+} from "@/lib/leads/preguntas-venta";
 
 const TIPOS: TipoLead[] = [
   "interes_inmueble",
@@ -117,6 +123,13 @@ export async function POST(request: Request) {
         esValoracion && min && max && m2Referencia
           ? { min, max, m2Referencia, fuente: texto(est.fuente, 200) ?? "" }
           : null,
+      plazoVenta: esValoracion ? valorValido(PLAZOS_VENTA, body.plazoVenta) : null,
+      situacionVenta: esValoracion
+        ? valorValido(SITUACIONES_VENTA, body.situacionVenta)
+        : null,
+      hipotecaCompra: esValoracion
+        ? valorValido(HIPOTECA_COMPRA, body.hipotecaCompra)
+        : null,
       // Lo decide un administrador desde el panel, nunca el visitante.
       agenteAsignado: null,
     };
